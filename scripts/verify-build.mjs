@@ -40,7 +40,9 @@ if (pages.length === 0) {
 
 /** Pages that must exist, and a string that proves the page actually rendered. */
 const REQUIRED = {
-  "dist/index.html": ["final-cta", "testimonials", "home-pricing", "class=\"offer\"", "performance"],
+  // The home page lost the offer and performance sections when it became SEO
+  // first; results and svc-grid are the blocks that replaced them.
+  "dist/index.html": ["final-cta", "testimonials", "home-pricing", "results-cards", "svc-grid"],
   "dist/about.html": ["founder", "process", "team", "testimonials"],
   "dist/pricing.html": ["plan-name", "plan-price"],
   "dist/contact.html": ["data-netlify", "form-name"],

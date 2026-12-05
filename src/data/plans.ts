@@ -23,6 +23,8 @@ export interface Plan {
   notIncluded: string[];
   badge?: string;
   featured?: boolean;
+  /** Small line above the price, e.g. "Starting at". Omitted when absent. */
+  priceLabel?: string;
   /**
    * The free offer this service leads with. Website work goes to the homepage
    * mockup landing page, SEO to the review request, so one card can no longer
@@ -33,6 +35,26 @@ export interface Plan {
 }
 
 export const plans: Plan[] = [
+  {
+    id: "seo",
+    priceLabel: "Starting at",
+    ctaLabel: "Get A Free SEO Review",
+    ctaHref: "/free-local-seo-review",
+    name: "Local SEO",
+    tagline: "Three month minimum. Full refund if the agreed targets are not met.",
+    price: "$799",
+    priceUnit: "per month",
+    priceNote: "For the first 3 months. After that, $399 per month for maintenance if you choose to continue.",
+    included: [
+      "Targets agreed in writing before work starts",
+      "Google Business Profile optimization",
+      "On-page SEO and service area pages",
+      "Local citations and link building",
+      "A monthly report measured against the targets",
+    ],
+    addOns: [],
+    notIncluded: [],
+  },
   {
     id: "website",
     ctaLabel: "Get A Free Homepage Mockup",
@@ -55,24 +77,5 @@ export const plans: Plan[] = [
       "Hosting fees, paid to the host directly (most small business sites fit a free plan)",
       "Domain registration",
     ],
-  },
-  {
-    id: "seo",
-    ctaLabel: "Get A Free Local SEO Review",
-    ctaHref: "/free-local-seo-review",
-    name: "Local SEO",
-    tagline: "Three month minimum. Full refund if the agreed targets are not met.",
-    price: "$799",
-    priceUnit: "per month",
-    priceNote: "For the first 3 months. After that, $399 per month for maintenance if you choose to continue.",
-    included: [
-      "Targets agreed in writing before work starts",
-      "Google Business Profile optimization",
-      "On-page SEO and service area pages",
-      "Local citations and link building",
-      "A monthly report measured against the targets",
-    ],
-    addOns: [],
-    notIncluded: [],
   },
 ];

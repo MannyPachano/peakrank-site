@@ -1,29 +1,33 @@
 ---
 import PeakLayout from "../layouts/PeakLayout.astro";
 import FinalCta from "../components/FinalCta.astro";
-import HeroWorkShot from "../components/HeroWorkShot.astro";
 import HomeBeforeAfter from "../components/HomeBeforeAfter.astro";
-import HomeOfferSection from "../components/HomeOfferSection.astro";
+import HomeResults from "../components/HomeResults.astro";
 import RecentWork from "../components/RecentWork.astro";
 import PricingPlans from "../components/PricingPlans.astro";
 import { splitPartial } from "../lib/partial";
 import "../styles/peak-home.css";
+import "../styles/peak-work-shots.css";
 import html from "../partials/home-main.html?raw";
 
+/*
+ * The hero no longer splices HeroWorkShot: the hero visual is now a drawing of
+ * a search result, which is plain SVG and lives in the partial. HomeOfferSection
+ * is gone from this page too. Neither component is deleted; /web-design and the
+ * other pages still use them.
+ */
 const [
-  beforeHeroVisual,
-  betweenVisualAndBeforeAfter,
-  betweenBeforeAfterAndOffer,
-  betweenOfferAndTestimonials,
-  betweenTestimonialsAndPricing,
+  beforeResultsCards,
+  betweenResultsAndBeforeAfter,
+  betweenBeforeAfterAndWork,
+  betweenWorkAndPricing,
   afterPricing,
   afterFinalCta,
 ] = splitPartial(
   html,
   "home-main.html",
-  "<!--HERO_VISUAL-->",
+  "<!--RESULTS_CARDS-->",
   "<!--BEFORE_AFTER-->",
-  "<!--OFFER_SECTION-->",
   "<!--TESTIMONIALS-->",
   "<!--PRICING_PLANS-->",
   "<!--FINAL_CTA-->",
@@ -31,21 +35,19 @@ const [
 ---
 
 <PeakLayout
-  title="Small Business Web Design in Marietta, GA | $80 Per Page"
-  description="Small business websites at $80 per designed page with unlimited design revisions and a money back guarantee. Get a free homepage mockup in 3 business days."
+  title="SEO for Local and Multi-Location Businesses | PeakRanking"
+  description="SEO for local service businesses and companies with multiple US locations. Starting at $799 a month, fully refunded if agreed targets aren't met."
   canonicalPath="/"
 >
-  <Fragment set:html={beforeHeroVisual} />
-  <HeroWorkShot />
-  <Fragment set:html={betweenVisualAndBeforeAfter} />
+  <Fragment set:html={beforeResultsCards} />
+  <HomeResults />
+  <Fragment set:html={betweenResultsAndBeforeAfter} />
   <HomeBeforeAfter />
-  <Fragment set:html={betweenBeforeAfterAndOffer} />
-  <HomeOfferSection />
-  <Fragment set:html={betweenOfferAndTestimonials} />
+  <Fragment set:html={betweenBeforeAfterAndWork} />
   <RecentWork tone="base" id="work" />
-  <Fragment set:html={betweenTestimonialsAndPricing} />
+  <Fragment set:html={betweenWorkAndPricing} />
   <PricingPlans variant="home" headingLevel="h3" summary ctaLabel="See Full Pricing" ctaHref="/pricing" />
   <Fragment set:html={afterPricing} />
-  <FinalCta heading="Ready To Get The Site You Always Wanted?" ctaLabel="Get A Free Homepage Mockup" ctaHref="/free-homepage-mockup" id="contact" />
+  <FinalCta heading="Free SEO Review For Your Business" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" id="contact" />
   <Fragment set:html={afterFinalCta} />
 </PeakLayout>

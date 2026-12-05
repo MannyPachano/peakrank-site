@@ -168,6 +168,16 @@ h3.plan-name {
   margin-bottom: 1.5rem;
 }
 
+/* "Starting at", above the figure. Only the SEO plan carries one. */
+.plan-price-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 0.35rem;
+}
+
 .plan-price {
   font-family: "Roboto Slab", Georgia, serif;
   font-size: 2.8rem;

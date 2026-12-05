@@ -89,6 +89,7 @@ const Heading = headingLevel;
         </div>
 
         <div class="plan-price-block">
+          {plan.priceLabel && <p class="plan-price-label">{plan.priceLabel}</p>}
           <div class="plan-price">
             {plan.price}<span>{plan.priceUnit}</span>
           </div>
