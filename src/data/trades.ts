@@ -136,7 +136,7 @@ export const trades: Trade[] = [
       },
       {
         q: "Do you do local SEO for plumbers?",
-        a: "Yes. Local SEO is $799 a month with a 3 month minimum. We agree on the targets in writing first, and if they aren't met after 3 months, you get all $2,397 back.",
+        a: "Yes. Local SEO is $799 a month with a 4 month minimum. We agree on the targets in writing first, and if they aren't met after 4 months, you get all $3,196 back.",
       },
     ],
   },
@@ -237,7 +237,7 @@ export const trades: Trade[] = [
       },
       {
         q: "Do you do local SEO for HVAC companies?",
-        a: "Yes, for $799 a month with a 3 month minimum. The targets go in writing before I start. If they aren't met after 3 months, I refund all $2,397. After that it's $399 a month.",
+        a: "Yes, for $799 a month with a 4 month minimum. The targets go in writing before I start. If they aren't met after 4 months, I refund all $3,196. After that it's $399 a month.",
       },
     ],
   },
@@ -626,7 +626,7 @@ export const trades: Trade[] = [
       },
       {
         q: "Do you do local SEO for electricians?",
-        a: "Yes. It's $799 a month with a 3 month minimum. We agree on the targets in writing before I start, and if they aren't met after 3 months, you get all $2,397 back. After that it's $399 a month.",
+        a: "Yes. It's $799 a month with a 4 month minimum. We agree on the targets in writing before I start, and if they aren't met after 4 months, you get all $3,196 back. After that it's $399 a month.",
       },
     ],
   },
@@ -820,7 +820,7 @@ export const trades: Trade[] = [
       },
       {
         q: "Do you do local SEO for cleaning companies?",
-        a: "Yes, for $799 a month with a 3 month minimum. The targets go in writing before I start, and if they aren't met after 3 months, I refund all $2,397. After that it's $399 a month.",
+        a: "Yes, for $799 a month with a 4 month minimum. The targets go in writing before I start, and if they aren't met after 4 months, I refund all $3,196. After that it's $399 a month.",
       },
     ],
   },
@@ -917,7 +917,7 @@ export const trades: Trade[] = [
       },
       {
         q: "Do you do local SEO for tree service companies?",
-        a: "Yes. Local SEO is $799 a month with a 3 month minimum. We agree on the targets in writing first, and if they aren't met after 3 months, you get all $2,397 back.",
+        a: "Yes. Local SEO is $799 a month with a 4 month minimum. We agree on the targets in writing first, and if they aren't met after 4 months, you get all $3,196 back.",
       },
     ],
   },
@@ -1015,7 +1015,7 @@ export const trades: Trade[] = [
       },
       {
         q: "Do you do local SEO for painting contractors?",
-        a: "Yes. It's $799 a month with a 3 month minimum, with the targets agreed in writing first. If they aren't met after 3 months, you get the full $2,397 back. After that it's $399 a month.",
+        a: "Yes. It's $799 a month with a 4 month minimum, with the targets agreed in writing first. If they aren't met after 4 months, you get the full $3,196 back. After that it's $399 a month.",
       },
     ],
   },
