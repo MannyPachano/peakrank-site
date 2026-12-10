@@ -1,0 +1,52 @@
+---
+import PeakLayout from "../layouts/PeakLayout.astro";
+import FinalCta from "../components/FinalCta.astro";
+import HomeResults from "../components/HomeResults.astro";
+import { splitPartial } from "../lib/partial";
+import "../styles/peak-home.css";
+import "../styles/peak-work-shots.css";
+import "../styles/peak-article.css";
+import html from "../partials/white-label-seo-main.html?raw";
+
+const [beforeResults, betweenResultsAndCta, afterCta] = splitPartial(
+  html,
+  "white-label-seo-main.html",
+  "<!--RESULTS_CARDS-->",
+  "<!--FINAL_CTA-->",
+);
+
+const siteOrigin = Astro.site?.origin ?? "https://peakrankingseo.com";
+
+/*
+ * A Service node for this page. No other page on the site had one, so there was
+ * no house style to copy; this follows the shape of the LocalBusiness node in
+ * PeakLayout, pointing provider at the same @id rather than repeating the
+ * business details. No prices and no ratings, as the mail specifies.
+ */
+const serviceSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${siteOrigin}/white-label-seo#service`,
+  name: "White-Label SEO And Development For Agencies",
+  serviceType: "White-label SEO and front-end development",
+  description:
+    "SEO and front-end development carried out under a web design or marketing agency's own brand, with the agency keeping the client relationship.",
+  provider: { "@id": `${siteOrigin}/#organization` },
+  areaServed: { "@type": "Country", name: "United States" },
+  audience: { "@type": "Audience", audienceType: "Web design and marketing agencies" },
+  url: `${siteOrigin}/white-label-seo`,
+}).replace(/</g, "\\u003c");
+---
+
+<PeakLayout
+  title="White-Label SEO and Development for Agencies | PeakRanking"
+  description="SEO and front-end development done under your agency's brand. Local SEO starts at $799 a month and pages start at $80. You keep the client."
+  canonicalPath="/white-label-seo"
+>
+  <Fragment set:html={beforeResults} />
+  <HomeResults />
+  <Fragment set:html={betweenResultsAndCta} />
+  <FinalCta heading="Send Me A Client&rsquo;s Website" ctaLabel="Contact Me About A Client" ctaHref="/contact" />
+  <Fragment set:html={afterCta} />
+  <script type="application/ld+json" set:html={serviceSchema} is:inline />
+</PeakLayout>
