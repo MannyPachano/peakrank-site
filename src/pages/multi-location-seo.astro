@@ -1,0 +1,45 @@
+---
+import PeakLayout from "../layouts/PeakLayout.astro";
+import FinalCta from "../components/FinalCta.astro";
+import HomeResults from "../components/HomeResults.astro";
+import { splitPartial } from "../lib/partial";
+import "../styles/peak-home.css";
+import "../styles/peak-work-shots.css";
+import "../styles/peak-article.css";
+import html from "../partials/multi-location-seo-main.html?raw";
+
+const [beforeResults, betweenResultsAndCta, afterCta] = splitPartial(
+  html,
+  "multi-location-seo-main.html",
+  "<!--RESULTS_CARDS-->",
+  "<!--FINAL_CTA-->",
+);
+
+const siteOrigin = Astro.site?.origin ?? "https://peakrankingseo.com";
+
+const serviceSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${siteOrigin}/multi-location-seo#service`,
+  name: "Multi-Location SEO For Service Companies",
+  serviceType: "Multi-location local SEO",
+  description:
+    "SEO for companies with several branches or facilities: a page and a Google Business Profile for each location, consistent details across them, and one monthly report covering every location.",
+  provider: { "@id": `${siteOrigin}/#organization` },
+  areaServed: { "@type": "Country", name: "United States" },
+  url: `${siteOrigin}/multi-location-seo`,
+}).replace(/</g, "\\u003c");
+---
+
+<PeakLayout
+  title="Multi-Location SEO for Service Companies | PeakRanking"
+  description="SEO for companies with several branches or facilities. Each location gets a page and a Google listing with matching details. Quotes by email."
+  canonicalPath="/multi-location-seo"
+>
+  <Fragment set:html={beforeResults} />
+  <HomeResults only="ues" />
+  <Fragment set:html={betweenResultsAndCta} />
+  <FinalCta heading="Get A Free SEO Review Of Your Locations" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
+  <Fragment set:html={afterCta} />
+  <script type="application/ld+json" set:html={serviceSchema} is:inline />
+</PeakLayout>

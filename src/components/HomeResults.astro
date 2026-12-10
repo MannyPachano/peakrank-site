@@ -4,33 +4,62 @@ import timeclick from "../assets/work/timeclick-thumbnail.webp";
 import ues from "../assets/work/ues-after.png";
 
 /**
- * The two SEO results cards on the home page.
+ * The SEO results cards: a two bar chart, the paragraph, the case study link
+ * and a screenshot, per company.
  *
- * A component rather than part of the raw partial because each card carries an
+ * A component rather than part of a raw partial because each card carries an
  * Astro <Image>, which a raw partial cannot hold.
  *
- * Every number here comes from a real source Manny holds: TimeClick from the
- * analytics he runs in-house, UES from Search Console for two 28 day windows.
- * Nothing is rounded up, and the bar heights are in proportion to the values so
- * the drawing cannot overstate the change.
+ * Every number comes from a source Manny holds: TimeClick from the analytics he
+ * runs in-house, UES from Search Console for two 28 day windows. Nothing is
+ * rounded up, and the bar heights are in proportion to the values so the
+ * drawing cannot overstate the change.
  */
-const charts = [
+interface Props {
+  /** Limit to one company. Omit for both, in this order. */
+  only?: "timeclick" | "ues";
+}
+
+const { only } = Astro.props;
+
+const cards = [
   {
-    title: "Visits a month from search at TimeClick",
+    id: "timeclick",
+    chartTitle: "Visits a month from search at TimeClick",
+    ariaLabel:
+      "Visits a month from search at TimeClick: about 4,000 before, over 30,000 after.",
     bars: [
       { label: "Before", display: "4,000", value: 4000 },
       { label: "After", display: "30,000+", value: 30000 },
     ],
+    body: "At TimeClick, a time clock software company where I work in-house, I ran the SEO program that took organic traffic from about 4,000 to over 30,000 visits a month.",
+    linkHref: "https://websitesbymanny.netlify.app/web-developer-project-timeclick",
+    linkText: "Read the TimeClick case study",
+    image: timeclick,
+    alt: "Homepage of TimeClick, the time clock software company where Manny Pachano runs the SEO program",
+    caption: null,
   },
   {
-    title:
+    id: "ues",
+    chartTitle:
       "How often Universal Environmental Services showed up in Google searches over four weeks",
+    ariaLabel:
+      "How often Universal Environmental Services showed up in Google searches over four weeks: about 35,000 times before I started in July 2026, about 86,000 times in the four weeks ending November 23, 2026.",
     bars: [
       { label: "Before I started, July 2026", display: "35,000", value: 35000 },
       { label: "Four weeks ending November 23, 2026", display: "86,000", value: 86000 },
     ],
+    body: "For Universal Environmental Services, a used oil collection company that operates in 28 states, I rebuilt the website with a page for each of its 53 facilities. I also run its SEO program. In the four weeks before I started, in July 2026, the site showed up in Google searches about 35,000 times and got about 1,800 visits from Google. In the four weeks ending November 23, 2026, it showed up about 86,000 times and got about 2,400 visits.",
+    linkHref: "https://websitesbymanny.netlify.app/web-developer-project-ues",
+    linkText: "Read the Universal Environmental Services case study",
+    image: ues,
+    alt: "Homepage of Universal Environmental Services, rebuilt by Manny Pachano",
+    caption: "The Universal Environmental Services website I rebuilt",
   },
 ];
+
+const shown = only ? cards.filter((c) => c.id === only) : cards;
+if (!shown.length) throw new Error(`HomeResults: no card with id "${only}".`);
 
 /** Tallest bar fills the plot; the other is scaled against it. */
 function heights(bars: { value: number }[]) {
@@ -39,114 +68,51 @@ function heights(bars: { value: number }[]) {
 }
 ---
 
-<div class="results-cards">
-  <article class="result-card">
-    <div class="chart" role="img" aria-label="Visits a month from search at TimeClick: about 4,000 before, over 30,000 after.">
-      <p class="chart-title">{charts[0].title}</p>
-      <div class="chart-plot">
-        {
-          charts[0].bars.map((bar, i) => (
-            <div class="chart-col">
-              <span class="chart-value">{bar.display}</span>
-              <span class="chart-bar" style={`height: ${heights(charts[0].bars)[i]}%`} />
-              <span class="chart-label">{bar.label}</span>
-            </div>
-          ))
-        }
-      </div>
-    </div>
+<div class:list={["results-cards", { "results-cards--one": shown.length === 1 }]}>
+  {
+    shown.map((card) => (
+      <article class="result-card">
+        <div class="chart" role="img" aria-label={card.ariaLabel}>
+          <p class="chart-title">{card.chartTitle}</p>
+          <div class="chart-plot">
+            {card.bars.map((bar, i) => (
+              <div class="chart-col">
+                <span class="chart-value">{bar.display}</span>
+                <span class="chart-bar" style={`height: ${heights(card.bars)[i]}%`} />
+                <span class="chart-label">{bar.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
 
-    <p>
-      At TimeClick, a time clock software company where I work in-house, I ran the SEO program
-      that took organic traffic from about 4,000 to over 30,000 visits a month.
-    </p>
+        <p>{card.body}</p>
 
-    <p class="result-link">
-      <a
-        href="https://websitesbymanny.netlify.app/web-developer-project-timeclick"
-        target="_blank"
-        rel="noopener"
-      >
-        Read the TimeClick case study<span class="sr-only"> (opens in a new tab)</span>
-      </a>
-    </p>
+        <p class="result-link">
+          <a href={card.linkHref} target="_blank" rel="noopener">
+            {card.linkText}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
 
-    <figure class="result-shot">
-      <div class="work-shot-frame">
-        <div class="work-shot-bar" aria-hidden="true"></div>
-        <Image
-          src={timeclick}
-          alt="Homepage of TimeClick, the time clock software company where Manny Pachano runs the SEO program"
-          width={760}
-          height={475}
-          widths={[380, 760]}
-          sizes="(max-width: 860px) calc(100vw - 3rem), min(480px, 42vw)"
-          loading="lazy"
-          decoding="async"
-          quality={76}
-          class="work-shot-img"
-        />
-      </div>
-    </figure>
-  </article>
-
-  <article class="result-card">
-    <div
-      class="chart"
-      role="img"
-      aria-label="How often Universal Environmental Services showed up in Google searches over four weeks: about 35,000 times before I started in July 2026, about 86,000 times in the four weeks ending November 23, 2026."
-    >
-      <p class="chart-title">{charts[1].title}</p>
-      <div class="chart-plot">
-        {
-          charts[1].bars.map((bar, i) => (
-            <div class="chart-col">
-              <span class="chart-value">{bar.display}</span>
-              <span class="chart-bar" style={`height: ${heights(charts[1].bars)[i]}%`} />
-              <span class="chart-label">{bar.label}</span>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-
-    <p>
-      For Universal Environmental Services, a used oil collection company that operates in 28
-      states, I rebuilt the website with a page for each of its 53 facilities. I also run its SEO
-      program. In the four weeks before I started, in July 2026, the site showed up in Google
-      searches about 35,000 times and got about 1,800 visits from Google. In the four weeks ending
-      November 23, 2026, it showed up about 86,000 times and got about 2,400 visits.
-    </p>
-
-    <p class="result-link">
-      <a
-        href="https://websitesbymanny.netlify.app/web-developer-project-ues"
-        target="_blank"
-        rel="noopener"
-      >
-        Read the Universal Environmental Services case study<span class="sr-only">
-          (opens in a new tab)</span
-        >
-      </a>
-    </p>
-
-    <figure class="result-shot">
-      <div class="work-shot-frame">
-        <div class="work-shot-bar" aria-hidden="true"></div>
-        <Image
-          src={ues}
-          alt="Homepage of Universal Environmental Services, rebuilt by Manny Pachano"
-          width={760}
-          height={475}
-          widths={[380, 760]}
-          sizes="(max-width: 860px) calc(100vw - 3rem), min(480px, 42vw)"
-          loading="lazy"
-          decoding="async"
-          quality={76}
-          class="work-shot-img"
-        />
-      </div>
-      <figcaption>The Universal Environmental Services website I rebuilt</figcaption>
-    </figure>
-  </article>
+        <figure class="result-shot">
+          <div class="work-shot-frame">
+            <div class="work-shot-bar" aria-hidden="true" />
+            <Image
+              src={card.image}
+              alt={card.alt}
+              width={760}
+              height={475}
+              widths={[380, 760]}
+              sizes="(max-width: 860px) calc(100vw - 3rem), min(480px, 42vw)"
+              loading="lazy"
+              decoding="async"
+              quality={76}
+              class="work-shot-img"
+            />
+          </div>
+          {card.caption && <figcaption>{card.caption}</figcaption>}
+        </figure>
+      </article>
+    ))
+  }
 </div>

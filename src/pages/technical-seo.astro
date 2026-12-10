@@ -1,0 +1,41 @@
+---
+import PeakLayout from "../layouts/PeakLayout.astro";
+import FinalCta from "../components/FinalCta.astro";
+import { splitPartial } from "../lib/partial";
+import "../styles/peak-home.css";
+import "../styles/peak-article.css";
+import html from "../partials/technical-seo-main.html?raw";
+
+// One marker, so two segments. splitPartial throws if it is ever renamed away.
+const [beforeCta, afterCta] = splitPartial(
+  html,
+  "technical-seo-main.html",
+  "<!--FINAL_CTA-->",
+);
+
+const siteOrigin = Astro.site?.origin ?? "https://peakrankingseo.com";
+
+const serviceSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${siteOrigin}/technical-seo#service`,
+  name: "Technical SEO Audits And Fixes",
+  serviceType: "Technical SEO audit",
+  description:
+    "A written technical SEO audit covering which pages Google can reach, page speed, titles and headings and structured data, with the fixes listed in order of importance and carried out on request.",
+  provider: { "@id": `${siteOrigin}/#organization` },
+  areaServed: { "@type": "Country", name: "United States" },
+  url: `${siteOrigin}/technical-seo`,
+}).replace(/</g, "\\u003c");
+---
+
+<PeakLayout
+  title="Technical SEO Audits and Fixes | PeakRanking"
+  description="I write your technical SEO audit and can make the fixes myself. I check slow pages, pages Google can't reach, structured data and more."
+  canonicalPath="/technical-seo"
+>
+  <Fragment set:html={beforeCta} />
+  <FinalCta heading="Get A Free SEO Review Of Your Website" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
+  <Fragment set:html={afterCta} />
+  <script type="application/ld+json" set:html={serviceSchema} is:inline />
+</PeakLayout>

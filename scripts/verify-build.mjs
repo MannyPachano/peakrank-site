@@ -50,6 +50,9 @@ const REQUIRED = {
   // are the spliced-in components, so they still prove the partial rendered.
   "dist/web-design.html": ["areas-served", "cross-link"],
   "dist/local-seo.html": ["areas-served", "cross-link"],
+  "dist/white-label-seo.html": ["svc-grid", "results-cards", "final-cta"],
+  "dist/multi-location-seo.html": ["svc-grid", "results-cards", "final-cta"],
+  "dist/technical-seo.html": ["svc-grid", "code-art", "final-cta"],
   "dist/blog.html": ["blog-index-grid"],
   "dist/terms.html": ["guarantee"],
   "dist/privacy.html": ["Service providers"],
