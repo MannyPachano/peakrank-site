@@ -1096,6 +1096,13 @@ h1.hero-title {
   padding: 1.75rem;
   display: block;
   text-decoration: none;
+  /*
+   * The h3 and p inside set their own colours, so nothing renders blue today,
+   * but a link card left on the UA default #0000EE turns any text added
+   * directly to it unreadable, and it trips every contrast sweep as a false
+   * positive. Set it once here.
+   */
+  color: var(--text);
   transition:
     border-color 0.3s,
     transform 0.3s;
@@ -1225,6 +1232,23 @@ a.svc-card:hover {
 
 /* AI answers */
 
+/*
+ * Links inside a prose band. Without this an <a> in a .section-intro falls
+ * through to the UA default #0000EE, which measures 1.86:1 on this background.
+ * Same defect the link pass fixed on the work cards and the pricing guarantee.
+ */
+.prose-band-text a,
+.ai-answers-text a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-band-text a:hover,
+.ai-answers-text a:hover {
+  color: var(--accent-bright);
+}
+
 /* A plain band of prose. .ai-answers is the home page's instance of it. */
 .ai-answers,
 .prose-band {
@@ -1279,5 +1303,29 @@ a.svc-card:hover {
   .svc-grid--four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* A single full-width card, used for the related service block. The old
+   .cross-link had a 3px accent stripe down one side, which the service pages
+   do not use. */
+.svc-grid--one {
+  grid-template-columns: 1fr;
+}
+
+.svc-grid--one h2 {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+}
+
+.related-service {
+  padding: 0 0 5rem;
+}
+
+/* The second prose band on a page sits on the deeper background so two of them
+   in a row do not read as one block. */
+.prose-band--deep {
+  background: var(--bg-deep);
 }
 

@@ -2,29 +2,49 @@
 import PeakLayout from "../layouts/PeakLayout.astro";
 import FinalCta from "../components/FinalCta.astro";
 import AreasServed from "../components/AreasServed.astro";
+import HomeResults from "../components/HomeResults.astro";
 import { splitPartial } from "../lib/partial";
+import "../styles/peak-home.css";
+import "../styles/peak-work-shots.css";
 import "../styles/peak-article.css";
 import html from "../partials/local-seo-main.html?raw";
 
-// Two markers, so splitPartial returns three segments. Destructuring four put
-// AreasServed after </article></div></section>, outside .container.
-const [beforeAreas, betweenAreasAndCta, afterCta] = splitPartial(
+const [beforeResults, betweenResultsAndAreas, betweenAreasAndCta, afterCta] = splitPartial(
   html,
   "local-seo-main.html",
+  "<!--RESULTS_CARDS-->",
   "<!--AREAS_SERVED-->",
   "<!--FINAL_CTA-->",
 );
+
+const siteOrigin = Astro.site?.origin ?? "https://peakrankingseo.com";
+
+const serviceSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${siteOrigin}/local-seo#service`,
+  name: "Local SEO Services For Service Businesses",
+  serviceType: "Local SEO",
+  description:
+    "Local SEO for service businesses: Google Business Profile work, a page for each service and town, directory listings, links, website fixes and a monthly report against agreed targets.",
+  provider: { "@id": `${siteOrigin}/#organization` },
+  areaServed: { "@type": "Country", name: "United States" },
+  url: `${siteOrigin}/local-seo`,
+}).replace(/</g, "\\u003c");
 ---
 
 <PeakLayout
-  title="Local SEO Services in Marietta, GA | PeakRanking"
-  description="Local SEO for small businesses in Marietta and metro Atlanta: Google Business Profile work, citations, on-page SEO and a monthly ranking report."
+  title="Local SEO Services for Service Businesses | PeakRanking"
+  description="Local SEO for service businesses across the US: Google Business Profile, service and town pages, listings and links. Starting at $799 a month."
   canonicalPath="/local-seo"
   bodyClass="page-local-seo"
 >
-  <Fragment set:html={beforeAreas} />
+  <Fragment set:html={beforeResults} />
+  <HomeResults />
+  <Fragment set:html={betweenResultsAndAreas} />
   <AreasServed />
   <Fragment set:html={betweenAreasAndCta} />
-  <FinalCta heading="Ready To Start Ranking?" ctaLabel="Get A Free Local SEO Review" ctaHref="/free-local-seo-review" />
+  <FinalCta heading="Get A Free SEO Review Of Your Business" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
   <Fragment set:html={afterCta} />
+  <script type="application/ld+json" set:html={serviceSchema} is:inline />
 </PeakLayout>
