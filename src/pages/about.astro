@@ -4,30 +4,54 @@ import FinalCta from "../components/FinalCta.astro";
 import RecentWork from "../components/RecentWork.astro";
 import { splitPartial } from "../lib/partial";
 import "../styles/peak-about.css";
+import "../styles/peak-home.css";
 import html from "../partials/about-main.html?raw";
 
-const aboutHtml = html;
-
-const [
-  beforeTestimonials,
-  afterTestimonials,
-  afterFinalCta,
-] = splitPartial(
-  aboutHtml,
+const [beforeWork, betweenWorkAndCta, afterCta] = splitPartial(
+  html,
   "about-main.html",
   "<!--TESTIMONIALS-->",
   "<!--FINAL_CTA-->",
 );
+
+const siteOrigin = Astro.site?.origin ?? "https://peakrankingseo.com";
+
+/*
+ * The page had no Person or AboutPage node to keep, so this is a new one. No
+ * prices, no ratings, no reviews.
+ */
+const aboutSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": `${siteOrigin}/about#about`,
+      url: `${siteOrigin}/about`,
+      name: "About Manny Pachano, SEO Consultant And Developer At PeakRanking",
+      mainEntity: { "@id": `${siteOrigin}/about#manny` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteOrigin}/about#manny`,
+      name: "Manny Pachano",
+      jobTitle: "Owner, SEO Consultant And Developer",
+      worksFor: { "@id": `${siteOrigin}/#organization` },
+      url: `${siteOrigin}/about`,
+      sameAs: ["https://www.linkedin.com/in/manny-pachano/"],
+    },
+  ],
+}).replace(/</g, "\\u003c");
 ---
 
 <PeakLayout
-  title="About PeakRanking | Small Business Web Design in Marietta, GA"
-  description="Meet Manny Pachano, the designer and developer behind PeakRanking Digital Solutions. Custom websites at $80 per page and local SEO for small businesses."
+  title="About Manny Pachano | SEO Consultant | PeakRanking"
+  description="I'm Manny Pachano. At PeakRanking Digital Solutions, I do the SEO and website work for local service businesses and companies with several locations."
   canonicalPath="/about"
 >
-  <Fragment set:html={beforeTestimonials} />
+  <Fragment set:html={beforeWork} />
   <RecentWork tone="deep" id="work" />
-  <Fragment set:html={afterTestimonials} />
-  <FinalCta heading="Ready To Get The Site You Always Wanted?" ctaLabel="Get A Free Homepage Mockup" ctaHref="/free-homepage-mockup" />
-  <Fragment set:html={afterFinalCta} />
+  <Fragment set:html={betweenWorkAndCta} />
+  <FinalCta heading="Get A Free SEO Review" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
+  <Fragment set:html={afterCta} />
+  <script type="application/ld+json" set:html={aboutSchema} is:inline />
 </PeakLayout>

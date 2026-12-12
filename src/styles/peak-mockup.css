@@ -391,6 +391,14 @@
   gap: 0.625rem;
 }
 
+.mk-price-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
 .mk-price-amount {
   font-family: "Roboto Slab", Georgia, serif;
   font-size: 3.5rem;
