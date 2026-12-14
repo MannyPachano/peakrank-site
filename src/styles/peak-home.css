@@ -658,11 +658,15 @@ h1.hero-title {
   color: rgba(255, 255, 255, 0.9);
 }
 
-.blog-info {
-  padding: 1.8rem;
+/* Card body. The class names here must match src/partials/home-main.html:
+ * the markup uses .blog-body and .blog-meta. The earlier rules were
+ * written for .blog-info / .blog-date, which the markup never used, so the
+ * date line and the title sat flush against the card edges with no padding. */
+.blog-body {
+  padding: 1.5rem 1.6rem 1.8rem;
 }
 
-.blog-date {
+.blog-meta {
   font-size: 0.82rem;
   color: var(--text-mute);
   display: flex;
@@ -671,7 +675,7 @@ h1.hero-title {
   margin-bottom: 0.8rem;
 }
 
-.blog-info h3 {
+.blog-body h3 {
   font-family: "Roboto Slab", Georgia, serif;
   font-size: 1.15rem;
   font-weight: 700;
