@@ -74,7 +74,6 @@ html {
   border-width: 0;
 }
 
-
 body {
   font-family: Roboto, system-ui, sans-serif;
   background: var(--bg);
@@ -353,7 +352,8 @@ body.nav-open .nav-links {
   display: flex;
 }
 
-/* Stop the 11,000px document scrolling behind the open overlay. */
+/* Stop the 11,000px document scrolling behind the open overlay. nav-open is put
+   on the body by the header script, so a sweep of the built HTML cannot see it. */
 body.nav-open {
   overflow: hidden;
 }
@@ -1070,11 +1070,6 @@ footer ul a:hover {
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-/* The sky draws its own ridges, so the home page's SVG ridge would double up. */
-.sky-on .mountains {
-  display: none;
 }
 
 /* The note only appears for a calendar event or an egg the visitor triggered. */
