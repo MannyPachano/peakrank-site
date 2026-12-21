@@ -129,6 +129,31 @@
   word-break: break-word;
 }
 
+/*
+ * The phone card's two rows. The label sits on the same line as its own number,
+ * so on a narrow screen there is no way to read a label against the wrong one.
+ * align-items: baseline keeps the small tag sitting on the number's baseline.
+ */
+.phone-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.phone-row + .phone-row {
+  margin-top: 0.75rem;
+}
+
+.phone-tag {
+  flex: none;
+  min-width: 2.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .info-sub {
   font-size: 0.88rem;
   color: var(--text-mute);
