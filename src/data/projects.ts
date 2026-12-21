@@ -34,7 +34,7 @@ export const projects: Project[] = [
     image: "timeclick-thumbnail.webp",
     role: "In-house role, 2024 to present",
     summary:
-      "Redesigned the marketing website for a time clock software company and ran the SEO program that took organic traffic from about 4,000 to over 30,000 visits a month.",
+      "Designed and built pages for the marketing website of a time clock software company, including the desktop and mobile layouts.",
     caseStudy: `${portfolio}/web-developer-project-timeclick`,
     live: "https://timeclick.com",
   },

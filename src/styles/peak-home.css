@@ -1036,12 +1036,33 @@ h1.hero-title {
   padding: 1.25rem;
 }
 
+/* The company name above the headline, so the headline itself can carry the
+   result rather than the label. */
+.chart-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
 .chart-title {
-  font-size: 0.88rem;
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--text);
-  line-height: 1.4;
+  line-height: 1.3;
   margin-bottom: 1.1rem;
+}
+
+/* What the two bars actually count, directly under them, so the figure is never
+   read without its definition. */
+.chart-note {
+  font-size: 0.82rem;
+  color: var(--text-mute);
+  line-height: 1.5;
+  margin-top: 1rem;
 }
 
 .chart-plot {
@@ -1050,6 +1071,13 @@ h1.hero-title {
   gap: 1.25rem;
   align-items: end;
   min-height: 190px;
+}
+
+/* With a single card the chart has the full card width, which pushes the two
+   bars to opposite ends and makes them hard to compare. Hold the plot to a
+   readable width and keep it on the left, under the heading. */
+.results-cards--one .chart-plot {
+  max-width: 24rem;
 }
 
 .chart-col {
