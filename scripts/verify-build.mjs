@@ -43,7 +43,10 @@ const REQUIRED = {
   // The home page lost the offer and performance sections when it became SEO
   // first; results and svc-grid are the blocks that replaced them.
   "dist/index.html": ["final-cta", "testimonials", "home-pricing", "results-cards", "svc-grid"],
-  "dist/about.html": ["founder", "process", "team", "testimonials"],
+  // "testimonials" was the RecentWork grid spliced in at that marker. The grid
+  // repeated /web-design's portfolio and came off in December 2026, so the
+  // proof is now the bands that remain either side of the splice.
+  "dist/about.html": ["founder", "process", "team", "prose-band", "final-cta"],
   "dist/pricing.html": ["plan-name", "plan-price"],
   "dist/contact.html": ["data-netlify", "form-name"],
   // Was "owner-photo-inline" until the initials badge was removed. These two

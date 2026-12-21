@@ -1,7 +1,6 @@
 ---
 import PeakLayout from "../layouts/PeakLayout.astro";
 import FinalCta from "../components/FinalCta.astro";
-import RecentWork from "../components/RecentWork.astro";
 import { splitPartial } from "../lib/partial";
 import "../styles/peak-about.css";
 import "../styles/peak-home.css";
@@ -49,7 +48,6 @@ const aboutSchema = JSON.stringify({
   canonicalPath="/about"
 >
   <Fragment set:html={beforeWork} />
-  <RecentWork tone="deep" id="work" />
   <Fragment set:html={betweenWorkAndCta} />
   <FinalCta heading="Get A Free SEO Review" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
   <Fragment set:html={afterCta} />

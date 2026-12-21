@@ -180,8 +180,13 @@ const faqSchema = JSON.stringify({
         <h2>Request your free local SEO review</h2>
 
         <div class="mk-field">
-          <label for="sr-name">Your name</label>
-          <input id="sr-name" name="name" type="text" autocomplete="name" placeholder="John Smith" required />
+          <label for="sr-site">Website or business name</label>
+          <input id="sr-site" name="website" type="text" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com, or Smith Plumbing" required />
+        </div>
+
+        <div class="mk-field">
+          <label for="sr-service">Your services and towns</label>
+          <input id="sr-service" name="service-town" type="text" placeholder="Plumbing in Marietta and Kennesaw, GA" required />
         </div>
 
         <div class="mk-field">
@@ -191,35 +196,11 @@ const faqSchema = JSON.stringify({
             name="email"
             type="email"
             autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
             placeholder="you@yourbusiness.com"
             required
           />
-        </div>
-
-        <div class="mk-field">
-          <label for="sr-business">Business name</label>
-          <input id="sr-business" name="business" type="text" autocomplete="organization" placeholder="Smith Plumbing" required />
-        </div>
-
-        <div class="mk-field">
-          <label for="sr-site">Business website</label>
-          <input id="sr-site" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com" required />
-        </div>
-
-        <div class="mk-field">
-          <label for="sr-service">Services and towns</label>
-          <input id="sr-service" name="service-town" type="text" placeholder="Plumbing in Marietta and Kennesaw, GA" required />
-        </div>
-
-        <div class="mk-field">
-          <label for="sr-note">
-            Anything I should know? <span class="mk-optional">(optional)</span>
-          </label>
-          <textarea
-            id="sr-note"
-            name="note"
-            rows="3"
-            placeholder="The jobs you want more of, or anything about your locations"></textarea>
         </div>
 
         <button type="submit">Send Me My Free Review</button>

@@ -100,51 +100,24 @@
             <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
           </p>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="name">Name <span class="required">*</span></label>
-              <input class="form-input" type="text" id="name" name="name" autocomplete="name" placeholder="John Smith" required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="business">Business Name</label>
-              <input class="form-input" type="text" id="business" name="business" placeholder="Smith Roofing Co.">
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="email">Email <span class="required">*</span></label>
-              <input class="form-input" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="phone">Phone (optional, for texts only)</label>
-              <input class="form-input" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(678) 793-2445">
-            </div>
+          <div class="form-group">
+            <label class="form-label" for="name">Name <span class="required">*</span></label>
+            <input class="form-input" type="text" id="name" name="name" autocomplete="name" placeholder="John Smith" required>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="website">Current website address</label>
-            <input class="form-input" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" id="website" name="website" placeholder="yourbusiness.com">
+            <label class="form-label" for="email">Email <span class="required">*</span></label>
+            <input class="form-input" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="service">What are you looking for?</label>
-            <select class="form-select" id="service" name="service">
-              <option value="">Select a service</option>
-              <option value="seo-review">Free local SEO review</option>
-              <option value="redesign">Website redesign</option>
-              <option value="web-design">New website</option>
-              <option value="local-seo">Local SEO</option>
-              <option value="other">Something else</option>
-            </select>
+            <label class="form-label" for="message">Message <span class="required">*</span></label>
+            <textarea class="form-textarea" id="message" name="message" placeholder="A sentence about your business and what you need." required></textarea>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="message">Message</label>
-            <textarea class="form-textarea" id="message" name="message" placeholder="Optional. A sentence about your business helps me come prepared."></textarea>
-          </div>
+          <p class="form-note form-note--route">
+            Want the free SEO review instead? <a href="/free-local-seo-review">Ask for it here</a> and I&rsquo;ll email it within 3 business days.
+          </p>
 
           <button type="submit" class="form-submit">
             Send My Request
@@ -159,23 +132,6 @@
 
         </form>
 
-        <script>
-          // Lets /contact?service=seo-review preselect the reason for the visit, so a
-          // request for a specific offer is distinguishable from a general enquiry.
-          // free-audit, mockup and both are the retired option values: links to them are
-          // still out there in older emails, so they map onto the offers that replaced
-          // them rather than landing on an empty select.
-          (function () {
-            var legacy = { "free-audit": "seo-review", mockup: "seo-review", both: "redesign" };
-            var want = new URLSearchParams(location.search).get("service");
-            if (!want) return;
-            want = legacy[want] || want;
-            var select = document.getElementById("service");
-            if (select && [].some.call(select.options, function (o) { return o.value === want; })) {
-              select.value = want;
-            }
-          })();
-        </script>
       </div>
 
     </div>
