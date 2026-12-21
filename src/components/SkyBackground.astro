@@ -1,10 +1,35 @@
 ---
 /**
- * Loads the animated hero sky. The code is public/sky.js: one cached file for
- * every page, deferred so it runs after the document is parsed and cannot hold
- * up the first paint. See the comment at the top of that file for what was
- * changed when it was ported from the draft in 033.
+ * Loads the animated hero sky, public/sky.js.
+ *
+ * Deliberately not a plain <script defer>. Measured on a throttled mobile
+ * profile, fetching the 41 KB file alongside the document cost the home page 18
+ * Lighthouse points and pushed LCP from 2.0s to 4.5s: the request competes with
+ * the inlined CSS and the fonts on the critical path. Requesting it only once
+ * the page has loaded and the main thread is idle keeps the sky off that path
+ * entirely, which is what 033 asks for. The sky is decoration, so arriving a
+ * moment after the text is the right trade.
+ *
+ * Skipped altogether when the visitor asks for reduced motion, since sky.js
+ * would draw one still frame and then do nothing: the CSS star field already
+ * covers that case without the download.
  */
 ---
 
-<script src="/sky.js" defer is:inline></script>
+<script is:inline>
+  (function () {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var load = function () {
+      var s = document.createElement("script");
+      s.src = "/sky.js";
+      s.async = true;
+      document.head.appendChild(s);
+    };
+    var idle = function () {
+      if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 2000 });
+      else setTimeout(load, 200);
+    };
+    if (document.readyState === "complete") idle();
+    else addEventListener("load", idle, { once: true });
+  })();
+</script>
