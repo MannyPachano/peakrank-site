@@ -1,20 +1,4 @@
-/*
- * Screenshot frames and the UES before and after pair.
- *
- * Moved out of peak-home.css so HomeBeforeAfter.astro and HeroWorkShot.astro
- * carry their own styles. The before and after section now also renders on the
- * trade pages, the city pages, /contractor-website-cost and
- * /wix-to-custom-website, which do not load the home stylesheet.
- */
 
-/*
- * Browser frame around a real screenshot. Replaces the laptop skeleton, which
- * drew invented content in CSS. The bar is three dots and nothing else, so it
- * reads as a browser without competing with the screenshot inside it.
- */
-.work-shot {
-  margin: 0;
-}
 
 .work-shot-frame {
   border-radius: 10px;
@@ -41,13 +25,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-
-.work-shot-caption {
-  margin-top: 0.75rem;
-  font-size: 0.85rem;
-  color: var(--text-mute);
-  text-align: center;
 }
 
 /* Before and after. */
@@ -98,4 +75,13 @@
   .ba-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* HeroWorkShot emits this caption when it is given one. No page passes one at
+   the moment, so a sweep of the built HTML cannot see it. */
+.work-shot-caption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-mute);
+  text-align: center;
 }

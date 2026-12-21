@@ -187,10 +187,6 @@ h1.hero-title {
     gap: 3rem;
   }
 
-  .hero-visual {
-    order: 2;
-  }
-
   .steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -206,17 +202,6 @@ h1.hero-title {
     grid-template-columns: 1fr;
   }
 
-  .offer-split {
-    grid-template-columns: 1fr;
-    margin-bottom: 2.5rem;
-  }
-
-  .offer-photo {
-    max-width: 400px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
   .offer-lead .section-eyebrow,
   .offer-lead h2.section-title,
   .offer-lead .section-intro {
@@ -228,26 +213,8 @@ h1.hero-title {
     margin-right: auto;
   }
 
-  .offer-lead .perks-grid {
-    margin-top: 2rem;
-    grid-template-columns: 1fr;
-  }
-
-  .offer-lead .offer-cta {
-    text-align: center;
-  }
-
   .plan.featured {
     transform: none;
-  }
-
-  .performance-inner {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .perf-scores {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -265,10 +232,6 @@ h1.hero-title {
   .btn-secondary {
     justify-content: center;
     text-align: center;
-  }
-
-  .perf-scores {
-    grid-template-columns: 1fr;
   }
 }
 

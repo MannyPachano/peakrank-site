@@ -212,12 +212,6 @@ form.form,
   z-index: 1;
 }
 
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.2rem;
-}
-
 .form-group {
   display: flex;
   flex-direction: column;
@@ -274,22 +268,6 @@ form.form,
   min-height: 140px;
   resize: vertical;
   line-height: 1.5;
-}
-
-.form-select {
-  appearance: none;
-  -webkit-appearance: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 14px;
-  padding-right: 2.5rem;
-  cursor: pointer;
-}
-
-.form-select option {
-  background: var(--bg-card);
-  color: var(--text);
 }
 
 .form-submit {
@@ -361,12 +339,6 @@ form.form,
 
   .form-card {
     padding: 2.2rem 1.8rem;
-  }
-}
-
-@media (max-width: 560px) {
-  .form-row {
-    grid-template-columns: 1fr;
   }
 }
 

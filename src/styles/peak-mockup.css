@@ -133,11 +133,6 @@
   font-weight: 500;
 }
 
-.mk-optional {
-  color: var(--mk-muted);
-  font-weight: 400;
-}
-
 .mk-field input,
 .mk-field textarea {
   font: inherit;

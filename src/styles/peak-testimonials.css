@@ -14,10 +14,6 @@
   background: var(--bg-deep);
 }
 
-.testimonials--base {
-  background: var(--bg);
-}
-
 .testimonials::before {
   content: "";
   position: absolute;
@@ -32,13 +28,6 @@
 .testimonials .container {
   position: relative;
   z-index: 2;
-}
-
-.testimonial-sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
 }
 
 /*
@@ -74,34 +63,6 @@
   }
 }
 
-.testimonial-quote {
-  font-family: "Roboto Slab", Georgia, serif;
-  /* Explicit so this decorative glyph does not pull in the 400 face on its own. */
-  font-weight: 700;
-  font-size: 4.5rem;
-  line-height: 0.8;
-  color: var(--accent);
-  position: absolute;
-  top: 1.2rem;
-  right: 1.8rem;
-  opacity: 0.25;
-  pointer-events: none;
-}
-
-.testimonial-stars {
-  display: flex;
-  gap: 3px;
-  color: var(--star);
-  margin-bottom: 1rem;
-}
-
-.testimonial-star {
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
-  flex-shrink: 0;
-}
-
 .testimonial-body {
   margin: 0;
 }
@@ -111,33 +72,6 @@
   line-height: 1.6;
   color: var(--text);
   margin-bottom: 1.5rem;
-}
-
-.testimonial-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
-}
-
-.testimonial-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--bg);
-  font-weight: 700;
-  font-size: 0.9rem;
-  letter-spacing: 0.02em;
-  flex-shrink: 0;
-}
-
-.testimonial-who {
-  min-width: 0;
 }
 
 .testimonial-name {

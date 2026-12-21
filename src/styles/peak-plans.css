@@ -53,22 +53,6 @@
   border-color: rgba(255, 138, 61, 0.3);
 }
 
-.plan-badge {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--accent);
-  color: var(--bg);
-  padding: 0.4rem 1.2rem;
-  border-radius: 100px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
 h2.plan-name,
 h3.plan-name {
   font-family: "Roboto Slab", Georgia, serif;
@@ -136,20 +120,6 @@ h3.plan-name {
   height: 18px;
   color: var(--accent);
   margin-top: 3px;
-}
-
-/*
- * Add-ons and exclusions used to be conveyed by an unlabelled icon plus
- * line-through, neither of which a screen reader announces, so a card with add-ons
- * read out as including things it does not. The sr-only prefixes in the markup
- * carry the meaning now; these are only the visual cue.
- */
-.plan-perk--addon {
-  color: var(--text-body);
-}
-
-.plan-perk--addon svg {
-  color: var(--blue-glow);
 }
 
 .plan-perk--excluded {
@@ -254,4 +224,31 @@ h3.plan-name {
   .pricing-grid--page .plan {
     padding: 2.5rem 1.8rem;
   }
+}
+
+/* PricingPlans renders these two only when a plan carries a badge or an add-on
+   perk. No current page passes either, so a sweep of the built HTML cannot see
+   them, but the component still emits them. */
+.plan-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.4rem 1.2rem;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.plan-perk--addon {
+  color: var(--text-body);
+}
+
+.plan-perk--addon svg {
+  color: var(--blue-glow);
 }
