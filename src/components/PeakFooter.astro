@@ -1,5 +1,6 @@
 ---
 import { business, copyrightYear } from "../data/business";
+import FooterMoon from "./FooterMoon.astro";
 import { locations } from "../data/locations";
 import { trades } from "../data/trades";
 ---
@@ -103,6 +104,7 @@ import { trades } from "../data/trades";
 
     <div class="footer-bottom">
       <div>© Copyright {copyrightYear} {business.name}</div>
+      <FooterMoon />
       <div>
         <a href="/privacy">Privacy Policy</a>
         <a href="/terms">Terms Of Use</a>

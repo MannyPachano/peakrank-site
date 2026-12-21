@@ -1,0 +1,73 @@
+---
+/**
+ * Tonight's moon in the footer, in its real phase.
+ *
+ * The phase uses the same synodic-month formula as the sky in public/sky.js, so
+ * the footer and the moon drawn over the ridge always agree.
+ *
+ * Drawn, not shaded with an image. In the mask, white shows the lit face:
+ *   - a white disc is the whole moon,
+ *   - a black rectangle covers the half that is always dark in this half of the
+ *     cycle (the left half while waxing, the right half while waning),
+ *   - an ellipse at the centre, as wide as R * |cos(2 pi phase)|, finishes the
+ *     terminator: black before half lit, where it eats into the lit side and
+ *     leaves a crescent, white after, where it cuts the shadow back to a
+ *     gibbous.
+ * That gives a new moon at phase 0, first quarter at 0.25, full at 0.5 and last
+ * quarter at 0.75.
+ *
+ * Hidden until the script runs, so a visitor without JavaScript is not shown a
+ * moon stuck at one phase.
+ */
+---
+
+<span class="footer-moon" id="footer-moon" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
+    <defs>
+      <mask id="footer-moon-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <circle cx="12" cy="12" r="9" fill="#fff"></circle>
+        <rect id="footer-moon-half" x="3" y="3" width="9" height="18" fill="#000"></rect>
+        <ellipse id="footer-moon-term" cx="12" cy="12" rx="9" ry="9" fill="#000"></ellipse>
+      </mask>
+    </defs>
+    <circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.1)"></circle>
+    <circle cx="12" cy="12" r="9" fill="#e8eef7" mask="url(#footer-moon-mask)"></circle>
+  </svg>
+  <span class="footer-moon-text" id="footer-moon-text"></span>
+</span>
+
+<script is:inline>
+  (function () {
+    var wrap = document.getElementById("footer-moon");
+    if (!wrap) return;
+
+    /* Same formula as public/sky.js, so the two moons never disagree. */
+    var phase = ((((Date.now() / 864e5 - 10962.7586) / 29.530588853) % 1) + 1) % 1;
+    var waxing = phase < 0.5;
+    var k = Math.cos(phase * Math.PI * 2); // 1 at new, -1 at full, 0 at a quarter
+
+    var half = document.getElementById("footer-moon-half");
+    var term = document.getElementById("footer-moon-term");
+
+    /* The dark half: the left while waxing, the right while waning. */
+    half.setAttribute("x", waxing ? "3" : "12");
+
+    term.setAttribute("rx", String(Math.abs(k) * 9));
+    term.setAttribute("fill", k > 0 ? "#000" : "#fff");
+
+    var name;
+    if (phase < 0.02 || phase >= 0.98) name = "new moon";
+    else if (phase < 0.23) name = "waxing crescent";
+    else if (phase < 0.27) name = "first quarter";
+    else if (phase < 0.48) name = "waxing gibbous";
+    else if (phase < 0.52) name = "full moon";
+    else if (phase < 0.73) name = "waning gibbous";
+    else if (phase < 0.77) name = "last quarter";
+    else name = "waning crescent";
+
+    var label = "Tonight's moon: " + name;
+    wrap.setAttribute("title", label);
+    document.getElementById("footer-moon-text").textContent = label;
+    wrap.hidden = false;
+  })();
+</script>

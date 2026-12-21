@@ -252,3 +252,18 @@ main#main-content.error-main {
     justify-content: center;
   }
 }
+
+/* The hiker is a scene, not an icon, so it is wider than the circle it
+   replaced and keeps its own aspect ratio. */
+.error-hiker {
+  width: min(22rem, 80vw);
+  height: auto;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.error-hiker svg {
+  width: 100%;
+  height: auto;
+}
