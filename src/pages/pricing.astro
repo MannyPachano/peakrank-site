@@ -2,17 +2,20 @@
 import PeakLayout from "../layouts/PeakLayout.astro";
 import FinalCta from "../components/FinalCta.astro";
 import PricingPlans from "../components/PricingPlans.astro";
+import PriceCalculator from "../components/PriceCalculator.astro";
 import { splitPartial } from "../lib/partial";
 import "../styles/peak-pricing-page.css";
 import html from "../partials/pricing-main.html?raw";
 
 const [
-  beforePlans,
+  beforeCalc,
+  betweenCalcAndPlans,
   afterPlans,
   afterFinalCta,
 ] = splitPartial(
   html,
   "pricing-main.html",
+  "<!--PRICE_CALC-->",
   "<!--PRICING_PLANS-->",
   "<!--FINAL_CTA-->",
 );
@@ -66,7 +69,9 @@ const faqSchema = JSON.stringify({
   canonicalPath="/pricing"
   bodyClass="page-pricing"
 >
-  <Fragment set:html={beforePlans} />
+  <Fragment set:html={beforeCalc} />
+  <PriceCalculator />
+  <Fragment set:html={betweenCalcAndPlans} />
   <PricingPlans variant="page" headingLevel="h2" />
   <Fragment set:html={afterPlans} />
   <FinalCta heading="Ready To Get The Site You Always Wanted?" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />

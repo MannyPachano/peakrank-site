@@ -890,3 +890,168 @@ footer ul a:hover {
   outline: 3px solid var(--accent-bright);
   outline-offset: 2px;
 }
+
+/* ---------------------------------------------------------------------------
+   The SEO price calculator (components/PriceCalculator.astro).
+   Shared because it appears on the home page hero and on /pricing. Panel
+   styling only: the arithmetic and the wording live in the component.
+   --------------------------------------------------------------------------- */
+.price-calc {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.75rem;
+}
+
+.price-calc-title {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 1.25rem;
+}
+
+.price-stepper label {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text-mute);
+  margin-bottom: 0.6rem;
+}
+
+.price-ctrl {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.price-ctrl button {
+  flex: none;
+  width: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.price-ctrl button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 16px or larger, so iOS does not zoom the page when the field is focused. */
+.price-ctrl input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.7rem 0.5rem;
+}
+
+.price-ctrl input:focus-visible,
+.price-ctrl button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.price-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.35rem;
+}
+
+.price-amount b {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.price-amount span {
+  font-size: 0.95rem;
+  color: var(--text-mute);
+}
+
+.price-total {
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.price-points {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.price-points li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 0.92rem;
+  color: var(--text-mute);
+  line-height: 1.55;
+}
+
+.price-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.price-refund {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.price-refund h3,
+.price-refund h4 {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 0.6rem;
+}
+
+.price-refund p {
+  font-size: 0.92rem;
+  color: var(--text-mute);
+  line-height: 1.6;
+  margin: 0 0 0.6rem;
+}
+
+.price-refund details {
+  margin-top: 0.9rem;
+}
+
+.price-refund summary {
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.price-refund details[open] summary {
+  margin-bottom: 0.7rem;
+}
+
+.price-refund details p:last-child {
+  margin-bottom: 0;
+}

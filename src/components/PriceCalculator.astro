@@ -1,0 +1,109 @@
+---
+/**
+ * The SEO price calculator: locations in, monthly and four month totals out.
+ *
+ * The only place on the site where the rates are computed rather than written
+ * out, so the arithmetic lives here once. Rates, from /terms:
+ *   monthly      = 799 + 100 * max(locations - 5, 0)
+ *   four months  = 4 * monthly
+ *   maintenance  = 399 +  50 * max(locations - 5, 0)
+ *
+ * Rendered server side at one location, so the panel is complete and correct
+ * before any JavaScript runs. The script only updates it as the number changes.
+ */
+interface Props {
+  /** Heading above the panel. */
+  heading?: string;
+  /** Rendered as an h2 by default; the hero needs an h3 so the page keeps one h1. */
+  level?: "h2" | "h3";
+}
+const { heading = "Monthly SEO pricing", level = "h2" } = Astro.props;
+const Heading = level;
+const SubHeading = level === "h2" ? "h3" : "h4";
+---
+
+<div class="price-calc">
+  <Heading class="price-calc-title">{heading}</Heading>
+
+  <div class="price-stepper">
+    <label for="pc-loc">How many locations do you have?</label>
+    <div class="price-ctrl">
+      <button type="button" data-pc-minus aria-label="One fewer location">&minus;</button>
+      <input id="pc-loc" data-pc-input type="number" min="1" max="200" value="1" inputmode="numeric" />
+      <button type="button" data-pc-plus aria-label="One more location">+</button>
+    </div>
+  </div>
+
+  <p class="price-amount"><b data-pc-monthly>$799</b><span>a month</span></p>
+  <p class="price-total" data-pc-total>4 month minimum, $3,196 in total</p>
+
+  <ul class="price-points">
+    <li data-pc-extra>One location. $799 also covers up to 5 locations.</li>
+    <li>Website changes and any rebuild the SEO needs are included.</li>
+    <li data-pc-maint>Optional maintenance after month 4 is $399 a month.</li>
+  </ul>
+
+  <div class="price-refund">
+    <SubHeading>Refund if the written goals are missed</SubHeading>
+    <p>Before I start, you and I agree on measurable goals in writing.</p>
+    <p data-pc-refund>If I miss those goals after 120 days, I refund all four payments within 14 days.</p>
+    <details>
+      <summary>Goals and refund conditions</summary>
+      <p>I record your starting numbers and check them the same way on day 120. Goals can cover pages published, first-page search results in agreed towns, or more calls, direction requests or website visits from your Google listing. Map rankings are excluded.</p>
+      <p>Give me website and Google listing access within 7 days of the start date, and approve or correct content within 5 business days of receiving it. If someone else undoes the work, we reset the goals and restart the four months. Completed maintenance and third-party costs are excluded.</p>
+      <p><a href="/terms#seo-guarantee">Read the full refund terms</a></p>
+    </details>
+  </div>
+</div>
+
+<script>
+  /* Every panel on the page updates itself, so the component can appear twice. */
+  for (const root of document.querySelectorAll<HTMLElement>(".price-calc")) {
+    const input = root.querySelector<HTMLInputElement>("[data-pc-input]");
+    if (!input) continue;
+    const pick = (sel: string) => root.querySelector<HTMLElement>(sel);
+    const money = (n: number) => "$" + n.toLocaleString("en-US");
+
+    const update = () => {
+      const n = Math.max(1, Math.min(200, parseInt(input.value, 10) || 1));
+      const extra = Math.max(n - 5, 0);
+      const monthly = 799 + extra * 100;
+      const maint = 399 + extra * 50;
+
+      const m = pick("[data-pc-monthly]");
+      if (m) m.textContent = money(monthly);
+      const t = pick("[data-pc-total]");
+      if (t) t.textContent = `4 month minimum, ${money(4 * monthly)} in total`;
+      const e = pick("[data-pc-extra]");
+      if (e)
+        e.textContent =
+          n === 1
+            ? "One location. $799 also covers up to 5 locations."
+            : extra === 0
+              ? "$799 covers up to 5 locations."
+              : extra === 1
+                ? "$799 covers 5 locations, plus $100 a month for the sixth."
+                : `$799 covers 5 locations, plus $100 a month for each of the other ${extra}.`;
+      const mt = pick("[data-pc-maint]");
+      if (mt)
+        mt.textContent =
+          `Optional maintenance after month 4 is ${money(maint)} a month` +
+          (extra ? ", including $50 for each location past 5." : ".");
+      const r = pick("[data-pc-refund]");
+      if (r)
+        r.textContent =
+          n === 1
+            ? "If I miss those goals after 120 days, I refund all four payments within 14 days."
+            : "I check each location separately after 120 days. For each location that misses its goals, I refund its share of all four payments within 14 days.";
+    };
+
+    input.addEventListener("input", update);
+    const step = (by: number) => {
+      input.value = String(Math.max(1, Math.min(200, (parseInt(input.value, 10) || 1) + by)));
+      update();
+    };
+    root.querySelector("[data-pc-minus]")?.addEventListener("click", () => step(-1));
+    root.querySelector("[data-pc-plus]")?.addEventListener("click", () => step(1));
+    update();
+  }
+</script>

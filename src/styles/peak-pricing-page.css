@@ -182,3 +182,68 @@
   color: var(--accent-bright);
 }
 
+
+/* ---------------------------------------------------------------------------
+   The calculator band: the panel on the left, the written rates on the right,
+   so the number a visitor produces sits beside the rule that produced it.
+   --------------------------------------------------------------------------- */
+.pricing-calc-band {
+  padding: 3.5rem 0 1rem;
+}
+
+.pricing-calc-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.pricing-calc-copy h2 {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 1.25rem;
+}
+
+.pricing-calc-copy h3 {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 1.5rem 0 0.5rem;
+}
+
+.pricing-calc-copy h3:first-of-type {
+  margin-top: 0;
+}
+
+.pricing-calc-copy p {
+  color: var(--text-mute);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.pricing-calc-note {
+  margin-top: 1.75rem !important;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 860px) {
+  .pricing-calc-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.pricing-calc-copy a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pricing-calc-copy a:hover {
+  color: var(--accent-bright);
+}
