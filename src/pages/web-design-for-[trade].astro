@@ -24,7 +24,7 @@ export function getStaticPaths() {
 const { trade } = Astro.props;
 const slug = `web-design-for-${trade.slug}`;
 const path = `/${slug}`;
-const mockupHref = `/free-homepage-mockup?ref=${slug}`;
+const reviewHref = `/free-local-seo-review?ref=${slug}`;
 const planPages = trade.pages.length;
 const planTotal = planPages * 80;
 const otherTrades = trades.filter((other) => other.slug !== trade.slug);
@@ -40,11 +40,10 @@ const siteArticle = /^(?:[AEIOU]|HVAC)/.test(trade.siteHeading) ? "An" : "A";
       <h1>{trade.h1}</h1>
       <p class="subtitle">{trade.subtitle}</p>
       <p>
-        Unlimited design changes, and your money back if you're not 100% happy with the design. See
-        your new homepage for free before you pay anything.
+        Unlimited design changes, and your money back if you're not 100% happy with the design.
       </p>
-      <a href={mockupHref} class="btn-primary">
-        Get A Free Homepage Mockup
+      <a href={reviewHref} class="btn-primary">
+        Get A Free SEO Review
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6"></path>
         </svg>
@@ -105,17 +104,19 @@ const siteArticle = /^(?:[AEIOU]|HVAC)/.test(trade.siteHeading) ? "An" : "A";
           A website gives Google something to rank. Getting into the map results for searches in
           your towns takes ongoing work on your Google Business Profile, citations and reviews. My
           local SEO service starts at $799 a month with a 4 month minimum. You and I agree on the targets in writing
-          writing before I start, and if they aren't met after 4 months, you get all four payments back.
+          before I start, and if they aren't met after 4 months, you get all four payments back.
           After that it's $399 a month if you want to keep going. The
           <a href="/local-seo">local SEO page</a> explains the work.
         </p>
 
-        <h2>Get A Free Homepage Mockup Of Your New {trade.siteHeading}</h2>
+        <h2>How To Get A Free SEO Review For Your {trade.siteHeading}</h2>
         <p>
-          Send me your current website address, or a few lines about your business if you don't
-          have a site yet. Within 3 business days I email you a design of your new homepage. It costs
-          nothing and you're under no obligation. If you like it, I design the rest of the pages at
-          $80 each. <a href={mockupHref}>Request your free homepage mockup</a>, or text
+          To request a free SEO review, send me your website address. If you don&rsquo;t have a
+          site yet, send me a few lines about your business instead. Within 3 business days,
+          I&rsquo;ll email you a review that shows where your business stands in search and the
+          first three things I&rsquo;d fix. There&rsquo;s no obligation. If the review points to a
+          new site, I charge $80 per designed page.
+          <a href={reviewHref}>Request a review</a>, or text
           <a href={business.smsHref}>{business.phoneDisplay}</a> or email
           <a href={`mailto:${business.email}`}>{business.email}</a>.
         </p>
@@ -151,8 +152,8 @@ const siteArticle = /^(?:[AEIOU]|HVAC)/.test(trade.siteHeading) ? "An" : "A";
   />
 
   <FinalCta
-    heading={`See Your New ${trade.siteHeading} Before You Pay`}
-    ctaLabel="Get A Free Homepage Mockup"
-    ctaHref={mockupHref}
+    heading={`How Your ${trade.siteHeading} Shows Up In Local Search`}
+    ctaLabel="Get A Free SEO Review"
+    ctaHref={reviewHref}
   />
 </PeakLayout>

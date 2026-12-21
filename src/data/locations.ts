@@ -43,7 +43,7 @@ export const locations: Location[] = [
     city: "Kennesaw",
     shortName: "Kennesaw",
     description:
-      "Web design and local SEO for Kennesaw, GA small businesses. Hand-coded sites at $80 per designed page from one developer you can text or email.",
+      "Web design and local SEO for Kennesaw, GA small businesses. Hand-coded sites at $80 per designed page from one developer you can call, text or email.",
     intro:
       "Kennesaw is a competitive place to be a small business online. You are up against national franchise locations with corporate marketing budgets, and against the same handful of contractors who have been buying ads here for years. The good news is that most of them are running slow template sites, and that is a gap you can walk straight through.",
     sections: [
@@ -171,7 +171,7 @@ export const locations: Location[] = [
     city: "Acworth",
     shortName: "Acworth",
     description:
-      "Web design and local SEO for Acworth, GA small businesses. Custom coded sites at $80 per designed page and a free homepage mockup in 3 business days.",
+      "Web design and local SEO for small businesses in Acworth, GA. Custom coded sites at $80 per designed page. Free SEO review within 3 business days.",
     intro:
       "Acworth sits at the north end of Cobb County, where I-75, US 41 and Highway 92 meet Lake Acworth and Lake Allatoona. It's known as the Lake City, and that shapes who searches for local businesses here: people who live in the neighborhoods off Highway 92 and US 41, and people who come up for the lakes in spring and summer.",
     sections: [
@@ -193,7 +193,7 @@ export const locations: Location[] = [
         heading: "New Acworth Homeowners Search For Home Services",
         body: [
           "Acworth grew from about 20,400 people in 2010 to about 22,400 in 2020, according to the US Census. People who just moved in don't have a plumber, a roofer or a lawn service yet, so they search for one and pick from the first few results.",
-          "The businesses that show up with a fast site that clearly says what they do and where they work get the first chance at that work. That's the site I build, and the free homepage mockup lets you see it before you pay.",
+          "The businesses that show up with a fast site that clearly says what they do and where they work get the first chance at that work. That's the site I build.",
         ],
       },
     ],
@@ -208,7 +208,7 @@ export const locations: Location[] = [
     faq: [
       {
         q: "Do you work with businesses in Acworth?",
-        a: "Yes. I'm from Marietta, a short drive down I-75, and I work with small businesses in Acworth by email and text.",
+        a: "Yes, I'm from Marietta, a short drive down I-75, and I work with small businesses in Acworth by phone, text and email.",
       },
       {
         q: "Can my site cover customers outside the Acworth city limits?",
@@ -219,8 +219,8 @@ export const locations: Location[] = [
         a: "The same as everywhere else I work: $80 per designed page. A 5 page site is $400, paid half to start and half at launch.",
       },
       {
-        q: "How do I see a design before I pay?",
-        a: "Request a free homepage mockup. I design your new homepage within 3 business days, and it costs nothing.",
+        q: "Can I see the design before I approve it?",
+        a: "Yes. After your first payment, I'll email you a full draft of every page so you can see the design before you approve it. You can ask for as many changes as you need. If you're not happy with the design before you approve it, I'll refund everything you've paid.",
       },
     ],
   },
@@ -229,7 +229,7 @@ export const locations: Location[] = [
     city: "Canton",
     shortName: "Canton",
     description:
-      "Web design and local SEO for Canton, GA small businesses in Cherokee County. Custom coded sites at $80 per designed page, with a free homepage mockup.",
+      "Web design and local SEO for small businesses in Canton, GA and Cherokee County. Custom coded sites at $80 per designed page. Free SEO review.",
     intro:
       "Canton is the county seat of Cherokee County, about forty miles north of Atlanta on I-575, with the Etowah River running through the middle of town. It has grown fast: from about 7,700 people in 2000 to about 33,000 in 2020. Most of those new residents arrived without a plumber, a roofer or a lawn service, so they search, and they pick from what Google shows them.",
     sections: [
@@ -250,7 +250,7 @@ export const locations: Location[] = [
       {
         heading: "New Canton Neighborhoods Mean New Customers For Home Services",
         body: [
-          "New subdivisions bring steady demand for HVAC service, landscaping, pest control, cleaning and repairs. A homeowner who just moved in doesn't know any local names yet. They search for the service and the town, compare two or three sites and contact the one that answers their questions fastest.",
+          "New subdivisions bring steady demand for HVAC service, landscaping, cleaning and repairs. A homeowner who just moved in doesn't know any local names yet. They search for the service and the town, compare two or three sites and contact the one that answers their questions fastest.",
           "That is where a fast, clear website earns its cost. It should say what you do, which parts of Cherokee County you cover and how to reach you, on a phone, in a few seconds.",
         ],
       },
@@ -258,7 +258,7 @@ export const locations: Location[] = [
     industries: [
       "Home services and contractors",
       "Landscaping and lawn care",
-      "Pest control and cleaning",
+      "Auto repair and tire shops",
       "Restaurants and shops in downtown Canton",
       "Retail along Riverstone Parkway",
       "Medical and professional offices",
@@ -266,7 +266,7 @@ export const locations: Location[] = [
     faq: [
       {
         q: "Do you work with businesses in Canton and the rest of Cherokee County?",
-        a: "Yes. I work with small businesses in Canton, Holly Springs, Ball Ground, Woodstock and the rest of Cherokee County by email and text.",
+        a: "Yes, I work with small businesses in Canton, Holly Springs, Ball Ground, Woodstock and the rest of Cherokee County by phone, text and email.",
       },
       {
         q: "Should my site have a page for each town I serve?",
@@ -277,8 +277,8 @@ export const locations: Location[] = [
         a: "$80 per designed page, the same as everywhere I work. A 5 page site is $400, half up front and half at launch.",
       },
       {
-        q: "What happens after the free homepage mockup?",
-        a: "If you like it, I design the remaining pages at $80 each, with unlimited design changes. If you don't, you owe nothing.",
+        q: "What happens after you send the proposal?",
+        a: "If you accept the proposal, I'll invoice you for half up front. Once that payment comes through, I'll design every page, and you can ask for as many design changes as you need. If you don't accept the proposal, you owe nothing.",
       },
     ],
   },
@@ -287,7 +287,7 @@ export const locations: Location[] = [
     city: "Cartersville",
     shortName: "Cartersville",
     description:
-      "Web design and local SEO for Cartersville, GA and Bartow County businesses. Custom coded sites at $80 per designed page, with a free homepage mockup.",
+      "Custom coded websites at $80 per designed page for businesses in Cartersville, GA and Bartow County. Local SEO services and a free SEO review.",
     intro:
       "Cartersville is the county seat of Bartow County, about 42 miles northwest of downtown Atlanta on I-75. US 41, US 411 and State Route 20 all run through town, the Etowah River passes nearby, and Lake Allatoona and Red Top Mountain State Park sit just outside the city limits. About 23,200 people lived in the city in 2020, and the businesses here serve customers from across the county.",
     sections: [
@@ -308,7 +308,7 @@ export const locations: Location[] = [
       {
         heading: "Manufacturing Employers And The Service Work Around Them",
         body: [
-          "Manufacturing is a big part of the Cartersville economy, with employers such as Shaw Industries, Anheuser-Busch and Komatsu, and Piedmont Cartersville Medical Center is in town too. Plants and offices need commercial cleaning, HVAC, electrical work and pest control, and the people who work there need the same services at home.",
+          "Manufacturing is a big part of the Cartersville economy, with employers such as Shaw Industries, Anheuser-Busch and Komatsu, and Piedmont Cartersville Medical Center is in town too. Plants and offices need commercial cleaning, HVAC and electrical work, and the people who work there need the same services at home.",
           "If you take commercial jobs, a separate commercial page lets a facility manager see that right away without reading through your residential services.",
         ],
       },
@@ -324,7 +324,7 @@ export const locations: Location[] = [
     faq: [
       {
         q: "Do you work with businesses in Cartersville and the rest of Bartow County?",
-        a: "Yes. My business is based in Marietta, down I-75 in Cobb County, and I work with small businesses across Bartow County by email and text.",
+        a: "Yes, my business is based in Marietta, down I-75 in Cobb County, and I work with small businesses across Bartow County by phone, text and email.",
       },
       {
         q: "Should my site have separate pages for residential and commercial work?",
@@ -345,7 +345,7 @@ export const locations: Location[] = [
     city: "Powder Springs",
     shortName: "Powder Springs",
     description:
-      "Web design and local SEO for Powder Springs, GA businesses in southwest Cobb County. Custom coded sites at $80 per page and a free homepage mockup.",
+      "Web design and local SEO for businesses in Powder Springs, GA, in southwest Cobb County. Custom coded sites at $80 per page. Free SEO review.",
     intro:
       "Powder Springs is in southwest Cobb County, about 22 miles west of downtown Atlanta by US 278 and I-20. The city grew from about 13,900 people in 2010 to about 16,900 in 2020, and it takes its name from the seven springs inside the city limits. Most businesses here are small and local, and most of their customers find them on a phone.",
     sections: [
@@ -367,7 +367,7 @@ export const locations: Location[] = [
         heading: "Small Local Companies Compete With Metro Atlanta Advertisers",
         body: [
           "A Powder Springs homeowner who searches for a plumber or a roofer sees results from across southwest Cobb and from large metro Atlanta companies with big ad budgets. A small local company can still hold its own with a site that loads fast, names the towns it covers and makes it easy to get in touch from a phone.",
-          "That's the site I build, at $80 per designed page, and the free homepage mockup lets you see it before you pay.",
+          "That's the site I build, at $80 per designed page.",
         ],
       },
     ],
@@ -377,12 +377,12 @@ export const locations: Location[] = [
       "Restaurants and shops in downtown Powder Springs",
       "Businesses near the Silver Comet Trail",
       "Auto repair",
-      "Cleaning and pest control",
+      "Cleaning and handyman work",
     ],
     faq: [
       {
         q: "Do you work with businesses in Powder Springs?",
-        a: "Yes. My business is based in Marietta, also in Cobb County, and I work with Powder Springs businesses by email and text.",
+        a: "Yes, my business is based in Marietta, also in Cobb County, and I work with Powder Springs businesses by phone, text and email.",
       },
       {
         q: "Can my site cover Hiram, Austell and Dallas too?",
@@ -393,8 +393,8 @@ export const locations: Location[] = [
         a: "$80 per designed page. A 5 page site is $400, with half due to start and half at launch.",
       },
       {
-        q: "What do I need to send for the free homepage mockup?",
-        a: "Your current website address, or a few lines about your business if you don't have a site yet. I email you the design within 3 business days.",
+        q: "What do I need to send to get started?",
+        a: "Send me your current website address and a list of the pages you want. If you don't have a site yet, send a few lines about your business instead of a website address. I'll reply with a one-page proposal that lists every page, the total price and the timeline.",
       },
     ],
   },
@@ -403,7 +403,7 @@ export const locations: Location[] = [
     city: "Dallas",
     shortName: "Dallas",
     description:
-      "Web design and local SEO for Dallas, GA and Paulding County businesses. Custom coded sites at $80 per designed page, with a free homepage mockup.",
+      "Web design for businesses in Dallas, GA and Paulding County. Custom coded sites at $80 per designed page. Local SEO and a free SEO review.",
     intro:
       "Dallas is the county seat of Paulding County, about 30 miles from downtown Atlanta. US 278 runs through town, where it meets State Routes 61 and 120, and the Silver Comet Trail crosses the county. The city grew from about 11,500 people in 2010 to about 14,000 in 2020, and Paulding County grew from about 142,000 to about 169,000 over the same years.",
     sections: [
@@ -417,7 +417,7 @@ export const locations: Location[] = [
       {
         heading: "Paulding County Is One Of The Fastest Growing Counties In Georgia",
         body: [
-          "The New Georgia Encyclopedia lists Paulding among the fastest-growing counties in the state, and parts of it have become bedroom communities for Cobb County and Atlanta. Every new household needs HVAC service, pest control, lawn care, cleaning and repairs, and most of them don't know any local names yet.",
+          "The New Georgia Encyclopedia lists Paulding among the fastest-growing counties in the state, and parts of it have become bedroom communities for Cobb County and Atlanta. Every new household needs HVAC service, lawn care, cleaning and repairs, and most of them don't know any local names yet.",
           "People searching after a move compare two or three results on a phone and contact whichever one answers their questions fastest. A fast site that names the Paulding towns you serve gets that first chance.",
         ],
       },
@@ -431,7 +431,7 @@ export const locations: Location[] = [
     ],
     industries: [
       "Home services and contractors",
-      "HVAC, pest control and lawn care for new homeowners",
+      "HVAC, lawn care and cleaning for new homeowners",
       "Cleaning services",
       "Restaurants and shops in downtown Dallas",
       "Auto repair",
@@ -440,7 +440,7 @@ export const locations: Location[] = [
     faq: [
       {
         q: "Do you work with businesses in Dallas and the rest of Paulding County?",
-        a: "Yes. I work with small businesses in Dallas, Hiram and across Paulding County by email and text.",
+        a: "Yes, I work with small businesses in Dallas, Hiram and across Paulding County by phone, text and email.",
       },
       {
         q: "How do I keep my site from being confused with Dallas, Texas?",

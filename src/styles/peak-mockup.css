@@ -1,10 +1,15 @@
 /*
- * /free-homepage-mockup
+ * The light pages: /free-local-seo-review and /websites-for-contractors.
  *
- * The one light page on the site. The design Manny approved alternates white
- * and off-white panels with two dark bands (the hero and the closing CTA), so
- * the form card reads as the brightest thing on the screen. Colours come from
- * the shared tokens wherever one exists; the two that do not are declared here.
+ * Named after /free-homepage-mockup, the page it was written for, which was
+ * retired in December 2026 when the free homepage mockup offer was dropped.
+ * The file and its .page-mockup class keep that name because renaming them
+ * would touch every rule here for no visible change.
+ *
+ * The design Manny approved alternates white and off-white panels with two
+ * dark bands (the hero and the closing CTA), so the form card reads as the
+ * brightest thing on the screen. Colours come from the shared tokens wherever
+ * one exists; the two that do not are declared here.
  */
 
 .page-mockup {

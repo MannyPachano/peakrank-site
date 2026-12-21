@@ -17,7 +17,7 @@ export function getStaticPaths() {
 
 const { location } = Astro.props;
 const path = `/web-design-${location.slug}`;
-const mockupHref = `/free-homepage-mockup?ref=web-design-${location.slug}`;
+const reviewHref = `/free-local-seo-review?ref=web-design-${location.slug}`;
 ---
 
 <PeakLayout
@@ -34,8 +34,8 @@ const mockupHref = `/free-homepage-mockup?ref=web-design-${location.slug}`;
       <p>
         $80 per designed page, unlimited revisions, money back if you are not satisfied.
       </p>
-      <a href={mockupHref} class="btn-primary">
-        Get A Free Homepage Mockup
+      <a href={reviewHref} class="btn-primary">
+        Get A Free SEO Review
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6"></path>
         </svg>
@@ -90,11 +90,14 @@ const mockupHref = `/free-homepage-mockup?ref=web-design-${location.slug}`;
           <a href="/pricing">pricing page</a> has the full details.
         </p>
 
-        <h2>How To Start With A Free Homepage Mockup</h2>
+        <h2>How To Get Your Free SEO Review</h2>
         <p>
-          Send me your website address and I will design a new homepage for your business for
-          free. There is no charge and no obligation. If you like it, I design the rest of the
-          site at $80 per page. <a href={mockupHref}>Request your free mockup</a>, or
+          Request a free SEO review by sending me your website address and the towns where you
+          want to show up in search. Within 3 business days, I&rsquo;ll email you a review that
+          shows where your business stands, who&rsquo;s ahead of you and the first three things
+          I&rsquo;d fix. I&rsquo;ll also flag anything on the site itself that&rsquo;s holding you
+          back. There&rsquo;s no obligation. If your site needs a rebuild, I charge $80 per
+          designed page. <a href={reviewHref}>Request a review</a>, or
           <a href={business.smsHref}>text {business.phoneDisplay}</a>.
         </p>
 
@@ -126,5 +129,5 @@ const mockupHref = `/free-homepage-mockup?ref=web-design-${location.slug}`;
 
   <HomeBeforeAfter />
 
-  <FinalCta heading={`Ready To Get Found in ${location.city}?`} ctaLabel="Get A Free Homepage Mockup" ctaHref={mockupHref} />
+  <FinalCta heading={`Ready To Get Found in ${location.city}?`} ctaLabel="Get A Free SEO Review" ctaHref={reviewHref} />
 </PeakLayout>

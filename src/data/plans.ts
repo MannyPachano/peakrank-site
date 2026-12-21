@@ -26,9 +26,9 @@ export interface Plan {
   /** Small line above the price, e.g. "Starting at". Omitted when absent. */
   priceLabel?: string;
   /**
-   * The free offer this service leads with. Website work goes to the homepage
-   * mockup landing page, SEO to the review request, so one card can no longer
-   * send people to the other service's offer.
+   * The free offer this service leads with. Both cards now point at the free
+   * SEO review: the free homepage mockup it replaced was retired in December
+   * 2026, so there is no second free offer to send website buyers to.
    */
   ctaLabel: string;
   ctaHref: string;
@@ -57,8 +57,8 @@ export const plans: Plan[] = [
   },
   {
     id: "website",
-    ctaLabel: "Get A Free Homepage Mockup",
-    ctaHref: "/free-homepage-mockup",
+    ctaLabel: "Get A Free SEO Review",
+    ctaHref: "/free-local-seo-review",
     name: "Website Redesign",
     tagline: "Priced per designed page. A 5 page site is $400.",
     price: "$80",

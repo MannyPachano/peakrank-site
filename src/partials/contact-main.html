@@ -24,9 +24,11 @@
             </svg>
           </div>
           <div class="info-body">
-            <div class="info-label">Text Me</div>
+            <div class="info-label">Call or Text Me</div>
+            <div class="info-value"><a href="tel:+14044458191">(404) 445-8191</a></div>
+            <div class="info-sub">For calls</div>
             <div class="info-value"><a href="sms:+16787932445">(678) 793-2445</a></div>
-            <div class="info-sub">Texting gets the fastest reply.</div>
+            <div class="info-sub">For texts</div>
           </div>
         </div>
 
@@ -127,7 +129,6 @@
             <label class="form-label" for="service">What are you looking for?</label>
             <select class="form-select" id="service" name="service">
               <option value="">Select a service</option>
-              <option value="mockup">Free homepage mockup</option>
               <option value="seo-review">Free local SEO review</option>
               <option value="redesign">Website redesign</option>
               <option value="web-design">New website</option>
@@ -149,19 +150,19 @@
           </button>
 
           <p class="form-note">
-            I reply by email within one business day. No phone calls, no sales pitch.
+            Call, text or email. I reply within one business day. No sales pitch.
           </p>
 
         </form>
 
         <script>
-          // Lets /contact?service=mockup preselect the reason for the visit, so a
+          // Lets /contact?service=seo-review preselect the reason for the visit, so a
           // request for a specific offer is distinguishable from a general enquiry.
-          // free-audit and both are the retired option values: links to them are still
-          // out there in older emails, so they map onto the offers that replaced them
-          // rather than landing on an empty select.
+          // free-audit, mockup and both are the retired option values: links to them are
+          // still out there in older emails, so they map onto the offers that replaced
+          // them rather than landing on an empty select.
           (function () {
-            var legacy = { "free-audit": "mockup", both: "redesign" };
+            var legacy = { "free-audit": "seo-review", mockup: "seo-review", both: "redesign" };
             var want = new URLSearchParams(location.search).get("service");
             if (!want) return;
             want = legacy[want] || want;

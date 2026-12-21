@@ -91,7 +91,10 @@ const graph: Record<string, unknown>[] = [
     name: "PeakRanking Digital Solutions",
     url: `${siteOrigin}/`,
     email: "hello@peakrankingseo.com",
-    telephone: "+1-678-793-2445",
+    // Read from business.ts so the published calling number has exactly one
+    // source. The raw HTML partials (contact, terms, privacy) cannot hold an
+    // Astro expression, so those three still carry the number as text.
+    telephone: business.callE164,
     // SEO first, website development second: the business describes itself that
     // way on every page now, and the description here was the only place in the
     // structured data that put web design ahead of it.

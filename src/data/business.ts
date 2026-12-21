@@ -15,16 +15,28 @@ export const business = {
   shortName: "PeakRanking",
   email: "hello@peakrankingseo.com",
 
-  /** E.164, used for schema and for the tel: fallback. */
-  phoneE164: "+16787932445",
   /**
-   * Texting is the preferred first contact, so every tappable number on the site
-   * opens a message rather than dialling. tel: is kept only where calling is
-   * explicitly offered as the alternative.
+   * The texting number. This stayed the same when calls were added: it is the
+   * number clients already have, so every sms: link on the site still uses it.
    */
+  phoneE164: "+16787932445",
   smsHref: "sms:+16787932445",
-  /** Human-readable, used everywhere it is displayed. */
+  /** Human-readable, used everywhere the texting number is displayed. */
   phoneDisplay: "(678) 793-2445",
+
+  /**
+   * The calling number. Calls are offered as of December 2026, reversing the
+   * text-and-email-only rule the whole site was written around.
+   *
+   * Manny's Zoom number, confirmed by him on 2026-12-14. Everything rendered
+   * through an Astro component reads these fields, including the LocalBusiness
+   * schema. The three raw HTML partials cannot hold an Astro expression, so
+   * /contact, /terms and /privacy carry a number as plain text: changing the
+   * number means editing this file and those three partials.
+   */
+  callE164: "+14044458191",
+  callHref: "tel:+14044458191",
+  callDisplay: "(404) 445-8191",
 
   address: {
     locality: "Marietta",
@@ -49,12 +61,13 @@ export const business = {
    * schema.org openingHoursSpecification was dropped with it rather than
    * publishing hours to Google that the business does not actually keep.
    *
-   * No call offer here or anywhere else in the marketing copy. Manny works by
-   * text and email; the only tel: links left are the contact of record on the
-   * privacy and terms pages.
+   * Calls are offered as of December 2026. The no-call rule that used to be
+   * enforced here is gone, but the reason hours were dropped has not changed:
+   * do not publish an availability window he does not keep, and do not promise
+   * that a call will be answered at a given time.
    */
   hours: {
-    display: "Text or email any day",
+    display: "Call, text or email",
     subtext: "I reply within one business day",
   },
 

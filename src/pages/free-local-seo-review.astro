@@ -5,13 +5,15 @@ import { plans } from "../data/plans";
 import "../styles/peak-mockup.css";
 
 /**
- * The local SEO counterpart of /free-homepage-mockup.
+ * The local SEO review request page, and since December 2026 the only free
+ * offer on the site.
  *
- * Every "Get A Free Local SEO Review" button on the site points here. It uses
- * the same minimal chrome, light design and stylesheet as the mockup page, and
- * one form. Requests post to /thanks?offer=seo-review: /thanks ignores the
- * query string, so the page a visitor sees is the same, but the page_location
- * GA4 records with generate_lead tells a review request from a mockup request.
+ * Every "Get A Free SEO Review" button on the site points here. It uses the
+ * minimal chrome, light design and stylesheet it shares with
+ * /websites-for-contractors, and one form. Requests post to
+ * /thanks?offer=seo-review: /thanks ignores the query string, so the page a
+ * visitor sees is the same, but the page_location GA4 records with
+ * generate_lead tells a form request from a /contact enquiry.
  *
  * The turnaround is stated in four places on this page and once on /thanks.
  * It lives here so all four move together.
@@ -25,12 +27,17 @@ const portfolio = "https://websitesbymanny.netlify.app";
 
 const ticks = [
   "Your Google Business Profile and the top 3 map results for your search",
-  "Everything by email, no phone calls",
+  "Your locations in Google, Bing and AI search tools such as ChatGPT",
+  "Call, text or email, whichever you prefer",
   "The review is yours to keep, whether you hire me or not",
 ];
 
 /* Only what the review really contains. Do not add items that are not delivered. */
 const includes = [
+  {
+    title: "Where your business shows up today",
+    body: "I check how your business shows up on Google, Google Maps, Bing and AI search tools such as ChatGPT. I look at every town or location you serve, since results can differ from one place to the next.",
+  },
   {
     title: "Your Google Business Profile",
     body: "Which parts of your profile are filled in and which are missing: categories, services, service areas, hours, photos and description.",
@@ -82,7 +89,7 @@ const faq: [string, string][] = [
   ],
   [
     "Do I need to get on a call?",
-    `No. Everything happens by email, and you can also text ${business.phoneDisplay}.`,
+    `No, a call isn’t required. Call me at ${business.callDisplay}, text me at ${business.phoneDisplay} or email me. I’ll reply the same way you reached me.`,
   ],
   ["How long does the review take?", `I email it within ${TURNAROUND} of your request.`],
   [
@@ -99,7 +106,7 @@ const faq: [string, string][] = [
   ],
 ];
 
-/* Built from the same array the page renders, like /free-homepage-mockup. */
+/* Built from the same array the page renders, like /websites-for-contractors. */
 const faqSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -126,9 +133,11 @@ const faqSchema = JSON.stringify({
         <p class="mk-eyebrow">Free for small businesses, no obligation</p>
         <h1>Get A Free Local SEO Review For Your Business</h1>
         <p class="mk-lead">
-          Tell me your main service and the town you work in. I&rsquo;ll check how your business
-          shows up on Google and Google Maps and email you a written review within {TURNAROUND}. It
-          costs nothing and you don&rsquo;t have to buy anything.
+          Send me your website address and a list of every town or market you want to show up in.
+          Within {TURNAROUND}, I&rsquo;ll email you a review covering every town or location you
+          serve. It shows where your business stands on Google, Bing and AI search tools such as
+          ChatGPT, who appears above you and the three things I&rsquo;d fix first, in priority
+          order. The review is free and yours to keep, with no obligation to hire me.
         </p>
         <ul class="mk-ticks">
           {
@@ -221,7 +230,7 @@ const faqSchema = JSON.stringify({
 
         <button type="submit">Send Me My Free Review</button>
         <p class="mk-form-note">
-          I reply by email within one business day. No phone calls and no sales pitch.
+          Call, text or email. I reply within one business day. No sales pitch.
         </p>
       </form>
     </div>

@@ -21,6 +21,21 @@
   status = 301
   force = true
 
+# The pest control trade page was removed: Manny does not take work from
+# industries that harm animals. Sent to the contractor hub, which lists the
+# trades he does build for, so the old URL keeps its link equity.
+[[redirects]]
+  from = "/free-homepage-mockup"
+  to = "/free-local-seo-review"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/web-design-for-pest-control"
+  to = "/websites-for-contractors"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

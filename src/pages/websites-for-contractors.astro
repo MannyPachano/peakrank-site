@@ -12,23 +12,24 @@ import "../styles/peak-mockup.css";
  * email follow-up links to.
  *
  * It has one job, so it uses the minimal chrome and the light design of
- * /free-homepage-mockup and reuses that page's stylesheet. It has no form of
- * its own: every button opens the mockup form with ?ref=contractors, so these
- * requests arrive in the same Netlify form, fire the same generate_lead event
- * on /thanks, and carry "contractors" in the form's source field. A visit that
+ * /free-local-seo-review and reuses that page's stylesheet. It has no form of
+ * its own: every button opens the review form with ?ref=contractors, so these
+ * requests arrive in the same Netlify form as a direct review request, fire
+ * the same generate_lead event on /thanks, and carry "contractors" in the
+ * form's source field. A visit that
  * arrives with its own ?ref (follow-up 1 links here with ?ref=fu1) is passed on
  * as contractors-fu1 by the script at the bottom of the page.
  */
-const MOCKUP_HREF = "/free-homepage-mockup?ref=contractors";
+const REVIEW_HREF = "/free-local-seo-review?ref=contractors";
 const TURNAROUND = "3 business days";
 
 const website = plans.find((p) => p.id === "website");
 if (!website) throw new Error("plans.ts no longer has a plan with id 'website'.");
 
 const ticks = [
-  `A free homepage mockup within ${TURNAROUND}`,
+  `A free SEO review within ${TURNAROUND}`,
   "Your money back if you don’t like the design",
-  "Everything by email or text, never a phone call",
+  "Everything by email, text or phone, whichever suits you",
 ];
 
 const problems = [
@@ -62,14 +63,14 @@ const includes = [
 const faq: [string, string][] = [
   [
     "Do I need to get on a call?",
-    `No. Everything happens by email, and you can text ${business.phoneDisplay}.`,
+    `No, a call isn’t required. Call me at ${business.callDisplay}, text me at ${business.phoneDisplay} or email me. I’ll reply the same way you reached me.`,
   ],
   [
     "I’m busy on jobs all day. How much of my time does this take?",
-    "Sending the mockup request takes a minute. If you go ahead, I send a short list of questions about your services, towns and photos. Phone photos are fine, and I write the page text for you.",
+    "It takes about a minute to request the free SEO review. If you decide to move ahead with a new site, I’ll send a short list of questions about your services, the towns you serve and your photos. Phone photos are fine, and I’ll write the text for each page.",
   ],
   [
-    "Is the mockup really free?",
+    "Is the SEO review really free?",
     "Yes. You don’t pay anything for it, and you don’t have to hire me afterward.",
   ],
   [
@@ -90,7 +91,7 @@ const faq: [string, string][] = [
   ],
 ];
 
-/* Built from the same array the page renders, like /free-homepage-mockup. */
+/* Built from the same array the page renders, like /free-local-seo-review. */
 const faqSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -104,7 +105,7 @@ const faqSchema = JSON.stringify({
 
 <PeakLayout
   title="Website Design For Contractors And Home Service Businesses"
-  description="Website redesigns for contractors and home service businesses at $80 per page. See a free homepage mockup first. Money back if you don't like the design."
+  description="Website redesigns for contractors and home service businesses at $80 per page. Get a free SEO review first. Money back if you don't like the design."
   canonicalPath="/websites-for-contractors"
   bodyClass="page-mockup"
   chrome="minimal"
@@ -117,10 +118,7 @@ const faqSchema = JSON.stringify({
         <p class="mk-eyebrow">For contractors and home service businesses</p>
         <h1>Website Redesigns For Contractors And Home Service Businesses</h1>
         <p class="mk-lead">
-          I redesign websites for lawn care, landscaping, HVAC, plumbing, electrical, pest control,
-          cleaning, roofing and other home service businesses. It&rsquo;s {website.price} per page, so
-          a 5 page site is $400. Before you pay anything, I design your new homepage for free so you
-          can see it first.
+          I redesign websites for lawn care, landscaping, HVAC, plumbing, electrical, cleaning, roofing and other home service businesses. It&rsquo;s {website.price} per page, so a 5 page site is $400. You can ask for as many design changes as you need. If you&rsquo;re not happy with the design before you approve it, I&rsquo;ll refund everything you&rsquo;ve paid.
         </p>
         <ul class="mk-ticks">
           {
@@ -142,7 +140,7 @@ const faqSchema = JSON.stringify({
           }
         </ul>
         <p>
-          <a href={MOCKUP_HREF} class="btn-primary" data-mockup-link>Get A Free Homepage Mockup</a>
+          <a href={REVIEW_HREF} class="btn-primary" data-review-link>Get A Free SEO Review</a>
         </p>
         <p class="mk-lead">I reply by email within one business day.</p>
       </div>
@@ -155,9 +153,7 @@ const faqSchema = JSON.stringify({
       <div class="mk-example-head">
         <h2>Problems I Find Most Often On Contractor Websites</h2>
         <p>
-          These come up again and again when I review contractor websites built with Wix, Weebly
-          and other site builders. Each one can cost you jobs. The free mockup fixes the ones on
-          your homepage, so you can see the difference before you decide anything.
+          I see these problems again and again on contractor websites built with Wix, Weebly and other site builders. Each one can cost you jobs. The free SEO review shows you which ones are on your site and what I&rsquo;d fix first.
         </p>
       </div>
       <div class="mk-cards">
@@ -267,7 +263,7 @@ const faqSchema = JSON.stringify({
           and you pay the host directly.
         </p>
         <p class="mk-price-links">
-          <a href="/how-it-works">See every step from mockup to launch</a>
+          <a href="/how-it-works">See how your website gets built</a>
           <a href="/terms#guarantee">Read the guarantee terms</a>
         </p>
       </div>
@@ -292,9 +288,9 @@ const faqSchema = JSON.stringify({
   <!-- CLOSING -->
   <section class="mk-closing">
     <div class="mk-wrap">
-      <h2>Get A Free Homepage Mockup For Your Contracting Business</h2>
-      <p>Send me your website and I&rsquo;ll email you a new homepage design within {TURNAROUND}.</p>
-      <a href={MOCKUP_HREF} class="btn-primary" data-mockup-link>Get A Free Homepage Mockup</a>
+      <h2>Get A Free SEO Review For Your Contracting Business</h2>
+      <p>Send me your website and the towns you serve, and I&rsquo;ll email you a free review of where your business stands in search within {TURNAROUND}.</p>
+      <a href={REVIEW_HREF} class="btn-primary" data-review-link>Get A Free SEO Review</a>
       <p>
         Or email <a href={`mailto:${business.email}`}>{business.email}</a> with your website
         address.
@@ -306,14 +302,14 @@ const faqSchema = JSON.stringify({
 
   <script is:inline>
     // A visit that arrives with its own ?ref (follow-up 1 uses ?ref=fu1) keeps
-    // it: the buttons then send contractors-fu1 to the mockup form's source field.
+    // it: the buttons then send contractors-fu1 to the review form's source field.
     (function () {
       var ref = new URLSearchParams(location.search).get("ref");
       if (!ref) return;
       var value = "contractors-" + ref.replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
-      var links = document.querySelectorAll("a[data-mockup-link]");
+      var links = document.querySelectorAll("a[data-review-link]");
       for (var i = 0; i < links.length; i++) {
-        links[i].href = "/free-homepage-mockup?ref=" + encodeURIComponent(value);
+        links[i].href = "/free-local-seo-review?ref=" + encodeURIComponent(value);
       }
     })();
   </script>

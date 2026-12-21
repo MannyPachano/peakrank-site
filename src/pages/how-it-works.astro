@@ -25,11 +25,7 @@ if (!website) throw new Error("plans.ts no longer has a plan with id 'website'."
 const faq: [string, string][] = [
   [
     "Do I ever need to get on a call?",
-    `No. Everything happens by email, and you can also text ${business.phoneDisplay}.`,
-  ],
-  [
-    "Do I have to hire you after the free mockup?",
-    "No. The mockup is yours to keep either way.",
+    `No, a call isn’t required. Call me at ${business.callDisplay}, text me at ${business.phoneDisplay} or email me. I’ll reply the same way you reached me.`,
   ],
   [
     "What if I don’t like the first draft?",
@@ -57,7 +53,7 @@ const faqSchema = JSON.stringify({
 ---
 
 <PeakLayout
-  title="How A Website Redesign Works From Free Mockup To Launch"
+  title="How A Website Redesign Works"
   description="Every step after you say yes to a new website: how long it takes, what I need from you, when you pay and how the money-back guarantee works."
   canonicalPath="/how-it-works"
   bodyClass="page-how-it-works"
@@ -75,7 +71,7 @@ const faqSchema = JSON.stringify({
     }
   </div>
   <Fragment set:html={betweenFaqAndCta} />
-  <FinalCta heading="Start With A Free Homepage Mockup" ctaLabel="Get A Free Homepage Mockup" ctaHref="/free-homepage-mockup" />
+  <FinalCta heading="Start With A Free SEO Review" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
   <Fragment set:html={afterCta} />
   <script type="application/ld+json" set:html={faqSchema} is:inline />
 </PeakLayout>

@@ -62,7 +62,7 @@ export const trades: Trade[] = [
     businessesHeading: "Plumbing Companies",
     title: "Web Design for Plumbers | $80 Per Page | PeakRanking",
     description:
-      "Custom coded websites for plumbing companies at $80 per designed page. Get a free homepage mockup of your plumbing site within 3 business days.",
+      "Custom coded websites for plumbing companies at $80 per designed page. Get a free SEO review of your plumbing site within 3 business days.",
     h1: "Website Design for Plumbing Companies",
     subtitle: "Custom Coded Plumbing Websites At $80 Per Page",
     intro:
@@ -149,7 +149,7 @@ export const trades: Trade[] = [
     businessesHeading: "HVAC Companies",
     title: "HVAC Website Design for Small Companies | PeakRanking",
     description:
-      "HVAC websites custom coded at $80 per designed page. Seasonal service pages, a clear service area and a free homepage mockup within 3 business days.",
+      "Custom coded HVAC websites at $80 per designed page. Seasonal service pages, a clear service area and a free SEO review within 3 business days.",
     h1: "Website Design for HVAC Companies",
     subtitle: "Custom Coded HVAC Websites At $80 Per Page",
     intro:
@@ -347,7 +347,7 @@ export const trades: Trade[] = [
     businessesHeading: "Landscaping And Lawn Care Companies",
     title: "Landscaping Website Design | $80 Per Page | PeakRanking",
     description:
-      "Websites for landscaping and lawn care companies, custom coded at $80 per designed page. Request a free homepage mockup within 3 business days.",
+      "Custom coded websites for landscaping and lawn care companies at $80 per designed page. Get a free SEO review within 3 business days.",
     h1: "Website Design for Landscaping and Lawn Care Companies",
     subtitle: "Custom Coded Landscaping Websites At $80 Per Page",
     intro:
@@ -443,7 +443,7 @@ export const trades: Trade[] = [
     businessesHeading: "Pressure Washing Companies",
     title: "Pressure Washing Website Design | PeakRanking",
     description:
-      "A custom website for your pressure washing business at $80 per designed page. 5 pages is $400. Free homepage mockup within 3 business days.",
+      "A custom website for your pressure washing business at $80 per designed page. A 5 page site is $400. Free SEO review within 3 business days.",
     h1: "Website Design for Pressure Washing Businesses",
     subtitle: "Custom Coded Pressure Washing Websites At $80 Per Page",
     intro:
@@ -538,7 +538,7 @@ export const trades: Trade[] = [
     businessesHeading: "Electricians",
     title: "Electrician Website Design | $80 Per Page | PeakRanking",
     description:
-      "Custom coded websites for electricians and electrical contractors at $80 per designed page. Get a free homepage mockup within 3 business days.",
+      "Custom coded websites for electricians and electrical contractors at $80 per designed page. Get a free SEO review within 3 business days.",
     h1: "Website Design for Electricians and Electrical Contractors",
     subtitle: "Custom Coded Electrician Websites At $80 Per Page",
     intro:
@@ -631,103 +631,6 @@ export const trades: Trade[] = [
     ],
   },
   {
-    slug: "pest-control",
-    label: "Pest Control Companies",
-    linkText: "Web design for pest control companies",
-    siteHeading: "Pest Control Website",
-    siteNoun: "pest control website",
-    businessesHeading: "Pest Control Companies",
-    title: "Pest Control Website Design | $80 Per Page | PeakRanking",
-    description:
-      "Pest control websites custom coded at $80 per designed page, with a page for each pest you treat. Free homepage mockup within 3 business days.",
-    h1: "Website Design for Pest Control Companies",
-    subtitle: "Custom Coded Pest Control Websites At $80 Per Page",
-    intro:
-      "When people need pest control, they usually search for the pest: ants in the kitchen, termites in the crawl space, mosquitoes in the backyard, mice in the attic. I design pest control websites with a page for each pest you treat, so the person who types their problem into Google finds a page about exactly that problem.",
-    sections: [
-      {
-        heading: "People Search By The Pest, So Each Pest Gets A Page",
-        body: [
-          "A homeowner who found termite damage searches for termite treatment in their town. Someone who hears scratching in the walls searches for rodent removal. A single services page that lists twelve pests rarely ranks for any of them.",
-          "A short page per pest covers the signs, how you treat it and whether it takes one visit or an ongoing plan. That's what people read before they pick a company.",
-        ],
-      },
-      {
-        heading: "Recurring Pest Control Plans Need A Clear Page",
-        body: [
-          "Recurring service plans are where most pest control companies earn their steady income. A plan page that says how often you come, what each visit covers and what happens if pests come back between visits makes it easy for a one-time customer to sign up.",
-          "If you have set prices or a starting price, put them on that page. People comparing plans look for a number first.",
-        ],
-      },
-      {
-        heading: "Answers About Kids, Pets And Treatments",
-        body: [
-          "Parents and pet owners want to know what you apply and whether they need to keep the kids or the dog away for a while. A plain answer on the site, in your own words and in line with the product labels you follow, saves you answering the same question on every quote request.",
-        ],
-      },
-    ],
-    pagesHeading: "Pages A Pest Control Website Needs",
-    pagesIntro:
-      "This is the plan I'd start with for a small residential pest control company. Swap any pest page for the ones that bring in most of your work in your area.",
-    pages: [
-      {
-        name: "Home",
-        why: "The pests you treat, your recurring plans and a quote button, all visible on a phone without much scrolling.",
-      },
-      {
-        name: "Pest control plans",
-        why: "How often you come, what each visit covers, what happens between visits and the price if you list one.",
-      },
-      {
-        name: "Termite control",
-        why: "Signs of termites, inspections, treatment options and any warranty or bond you offer.",
-      },
-      {
-        name: "Mosquito control",
-        why: "Seasonal yard treatments, how often you treat and when the season starts.",
-      },
-      {
-        name: "Rodent control",
-        why: "Mice and rats, sealing entry points and how you handle removal.",
-      },
-      {
-        name: "Service area",
-        why: "The towns and counties you cover.",
-      },
-      {
-        name: "About and contact",
-        why: "Your license details, who does the treatments and a quote request form.",
-      },
-    ],
-    homepageHeading: "What A Pest Control Homepage Has To Show",
-    homepage: [
-      "The pests you treat, each one linking to its own page",
-      "Your recurring plans and how often you come",
-      "A quote request button near the top",
-      "Your state pest control license number",
-      "A short answer on kids and pets",
-      "The towns you cover",
-    ],
-    faq: [
-      {
-        q: "How much does a pest control website cost?",
-        a: "$80 per designed page. A 5 page site is $400 and the 7 page plan on this page is $560, paid half up front and half at launch.",
-      },
-      {
-        q: "Do I need a separate page for every pest?",
-        a: "No. Start with the pests that bring in most of your work, such as termites, mosquitoes and rodents. Add others later at $80 a page as you see what people ask about.",
-      },
-      {
-        q: "Can customers sign up for a service plan on the site?",
-        a: "They can send a request through a form on the plan page, and it goes to your email. If your scheduling or billing software has its own signup page, I can add a button that opens it.",
-      },
-      {
-        q: "Can I change my plan prices myself?",
-        a: "Yes. The editor lets you change prices, text and photos without touching any code.",
-      },
-    ],
-  },
-  {
     slug: "cleaning-companies",
     label: "House Cleaning Companies",
     linkText: "Web design for house cleaning companies",
@@ -736,7 +639,7 @@ export const trades: Trade[] = [
     businessesHeading: "House Cleaning Companies",
     title: "Cleaning Company Website Design | $80 Per Page | PeakRanking",
     description:
-      "Websites for house cleaning companies, custom coded at $80 per designed page. A 5 page site is $400. Free homepage mockup within 3 business days.",
+      "Websites for house cleaning companies, custom coded at $80 per designed page. A 5 page site is $400. Free SEO review within 3 business days.",
     h1: "Website Design for House Cleaning Companies",
     subtitle: "Custom Coded Cleaning Company Websites At $80 Per Page",
     intro:
@@ -833,7 +736,7 @@ export const trades: Trade[] = [
     businessesHeading: "Tree Service Companies",
     title: "Tree Service Website Design | $80 Per Page | PeakRanking",
     description:
-      "Custom coded websites for tree service companies and arborists at $80 per designed page. Request a free homepage mockup within 3 business days.",
+      "Custom coded websites for tree service companies and arborists at $80 per designed page. Free SEO review within 3 business days.",
     h1: "Website Design for Tree Service Companies and Arborists",
     subtitle: "Custom Coded Tree Service Websites At $80 Per Page",
     intro:
@@ -930,7 +833,7 @@ export const trades: Trade[] = [
     businessesHeading: "Painting Contractors",
     title: "Painting Contractor Website Design | PeakRanking",
     description:
-      "Websites for painting contractors, custom coded at $80 per designed page, with galleries that load fast. Free homepage mockup within 3 business days.",
+      "Websites for painting contractors, custom coded at $80 per designed page, with fast-loading galleries. Free SEO review within 3 business days.",
     h1: "Website Design for Painting Contractors",
     subtitle: "Custom Coded Painting Websites At $80 Per Page",
     intro:
