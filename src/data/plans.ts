@@ -49,6 +49,7 @@ export const plans: Plan[] = [
       "Targets agreed in writing before work starts",
       "Google Business Profile optimization",
       "On-page SEO and service area pages",
+      "A website rebuild when the work calls for one, at no extra cost",
       "Local citations and link building",
       "A monthly report measured against the targets",
     ],

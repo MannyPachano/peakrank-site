@@ -465,7 +465,7 @@ export const trades: Trade[] = [
       {
         heading: "Moving A Pressure Washing Business Off A Template Site",
         body: [
-          "Many pressure washing businesses start on a free website builder, which makes sense in the first year. The problems show up later: a builder address instead of your own domain, template text that was never replaced and pages that load slowly on a phone. A rebuild at $80 per page fixes those without a big bill.",
+          "Many pressure washing businesses start on a free website builder, which makes sense in the first year. The problems show up later: a builder address instead of your own domain, template text that was never replaced and pages that load slowly on a phone. A rebuild fixes those. It is included at no extra cost if the SEO work calls for it, and $80 per designed page on its own.",
         ],
       },
     ],
