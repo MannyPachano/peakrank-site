@@ -34,7 +34,11 @@ const cards = [
       { label: "November 2026", display: "450+", value: 450 },
     ],
     note: "Leads a month from calls, emails and website forms across all locations, July to November 2026.",
-    body: "Universal Environmental Services is a used oil collection company that operates in 28 states. I rebuilt its website with a page for each of its 53 facilities, and I run its SEO. Monthly Google search impressions grew from about 35,000 to about 110,000 over the same period.",
+    body: "Universal Environmental Services is a used oil collection company that operates in 28 states. I handle its SEO, design and development. I rebuilt the site and gave each location its own page.",
+    stats: [
+      { figure: "53", label: "location pages built" },
+      { figure: "35,000 to 110,000", label: "monthly Google search impressions" },
+    ],
     linkHref: "https://websitesbymanny.netlify.app/web-developer-project-ues",
     linkText: "Read the Universal Environmental Services case study",
     image: ues,
@@ -72,6 +76,15 @@ function heights(bars: { value: number }[]) {
         </div>
 
         <p>{card.body}</p>
+
+        <ul class="result-stats">
+          {card.stats.map((s) => (
+            <li>
+              <b>{s.figure}</b>
+              <span>{s.label}</span>
+            </li>
+          ))}
+        </ul>
 
         <p class="result-link">
           <a href={card.linkHref} target="_blank" rel="noopener">

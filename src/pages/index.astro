@@ -1,53 +1,42 @@
 ---
 import PeakLayout from "../layouts/PeakLayout.astro";
-import FinalCta from "../components/FinalCta.astro";
-import HomeBeforeAfter from "../components/HomeBeforeAfter.astro";
 import HomeResults from "../components/HomeResults.astro";
-import RecentWork from "../components/RecentWork.astro";
-import PricingPlans from "../components/PricingPlans.astro";
+import HomeReviewForm from "../components/HomeReviewForm.astro";
+import PriceCalculator from "../components/PriceCalculator.astro";
 import { splitPartial } from "../lib/partial";
 import "../styles/peak-home.css";
+/* HomeResults renders the UES screenshot with the work-shot classes. */
 import "../styles/peak-work-shots.css";
 import html from "../partials/home-main.html?raw";
 
 /*
- * The hero no longer splices HeroWorkShot: the hero visual is now a drawing of
- * a search result, which is plain SVG and lives in the partial. HomeOfferSection
- * is gone from this page too. Neither component is deleted; /web-design and the
- * other pages still use them.
+ * 033 cut the home page to four sections: the hero with the price calculator,
+ * what I do each month, the UES results, and the review form. The drawing of a
+ * search result that used to sit in the hero is gone from the partial and its
+ * styles are out of peak-home.css.
+ *
+ * HomeBeforeAfter, RecentWork, PricingPlans and FinalCta are no longer used
+ * here. None of them is deleted: /web-design, /pricing and the other pages
+ * still render them.
  */
-const [
-  beforeResultsCards,
-  betweenResultsAndBeforeAfter,
-  betweenBeforeAfterAndWork,
-  betweenWorkAndPricing,
-  afterPricing,
-  afterFinalCta,
-] = splitPartial(
+const [beforeCalc, betweenCalcAndResults, afterResults] = splitPartial(
   html,
   "home-main.html",
+  "<!--PRICE_CALC-->",
   "<!--RESULTS_CARDS-->",
-  "<!--BEFORE_AFTER-->",
-  "<!--TESTIMONIALS-->",
-  "<!--PRICING_PLANS-->",
-  "<!--FINAL_CTA-->",
+  "<!--FREE_REVIEW-->",
 );
 ---
 
 <PeakLayout
-  title="SEO for Local and Multi-Location Businesses | PeakRanking"
-  description="SEO for local service businesses and companies with multiple US locations. Starting at $799 a month, fully refunded if agreed targets aren't met."
+  title="Local SEO for Service Businesses | PeakRanking"
+  description="I improve your website and Google listing. Plans start at $799 a month for 4 months. See costs and refund terms for one or more locations."
   canonicalPath="/"
 >
-  <Fragment set:html={beforeResultsCards} />
+  <Fragment set:html={beforeCalc} />
+  <PriceCalculator />
+  <Fragment set:html={betweenCalcAndResults} />
   <HomeResults />
-  <Fragment set:html={betweenResultsAndBeforeAfter} />
-  <HomeBeforeAfter />
-  <Fragment set:html={betweenBeforeAfterAndWork} />
-  <RecentWork tone="base" id="work" />
-  <Fragment set:html={betweenWorkAndPricing} />
-  <PricingPlans variant="home" headingLevel="h3" summary ctaLabel="See Full Pricing" ctaHref="/pricing" />
-  <Fragment set:html={afterPricing} />
-  <FinalCta heading="Free SEO Review For Your Business" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" id="contact" />
-  <Fragment set:html={afterFinalCta} />
+  <Fragment set:html={afterResults} />
+  <HomeReviewForm />
 </PeakLayout>

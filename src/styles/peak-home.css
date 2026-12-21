@@ -1,7 +1,9 @@
 /* Homepage-only sections */
 .hero {
   position: relative;
-  padding: 5rem 0 8rem;
+  /* The ridge used to be an SVG sitting in this bottom padding. The sky
+     draws its own, so the tail is shorter now. */
+  padding: 5rem 0 6rem;
   overflow: hidden;
   background:
     radial-gradient(ellipse 70% 60% at 70% 20%, rgba(255, 138, 61, 0.08), transparent 60%),
@@ -826,119 +828,6 @@ h1.hero-title {
  * block gets a colored stripe down one side.
  * ------------------------------------------------------------------------ */
 
-/* Hero: a drawing of a search result, in place of the old screenshot frame. */
-.serp-art {
-  position: relative;
-  z-index: 2;
-}
-
-.serp-box {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-}
-
-.serp-search {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: var(--bg-deep);
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  padding: 0.7rem 1.1rem;
-  color: var(--text-body);
-  font-size: 0.95rem;
-}
-
-.serp-search svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  color: var(--text-mute);
-}
-
-.serp-map {
-  position: relative;
-  height: 110px;
-}
-
-.serp-grid {
-  display: block;
-  width: 100%;
-  height: 110px;
-  border-radius: 6px;
-}
-
-.serp-mappin {
-  position: absolute;
-  width: 20px;
-  height: 28px;
-  transform: translate(-50%, -100%);
-  color: var(--text-mute);
-}
-
-.serp-mappin--you {
-  color: var(--accent);
-}
-
-.serp-mappin svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.serp-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.serp-row {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  padding: 0.7rem 0.85rem;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.serp-row--you {
-  background: rgba(255, 138, 61, 0.12);
-  border: 1px solid rgba(255, 138, 61, 0.35);
-}
-
-.serp-pin {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-
-.serp-you {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--accent-bright);
-}
-
-.serp-bar {
-  height: 8px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.14);
-  flex: 1 1 120px;
-}
-
-.serp-bar--short {
-  flex: 0 0 35%;
-  background: rgba(255, 255, 255, 0.08);
-}
-
 /* Results */
 
 .results {
@@ -1361,3 +1250,300 @@ a.svc-card:hover {
   background: var(--bg-deep);
 }
 
+
+/* ---------------------------------------------------------------------------
+   033 home page: the hero price panel, the monthly columns and the inline
+   review form.
+   --------------------------------------------------------------------------- */
+
+.hero-price {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  color: var(--text-mute);
+}
+
+.hero-price a {
+  color: var(--accent-bright);
+}
+
+.hero-note {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--text-mute);
+}
+
+/* The calculator is the hero's second column, where the drawing used to be. */
+.hero-calc {
+  min-width: 0;
+}
+
+.hero-calc .price-calc {
+  margin: 0;
+}
+
+/* What I do each month */
+
+.monthly {
+  background: var(--bg);
+  padding: 6rem 0;
+}
+
+.monthly-title {
+  font-family: var(--font-slab);
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  text-align: center;
+}
+
+.monthly-sub {
+  margin: 1rem auto 0;
+  max-width: 40rem;
+  text-align: center;
+  color: var(--text-mute);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.monthly-grid {
+  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.monthly-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 2rem 1.75rem;
+}
+
+.monthly-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 8px;
+  background: rgba(255, 138, 61, 0.12);
+  color: var(--accent-bright);
+}
+
+.monthly-icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.monthly-card h3 {
+  margin-top: 1.25rem;
+  font-family: var(--font-slab);
+  font-size: 1.2rem;
+}
+
+.monthly-card p {
+  margin-top: 0.75rem;
+  color: var(--text-mute);
+  line-height: 1.6;
+}
+
+/* The free review section */
+
+.free-review {
+  background: var(--bg);
+  padding: 6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.free-review-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.free-review-copy h2 {
+  font-family: var(--font-slab);
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+}
+
+.free-review-sub {
+  margin-top: 1rem;
+  color: var(--text-mute);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.free-review-steps {
+  margin-top: 2rem;
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.free-review-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  line-height: 1.55;
+}
+
+.free-review-steps span {
+  flex: 0 0 auto;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 138, 61, 0.14);
+  color: var(--accent-bright);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.free-review-form {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 2rem;
+}
+
+.free-review-form button {
+  width: 100%;
+  margin-top: 0.5rem;
+  background: var(--accent);
+  color: var(--bg-deep);
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.95rem 1.5rem;
+  cursor: pointer;
+  min-height: 3rem;
+}
+
+.free-review-form button:hover {
+  background: var(--accent-bright);
+}
+
+.free-review-form button[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Empty until the form has been submitted, so it reserves no space. */
+.free-review-status:empty {
+  display: none;
+}
+
+.free-review-status {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+}
+
+.free-review-status.is-done {
+  color: var(--text);
+  background: rgba(118, 196, 142, 0.14);
+  border: 1px solid rgba(118, 196, 142, 0.4);
+}
+
+.free-review-status.is-error {
+  color: var(--text);
+  background: rgba(255, 138, 61, 0.12);
+  border: 1px solid rgba(255, 138, 61, 0.45);
+}
+
+@media (max-width: 900px) {
+  .free-review-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .monthly,
+  .free-review {
+    padding: 4rem 0;
+  }
+
+  .free-review-form {
+    padding: 1.5rem;
+  }
+}
+
+/* Fields for the inline review form. The mk-field rules in peak-mockup.css are
+   a light theme for the review page, so the dark home page has its own. */
+.fr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.fr-field label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.fr-field input {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: rgba(6, 15, 31, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  height: 3rem;
+  padding: 0 0.9rem;
+}
+
+.fr-field input::placeholder {
+  color: var(--text-mute);
+  opacity: 0.75;
+}
+
+.fr-field input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.fr-honeypot {
+  position: absolute;
+  left: 0;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* The two figures beside the UES chart. */
+.result-stats {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+}
+
+.result-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.result-stats b {
+  font-family: var(--font-slab);
+  font-size: 1.6rem;
+  color: var(--accent-bright);
+  line-height: 1.1;
+}
+
+.result-stats span {
+  font-size: 0.9rem;
+  color: var(--text-mute);
+}

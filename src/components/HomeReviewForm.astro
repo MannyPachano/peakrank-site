@@ -1,0 +1,125 @@
+---
+/**
+ * The free review request, inline on the home page.
+ *
+ * It posts to the same Netlify form as /free-local-seo-review: same form name,
+ * same field names, same honeypot, so both pages land in one list of
+ * submissions. The hidden source field says which page and which referrer it
+ * came from.
+ *
+ * It carries its own field styles (fr-field) rather than the mk-field ones from
+ * peak-mockup.css, which are a light theme built for the review page.
+ *
+ * Unlike the review page, this one submits with fetch and stays put, so the
+ * visitor never leaves the home page. Without a script it is still an ordinary
+ * Netlify form and posts through to /thanks, which is where the container
+ * counts the lead today. When the script does run, nothing reaches /thanks, so
+ * it pushes generate_lead onto the dataLayer itself, and only after Netlify has
+ * accepted the submission.
+ */
+---
+
+<section class="free-review" id="free-review">
+  <div class="container free-review-inner">
+    <div class="free-review-copy">
+      <h2>Your Free Local SEO Review</h2>
+      <p class="free-review-sub">
+        I&rsquo;ll show you where you appear on Google, who ranks above you and what I&rsquo;d fix first.
+      </p>
+      <ol class="free-review-steps">
+        <li><span aria-hidden="true">1</span>Tell me your business, services and towns.</li>
+        <li><span aria-hidden="true">2</span>I check your website and Google listing by hand.</li>
+        <li><span aria-hidden="true">3</span>Within 3 business days I email you the first 3 fixes I&rsquo;d make.</li>
+      </ol>
+    </div>
+
+    <form
+      class="free-review-form"
+      id="home-review-form"
+      name="seo-review"
+      method="POST"
+      action="/thanks?offer=seo-review"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+    >
+      <input type="hidden" name="form-name" value="seo-review" />
+      <input type="hidden" name="offer" value="seo-review" />
+      <input type="hidden" name="source" id="hr-source" value="home" />
+      <p class="fr-honeypot" aria-hidden="true">
+        <label>
+          Don&rsquo;t fill this out if you&rsquo;re human:
+          <input name="bot-field" tabindex="-1" autocomplete="off" />
+        </label>
+      </p>
+
+      <div class="fr-field">
+        <label for="hr-site">Website or business name</label>
+        <input id="hr-site" name="website" type="text" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com, or Smith Plumbing" required />
+      </div>
+
+      <div class="fr-field">
+        <label for="hr-service">Your services and towns</label>
+        <input id="hr-service" name="service-town" type="text" placeholder="Plumbing in Marietta and Kennesaw, GA" required />
+      </div>
+
+      <div class="fr-field">
+        <label for="hr-email">Email</label>
+        <input id="hr-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourbusiness.com" required />
+      </div>
+
+      <button type="submit">Send Me My Free Review</button>
+      <p class="free-review-status" id="hr-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById("home-review-form");
+    if (!form || !window.fetch) return;
+    var status = document.getElementById("hr-status");
+    var button = form.querySelector("button[type=submit]");
+
+    /* Same as the review page: a link with ?ref=email is distinguishable from
+       organic traffic without loading a tracking script. */
+    var src = document.getElementById("hr-source");
+    if (src) {
+      var ref = new URLSearchParams(location.search).get("ref");
+      src.value = ref ? "home:" + ref : "home";
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      status.className = "free-review-status";
+      status.textContent = "";
+      button.disabled = true;
+
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error(String(r.status));
+
+          /* Only now is it a lead. The container counts generate_lead on the
+             /thanks page view, which an inline submit never reaches, so this
+             push needs a custom event trigger of the same name in GTM. */
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: "generate_lead", form_name: "seo-review", form_source: "home" });
+
+          form.reset();
+          status.className = "free-review-status is-done";
+          status.textContent = "I received your request. I'll email your review within 3 business days.";
+          button.disabled = false;
+        })
+        .catch(function () {
+          /* The typed values are still in the fields: nothing was reset. */
+          status.className = "free-review-status is-error";
+          status.textContent =
+            "That did not send. Please try again, or email hello@peakrankingseo.com.";
+          button.disabled = false;
+        });
+    });
+  })();
+</script>

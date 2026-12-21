@@ -40,9 +40,11 @@ if (pages.length === 0) {
 
 /** Pages that must exist, and a string that proves the page actually rendered. */
 const REQUIRED = {
-  // The home page lost the offer and performance sections when it became SEO
-  // first; results and svc-grid are the blocks that replaced them.
-  "dist/index.html": ["final-cta", "testimonials", "home-pricing", "results-cards", "svc-grid"],
+  // 033 cut the home page to four sections, so the old markers are gone with
+  // the sections they proved. These five are one per section plus the two
+  // spliced components, which is what the check is for: price-calc and
+  // results-cards only appear if the splice worked.
+  "dist/index.html": ["price-calc", "monthly-grid", "results-cards", "free-review-form", "form-name"],
   // "testimonials" was the RecentWork grid spliced in at that marker. The grid
   // repeated /web-design's portfolio and came off in December 2026, so the
   // proof is now the bands that remain either side of the splice.
