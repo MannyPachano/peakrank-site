@@ -1055,3 +1055,56 @@ footer ul a:hover {
 .price-refund details p:last-child {
   margin-bottom: 0;
 }
+
+/* ---------------------------------------------------------------------------
+   The animated sky (components/SkyBackground.astro). It mounts into .stars, so
+   the CSS star field below it is only the fallback for a page where the script
+   has not run.
+   --------------------------------------------------------------------------- */
+.stars--live {
+  background-image: none;
+}
+
+.stars--live canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The sky draws its own ridges, so the home page's SVG ridge would double up. */
+.sky-on .mountains {
+  display: none;
+}
+
+/* The note only appears for a calendar event or an egg the visitor triggered. */
+.sky-note {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 1rem;
+  transform: translate(-50%, -0.5rem);
+  max-width: min(32rem, calc(100% - 2rem));
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text);
+  background: rgba(6, 15, 31, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 1s, transform 1s;
+  pointer-events: none;
+  text-align: center;
+}
+
+.sky-note.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-note {
+    transition: none;
+  }
+}
