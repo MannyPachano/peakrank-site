@@ -240,14 +240,7 @@ export const locations: Location[] = [
           "A service area page that names the towns you actually cover gives Google something to match, and it tells a homeowner in Holly Springs or Ball Ground right away that you come to them.",
         ],
       },
-      {
-        heading: "Riverstone Parkway And Downtown Canton",
-        body: [
-          "The shopping centers along Riverstone Parkway draw people from across the county, and downtown Canton, around the Historic Canton Theatre on Main Street, has its own restaurants and shops. Those businesses mostly get found through the map results and a quick look at the website before someone drives over.",
-          "For them, the Google Business Profile and the website have to agree: same hours, same services, same address. I set the site up so changing that information takes a minute in the editor.",
-        ],
-      },
-      {
+{
         heading: "New Canton Neighborhoods Mean New Customers For Home Services",
         body: [
           "New subdivisions bring steady demand for HVAC service, landscaping, cleaning and repairs. A homeowner who just moved in doesn't know any local names yet. They search for the service and the town, compare two or three sites and contact the one that answers their questions fastest.",
@@ -298,14 +291,7 @@ export const locations: Location[] = [
           "Google's map results favor businesses close to the person searching, so in a spread-out county the website has to make your coverage clear. A service area page that names each town tells Google where you work, and it tells a homeowner in Adairsville or Emerson right away that you come to them.",
         ],
       },
-      {
-        heading: "Visitors For The Museums, The Etowah Mounds And Lake Allatoona",
-        body: [
-          "The Booth Western Art Museum and the Tellus Science Museum bring visitors into town, the Etowah Indian Mounds sit just south of the city and Red Top Mountain State Park draws people to the lake. Many of those visitors don't know the area, so they search on a phone for a place to eat, shop or stay.",
-          "For restaurants, shops and lodging, the Google Business Profile and the website have to agree on hours, address and menu or services, and the site has to load quickly on a phone with a weak signal.",
-        ],
-      },
-      {
+{
         heading: "Manufacturing Employers And The Service Work Around Them",
         body: [
           "Manufacturing is a big part of the Cartersville economy, with employers such as Shaw Industries, Anheuser-Busch and Komatsu, and Piedmont Cartersville Medical Center is in town too. Plants and offices need commercial cleaning, HVAC and electrical work, and the people who work there need the same services at home.",
@@ -356,14 +342,7 @@ export const locations: Location[] = [
           "Google's map results don't stop at the county line, so a Powder Springs business shows up next to companies from Hiram and Austell. A service area page that names each town you cover gives Google something to match and tells the homeowner right away that you come to them.",
         ],
       },
-      {
-        heading: "Downtown Powder Springs And The Silver Comet Trail",
-        body: [
-          "The Silver Comet Trail runs through Powder Springs, with trailhead parking on Richard D. Sailors Parkway. Downtown, with its shops and Thurman Springs Park and amphitheater, draws people from the trail and from the neighborhoods around it.",
-          "For a restaurant or a shop near the trail or downtown, the map listing and the website need to agree on hours and location, and the site needs to load fast on a phone. I set the site up so changing that information takes a minute in the editor.",
-        ],
-      },
-      {
+{
         heading: "Small Local Companies Compete With Metro Atlanta Advertisers",
         body: [
           "A Powder Springs homeowner who searches for a plumber or a roofer sees results from across southwest Cobb and from large metro Atlanta companies with big ad budgets. A small local company can still hold its own with a site that loads fast, names the towns it covers and makes it easy to get in touch from a phone.",
@@ -421,14 +400,7 @@ export const locations: Location[] = [
           "People searching after a move compare two or three results on a phone and contact whichever one answers their questions fastest. A fast site that names the Paulding towns you serve gets that first chance.",
         ],
       },
-      {
-        heading: "Historic Downtown Dallas And The Silver Comet Trail",
-        body: [
-          "Downtown Dallas centers on the historic Paulding County Courthouse, built in 1892, with Civil War Trailhead Park on Main Street. The Silver Comet Trail runs through the county and crosses the Pumpkinvine Creek Trestle, and the 1864 battles of Dallas, New Hope Church and Pickett's Mill were fought nearby.",
-          "Restaurants and shops downtown get found through the map results by people out for the day. The website and the Google Business Profile should agree on hours and location, and the site should load fast on a phone.",
-        ],
-      },
-    ],
+],
     industries: [
       "Home services and contractors",
       "HVAC, lawn care and cleaning for new homeowners",
