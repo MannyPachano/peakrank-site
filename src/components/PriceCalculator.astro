@@ -6,7 +6,7 @@
  * out, so the arithmetic lives here once. Rates, from /terms:
  *   monthly      = 799 + 100 * max(locations - 5, 0)
  *   four months  = 4 * monthly
- *   maintenance  = 399 +  50 * max(locations - 5, 0)
+ *   maintenance  = 399 +  30 * max(locations - 5, 0)
  *
  * Rendered server side at one location, so the panel is complete and correct
  * before any JavaScript runs. The script only updates it as the number changes.
@@ -111,7 +111,7 @@ const check = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" strok
       const n = Math.max(1, Math.min(200, parseInt(input.value, 10) || 1));
       const extra = Math.max(n - 5, 0);
       const monthly = 799 + extra * 100;
-      const maint = 399 + extra * 50;
+      const maint = 399 + extra * 30;
 
       const m = pick("[data-pc-monthly]");
       /* The dollar sign is its own element now, so the number alone goes here. */
@@ -132,7 +132,7 @@ const check = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" strok
       if (mt)
         mt.textContent =
           `Optional maintenance after month 4 is ${money(maint)} a month` +
-          (extra ? ", including $50 for each location past 5." : ".");
+          (extra ? ", including $30 for each location past 5." : ".");
       const r = pick("[data-pc-refund]");
       if (r)
         r.textContent =
