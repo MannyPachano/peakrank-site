@@ -5,7 +5,20 @@
   position: relative;
   /* The ::before glow sits at right: -5%; without this it extends
      document scrollWidth, which body{overflow-x:hidden} then hides. */
+  /*
+   * clip, not hidden. Both clip the glow the same way, but hidden makes this a
+   * scroll container, and that silently killed `position: sticky` on the
+   * "On this page" menu inside it: the menu scrolled away with the article and
+   * crossed the top navigation on the way. clip does not create a scroll
+   * container, so the menu sticks again.
+   *
+   * The `hidden` line above it is the fallback for Safari before 16, which
+   * does not know `clip` and keeps `hidden`. There the menu is no stickier
+   * than it was, and the glow is still clipped, which is the state this has
+   * been in all along.
+   */
   overflow: hidden;
+  overflow: clip;
 }
 
 .content::before {
