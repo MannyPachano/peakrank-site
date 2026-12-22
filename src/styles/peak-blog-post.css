@@ -520,9 +520,9 @@
 }
 
 .post-card {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
+  border: 1px solid var(--hair);
+  border-radius: var(--r-lg);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
@@ -532,7 +532,7 @@
 }
 
 .post-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-3px);
   border-color: rgba(255, 138, 61, 0.4);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }

@@ -1325,10 +1325,12 @@ footer ul a:hover {
   margin-top: 22px;
 }
 
+/* --mute, not --faint: --faint is 4.09:1 on this card and AA wants 4.5 for
+   text this size. --mute is 7.28:1 and still reads as fine print. */
 .pc-fine {
   text-align: center;
   font-size: 13.5px;
-  color: var(--faint);
+  color: var(--mute);
   margin-top: 12px;
 }
 

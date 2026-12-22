@@ -45,9 +45,9 @@
 }
 
 .info-card {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
+  border: 1px solid var(--hair);
+  border-radius: var(--r-lg);
   padding: 1.8rem;
   display: flex;
   align-items: flex-start;
@@ -88,14 +88,14 @@
 
 .info-icon {
   flex-shrink: 0;
-  width: 54px;
-  height: 54px;
-  background: rgba(255, 138, 61, 0.12);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
+  width: 52px;
+  height: 52px;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 167, 102, 0.35), rgba(255, 138, 61, 0.1));
+  border: 1px solid rgba(255, 138, 61, 0.3);
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  color: var(--accent-bright);
   position: relative;
   z-index: 1;
 }
@@ -237,7 +237,9 @@ form.form,
   /* 3.4:1 against the card background. var(--line) was 1.25:1, below the
      3:1 WCAG 1.4.11 requires for a control boundary. */
   border: 1px solid #64768f;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
+  /* 034: 52px tall, matching the review form on the home page. */
+  min-height: 52px;
   padding: 0.85rem 1rem;
   color: var(--text);
   font-family: Roboto, sans-serif;
@@ -261,7 +263,7 @@ form.form,
   /* background-color, not the shorthand: the shorthand resets background-image
      and would wipe the select chevron. */
   background-color: rgba(11, 26, 47, 0.9);
-  box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.15);
+  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.15);
 }
 
 .form-textarea {
@@ -271,11 +273,11 @@ form.form,
 }
 
 .form-submit {
-  background: var(--accent);
-  color: var(--bg);
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent-deep));
+  color: #1a0d03;
   border: none;
   padding: 1rem 2rem;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   font-family: Roboto, sans-serif;
   font-weight: 700;
   font-size: 1rem;
@@ -304,6 +306,18 @@ form.form,
 
 .form-submit:hover svg {
   transform: translateX(3px);
+}
+
+/* This link had no rule at all, so it rendered as the browser default
+   #0000EE, which is 1.69:1 on the dark page and all but invisible. */
+.form-note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.form-note a:hover {
+  color: var(--accent-bright);
 }
 
 .form-note {
