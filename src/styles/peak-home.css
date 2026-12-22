@@ -123,21 +123,23 @@ h1.hero-title {
 }
 
 .step {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
+  border: 1px solid var(--hair);
+  border-radius: var(--r-lg);
   padding: 2rem 1.6rem;
 }
 
+/* 034 numbered step: the orange-tinted circle with a hairline, matching the
+   free review list rather than a solid orange disc. */
 .step-number {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--bg);
+  background: rgba(255, 138, 61, 0.12);
+  border: 1px solid rgba(255, 138, 61, 0.3);
+  color: var(--accent-bright);
   font-family: "Roboto Slab", Georgia, serif;
   font-size: 1.2rem;
   font-weight: 800;
