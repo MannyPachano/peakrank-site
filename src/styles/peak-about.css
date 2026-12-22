@@ -167,3 +167,112 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   037: /about was three bands of full-width prose with a lone team card at the
+   bottom. It is two-column now, with the facts in a glass card beside the
+   intro and the contact pills beside the "one person" copy.
+   --------------------------------------------------------------------------- */
+.about-band {
+  padding: 92px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.about-band--deep {
+  background: linear-gradient(180deg, rgba(5, 13, 26, 0.6), transparent);
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.about-text {
+  color: var(--soft);
+  font-size: 17.5px;
+  line-height: 1.75;
+  max-width: 68ch;
+  margin: 0 0 1.25rem;
+}
+
+.about-text:last-child {
+  margin-bottom: 0;
+}
+
+.about-text a {
+  color: var(--accent);
+}
+
+.about-facts,
+.about-reach {
+  padding: 30px;
+}
+
+.about-facts-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  margin: 0 0 20px;
+}
+
+.about-facts dl {
+  margin: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.about-facts dt {
+  font-size: 13px;
+  color: var(--faint);
+  margin-bottom: 4px;
+}
+
+.about-facts dd {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.about-price {
+  padding: 36px 40px;
+  max-width: 820px;
+}
+
+.about-price .section-title {
+  margin-bottom: 1rem;
+}
+
+.about-price-links,
+.about-linkedin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 1.75rem 0 0;
+}
+
+.about-reach .contact-pills {
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .about-band {
+    padding: 64px 0;
+  }
+
+  .about-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .about-price {
+    padding: 28px;
+  }
+}

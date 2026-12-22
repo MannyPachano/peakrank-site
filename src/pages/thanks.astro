@@ -48,14 +48,14 @@ const next = [
         {next.map((step) => <li>{step}</li>)}
       </ol>
 
-      <p class="thanks-pills">
-        <a class="thanks-pill" href={business.callHref}>
+      <p class="contact-pills">
+        <a class="contact-pill" href={business.callHref}>
           <span>Call</span>{business.callDisplay}
         </a>
-        <a class="thanks-pill" href={business.smsHref}>
+        <a class="contact-pill" href={business.smsHref}>
           <span>Text</span>{business.phoneDisplay}
         </a>
-        <a class="thanks-pill" href={`mailto:${business.email}`}>
+        <a class="contact-pill" href={`mailto:${business.email}`}>
           <span>Email</span>{business.email}
         </a>
       </p>

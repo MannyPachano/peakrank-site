@@ -1,13 +1,27 @@
 ---
 import PeakLayout from "../layouts/PeakLayout.astro";
 import FinalCta from "../components/FinalCta.astro";
-import { splitPartial } from "../lib/partial";
+import { splitPartial, replacePartial } from "../lib/partial";
+import { business } from "../data/business";
 import "../styles/peak-about.css";
+import "../styles/peak-funnel.css";
 import "../styles/peak-home.css";
 import html from "../partials/about-main.html?raw";
 
+/*
+ * The contact pills carry the phone numbers and email from business.ts, and a
+ * raw HTML partial cannot hold an Astro expression, so they are built here and
+ * spliced in at the marker. Same shape as the footer's.
+ */
+const pills = `
+      <a class="contact-pill" href="${business.callHref}"><span>Call</span>${business.callDisplay}</a>
+      <a class="contact-pill" href="${business.smsHref}"><span>Text</span>${business.phoneDisplay}</a>
+      <a class="contact-pill" href="mailto:${business.email}"><span>Email</span>${business.email}</a>`;
+
+const withPills = replacePartial(html, "about-main.html", "<!--ABOUT_PILLS-->", pills);
+
 const [beforeWork, betweenWorkAndCta, afterCta] = splitPartial(
-  html,
+  withPills,
   "about-main.html",
   "<!--TESTIMONIALS-->",
   "<!--FINAL_CTA-->",
