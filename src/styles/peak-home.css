@@ -38,11 +38,10 @@
   contain: layout style;
 }
 
+/* 034: the plain orange kicker became the eyebrow pill. The shared .eyebrow
+   rule carries the look; this only keeps the spacing under it. */
 .hero-eyebrow {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--accent-bright);
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.4rem;
 }
 
 h1.hero-title {
@@ -55,19 +54,58 @@ h1.hero-title {
   font-synthesis: none;
 }
 
+/* 034: 20px soft, with a shadow, because at 17px muted it was too faint to
+   read over the animated sky. */
 .hero-sub {
-  font-size: 1.1rem;
-  color: var(--text-mute);
+  font-size: 20px;
+  color: var(--soft);
   max-width: 540px;
-  margin-bottom: 2.2rem;
+  margin-bottom: 2.1rem;
   line-height: 1.6;
+  text-shadow: 0 1px 12px rgba(5, 13, 26, 0.6);
+}
+
+@media (max-width: 960px) {
+  .hero-sub {
+    font-size: 18px;
+  }
 }
 
 .hero-ctas {
   display: flex;
-  gap: 1rem;
+  gap: 1.4rem;
   flex-wrap: wrap;
   align-items: center;
+  margin-bottom: 1.6rem;
+}
+
+/* The three short promises under the hero buttons. */
+.hero-assure {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 14.5px;
+  color: var(--mute);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-assure li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-assure svg {
+  flex: none;
+  color: var(--accent-bright);
+}
+
+@media (max-width: 520px) {
+  .hero-ctas .btn-primary {
+    width: 100%;
+  }
 }
 
 /* How a redesign works. */
@@ -319,16 +357,6 @@ h1.hero-title {
   color: var(--text-mute);
 }
 
-/* Two-bar charts. One colour for both bars, the value above each bar, and the
-   heights in proportion to the values, so the picture cannot say more than the
-   numbers do. */
-.chart {
-  background: var(--bg-deep);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 1.25rem;
-}
-
 /* The company name above the headline, so the headline itself can carry the
    result rather than the label. */
 .chart-eyebrow {
@@ -349,60 +377,11 @@ h1.hero-title {
   margin-bottom: 1.1rem;
 }
 
-/* What the two bars actually count, directly under them, so the figure is never
-   read without its definition. */
-.chart-note {
-  font-size: 0.82rem;
-  color: var(--text-mute);
-  line-height: 1.5;
-  margin-top: 1rem;
-}
-
-.chart-plot {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-  align-items: end;
-  min-height: 190px;
-}
-
 /* With a single card the chart has the full card width, which pushes the two
    bars to opposite ends and makes them hard to compare. Hold the plot to a
    readable width and keep it on the left, under the heading. */
 .results-cards--one .chart-plot {
   max-width: 24rem;
-}
-
-.chart-col {
-  display: grid;
-  grid-template-rows: auto 150px auto;
-  align-items: end;
-  justify-items: center;
-  gap: 0.5rem;
-}
-
-.chart-value {
-  font-family: "Roboto Slab", Georgia, serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.chart-bar {
-  width: 100%;
-  max-width: 76px;
-  align-self: end;
-  background: var(--accent);
-  border-radius: 6px 6px 0 0;
-  min-height: 10px;
-}
-
-.chart-label {
-  font-size: 0.78rem;
-  line-height: 1.35;
-  color: var(--text-mute);
-  text-align: center;
-  align-self: start;
 }
 
 /* Services */
@@ -582,14 +561,7 @@ a.svc-card:hover {
 }
 
 @media (max-width: 560px) {
-  .chart-plot {
-    min-height: 170px;
-  }
-
-  .chart-col {
-    grid-template-rows: auto 120px auto;
-  }
-
+  /* The 170px min-height here was clearance for the old vertical bars. */
   .results {
     padding: 4rem 0;
   }
@@ -701,38 +673,56 @@ a.svc-card:hover {
   gap: 1.5rem;
 }
 
-.monthly-card {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 2rem 1.75rem;
+/* 034 feature card: gradient navy, hairline border, lifting 3px on hover with
+   the border picking up orange. The same shape is used for every card grid on
+   the site through .card-tile. */
+.monthly-card,
+.card-tile {
+  position: relative;
+  padding: 30px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
+  border: 1px solid var(--hair);
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
 }
 
-.monthly-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 8px;
-  background: rgba(255, 138, 61, 0.12);
+.monthly-card:hover,
+.card-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 138, 61, 0.35);
+}
+
+/* The icon tile glows from its top left, so it reads as lit rather than filled. */
+.monthly-icon,
+.card-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-md);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 167, 102, 0.35), rgba(255, 138, 61, 0.1));
+  border: 1px solid rgba(255, 138, 61, 0.3);
   color: var(--accent-bright);
+  margin-bottom: 22px;
 }
 
-.monthly-icon svg {
-  width: 1.6rem;
-  height: 1.6rem;
+.monthly-icon svg,
+.card-tile-icon svg {
+  width: 24px;
+  height: 24px;
 }
 
-.monthly-card h3 {
-  margin-top: 1.25rem;
-  font-family: var(--font-slab);
-  font-size: 1.2rem;
+.monthly-card h3,
+.card-tile h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 
-.monthly-card p {
-  margin-top: 0.75rem;
-  color: var(--text-mute);
+.monthly-card p,
+.card-tile p {
+  color: var(--mute);
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -778,48 +768,31 @@ a.svc-card:hover {
   line-height: 1.55;
 }
 
+/* 034 numbered step: an orange-tinted circle with a hairline border. */
 .free-review-steps span {
   flex: 0 0 auto;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 138, 61, 0.14);
+  display: grid;
+  place-items: center;
+  background: rgba(255, 138, 61, 0.12);
+  border: 1px solid rgba(255, 138, 61, 0.3);
   color: var(--accent-bright);
-  font-weight: 700;
-  font-size: 0.95rem;
+  font: 700 15px Roboto, system-ui, sans-serif;
 }
 
-.free-review-form {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 2rem;
-}
-
-.free-review-form button {
+/* 034: the form is a glass card, so it takes .card in the markup. Only the
+   button width is its own. */
+.free-review-form .btn-primary {
   width: 100%;
-  margin-top: 0.5rem;
-  background: var(--accent);
-  color: var(--bg-deep);
-  font: inherit;
-  font-weight: 700;
-  border: 0;
-  border-radius: 6px;
-  padding: 0.95rem 1.5rem;
-  cursor: pointer;
-  min-height: 3rem;
-}
-
-.free-review-form button:hover {
-  background: var(--accent-bright);
+  margin-top: 6px;
 }
 
 .free-review-form button[disabled] {
   opacity: 0.6;
   cursor: default;
+  transform: none;
 }
 
 /* Empty until the form has been submitted, so it reserves no space. */
@@ -867,39 +840,53 @@ a.svc-card:hover {
 
 /* Fields for the inline review form. The mk-field rules in peak-mockup.css are
    a light theme for the review page, so the dark home page has its own. */
+/* 034 form input: 52px, dark inset, with an orange border and a 4px glow on
+   focus. Shared with the contact page through .fr-field there too. */
 .fr-field {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 1.25rem;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
 .fr-field label {
-  font-size: 0.9rem;
+  font-size: 14.5px;
   font-weight: 500;
-  color: var(--text);
+  color: var(--soft);
 }
 
-.fr-field input {
-  font: inherit;
-  font-size: 1rem;
-  color: var(--text);
-  background: rgba(6, 15, 31, 0.6);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  height: 3rem;
-  padding: 0 0.9rem;
+.fr-field input,
+.fr-field textarea,
+.fr-field select {
+  font: 16px Roboto, system-ui, sans-serif;
+  color: #fff;
+  background: rgba(5, 13, 26, 0.6);
+  border: 1px solid var(--hair2);
+  border-radius: var(--r-sm);
+  height: 52px;
+  padding: 0 16px;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.fr-field input::placeholder {
-  color: var(--text-mute);
-  opacity: 0.75;
+.fr-field textarea {
+  height: auto;
+  min-height: 140px;
+  padding: 14px 16px;
+  resize: vertical;
+  line-height: 1.6;
 }
 
-.fr-field input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-  border-color: var(--accent);
+.fr-field input::placeholder,
+.fr-field textarea::placeholder {
+  color: var(--faint);
+}
+
+.fr-field input:focus,
+.fr-field textarea:focus,
+.fr-field select:focus {
+  outline: 0;
+  border-color: rgba(255, 138, 61, 0.7);
+  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.15);
 }
 
 .fr-honeypot {
@@ -909,6 +896,72 @@ a.svc-card:hover {
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* 034 results chart: the July bar in navy and the November bar in the orange
+   gradient, so the two months read apart instead of both being orange. The
+   bars are 50px with the value at the right end, inside a hairline panel. */
+.chart {
+  padding: 24px;
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--hair);
+}
+
+.chart-plot {
+  display: grid;
+  gap: 12px;
+  max-width: none;
+}
+
+.chart-col {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.chart-label {
+  font-size: 14.5px;
+  color: var(--mute);
+}
+
+.chart-bar {
+  height: 50px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 16px;
+  background: linear-gradient(90deg, #243f66, #3a6197);
+}
+
+/* The last bar is the later month: the one the eye should land on. */
+.chart-col:last-child .chart-bar {
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent-bright));
+  box-shadow: 0 10px 24px -10px rgba(255, 138, 61, 0.6);
+}
+
+.chart-value {
+  font: 800 22px "Roboto Slab", Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.chart-col:last-child .chart-value {
+  color: #1a0d03;
+}
+
+.chart-note {
+  font-size: 13.5px;
+  color: var(--faint);
+  margin-top: 12px;
+}
+
+@media (max-width: 960px) {
+  .chart-col {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
 }
 
 /* The two figures beside the UES chart. */

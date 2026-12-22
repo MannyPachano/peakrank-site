@@ -242,6 +242,13 @@
     x.restore();
   }
 
+  /* 034: the hero copy sits in the left 55%. Snow and leaves crossing it at full
+     strength made the headline hard to read, so they are halved over that band
+     and fade back to full across the next 10% rather than stepping. */
+  function textDim(px) {
+    return 0.5 + 0.5 * smooth(W * 0.55, W * 0.65, px);
+  }
+
   function spawn(s, light) {
     if (s === 'winter') return {k: 'snow', x: rnd(-50, W), y: -10, r: rnd(.8, 2.6), vy: rnd(14, 38), ph: rnd(0, TAU), a: rnd(.5, .9)};
     if (s === 'autumn') return {k: 'leaf', x: rnd(-80, W * .8), y: -10, s: rnd(3.5, 6.5), vy: rnd(16, 30), rot: rnd(0, TAU), vr: rnd(-1.6, 1.6), ph: rnd(0, TAU), col: ['#ff8a3d', '#e56a1a', '#c9852f', '#a8552a', '#d9a13a'][Math.floor(Math.random() * 5)], a: rnd(.55, .9)};
@@ -445,9 +452,9 @@
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i];
       if (p.season !== sn || (p.k === 'fly' && light > .4) || (p.k === 'petal' && light < .3)) { p.fade -= dt / 2.5; if (p.fade <= 0) { parts.splice(i, 1); continue; } }
-      if (p.k === 'snow') { p.y += p.vy * dt; p.x += (10 + gust * 22) * dt + Math.sin(t + p.ph) * .3; x.globalAlpha = p.a * p.fade; x.fillStyle = '#eef3fa'; x.beginPath(); x.arc(p.x, p.y, p.r, 0, TAU); x.fill(); if (p.y > H + 5) parts.splice(i, 1); }
+      if (p.k === 'snow') { p.y += p.vy * dt; p.x += (10 + gust * 22) * dt + Math.sin(t + p.ph) * .3; x.globalAlpha = p.a * p.fade * textDim(p.x); x.fillStyle = '#eef3fa'; x.beginPath(); x.arc(p.x, p.y, p.r, 0, TAU); x.fill(); if (p.y > H + 5) parts.splice(i, 1); }
       else if (p.k === 'leaf' || p.k === 'petal') { p.y += p.vy * dt; p.x += (30 + gust * 40) * dt + Math.sin(t * 1.2 + p.ph) * .8; p.rot += p.vr * dt;
-        x.save(); x.globalAlpha = p.a * p.fade; x.translate(p.x, p.y); x.rotate(p.rot); x.scale(1, .55 + .45 * Math.sin(t * 2 + p.ph));
+        x.save(); x.globalAlpha = p.a * p.fade * (p.k === 'leaf' ? textDim(p.x) : 1); x.translate(p.x, p.y); x.rotate(p.rot); x.scale(1, .55 + .45 * Math.sin(t * 2 + p.ph));
         x.fillStyle = p.k === 'leaf' ? p.col : '#ffe4ec'; x.beginPath(); x.moveTo(-p.s, 0); x.quadraticCurveTo(0, -p.s * .7, p.s, 0); x.quadraticCurveTo(0, p.s * .7, -p.s, 0); x.fill();
         if (p.k === 'leaf') { x.strokeStyle = 'rgba(80,40,20,.5)'; x.lineWidth = .6; x.beginPath(); x.moveTo(-p.s, 0); x.lineTo(p.s, 0); x.stroke(); }
         x.restore(); if (p.y > H + 10 || p.x > W + 20) parts.splice(i, 1); }

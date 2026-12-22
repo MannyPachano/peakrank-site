@@ -49,7 +49,9 @@ const cards = [
 
 const shown = cards;
 
-/** Tallest bar fills the plot; the other is scaled against it. */
+/** 034 draws the bars horizontally, so this is the width each one gets.
+    The longest fills the track; the other is scaled against it, which keeps
+    the drawing honest about the difference. */
 function heights(bars: { value: number }[]) {
   const max = Math.max(...bars.map((b) => b.value));
   return bars.map((b) => Math.round((b.value / max) * 100));
@@ -66,9 +68,10 @@ function heights(bars: { value: number }[]) {
           <div class="chart-plot">
             {card.bars.map((bar, i) => (
               <div class="chart-col">
-                <span class="chart-value">{bar.display}</span>
-                <span class="chart-bar" style={`height: ${heights(card.bars)[i]}%`} />
                 <span class="chart-label">{bar.label}</span>
+                <span class="chart-bar" style={`width: ${heights(card.bars)[i]}%`}>
+                  <span class="chart-value">{bar.display}</span>
+                </span>
               </div>
             ))}
           </div>
@@ -95,7 +98,7 @@ function heights(bars: { value: number }[]) {
 
         <figure class="result-shot">
           <div class="work-shot-frame">
-            <div class="work-shot-bar" aria-hidden="true" />
+            <div class="work-shot-bar" data-url="universalenvironmental.com" aria-hidden="true" />
             <Image
               src={card.image}
               alt={card.alt}

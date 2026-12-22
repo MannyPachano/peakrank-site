@@ -609,12 +609,21 @@ body.nav-open {
   margin-bottom: 1rem;
 }
 
+/* 034: the same readability fix as the home hero. Every inner page's intro
+   sits over the sky too. */
 .page-header p {
-  font-size: 1.08rem;
-  color: var(--text-mute);
+  font-size: 20px;
+  color: var(--soft);
   max-width: 640px;
   margin: 0 auto;
-  line-height: 1.7;
+  line-height: 1.6;
+  text-shadow: 0 1px 12px rgba(5, 13, 26, 0.6);
+}
+
+@media (max-width: 960px) {
+  .page-header p {
+    font-size: 18px;
+  }
 }
 
 .page-header p a:not(.btn-primary):not(.btn-secondary) {
@@ -1402,4 +1411,90 @@ footer ul a:hover {
   .footer-moon-text {
     display: none;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   034 header: the logo mark in an orange gradient tile, nav at 15px soft, and
+   the phone number as a pill with "Call" in orange.
+   --------------------------------------------------------------------------- */
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent-deep));
+  box-shadow: 0 6px 16px -6px rgba(255, 138, 61, 0.7);
+  padding: 7px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.nav-links > li > a:not(.nav-cta):not(.nav-phone) {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.nav-links > li > a:not(.nav-cta):not(.nav-phone):hover,
+.nav-links > li > a:not(.nav-cta):not(.nav-phone).active {
+  color: #fff;
+}
+
+.nav-links > li > a.nav-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--hair2);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nav-links > li > a.nav-phone:hover {
+  border-color: rgba(255, 138, 61, 0.5);
+  background: rgba(255, 138, 61, 0.08);
+  color: #fff;
+}
+
+.nav-phone-word {
+  color: var(--accent-bright);
+  font-weight: 500;
+}
+
+@media (max-width: 1040px) {
+  .nav-phone-word {
+    display: none;
+  }
+}
+
+/* 034 footer: Call, Text and Email as small orange pills before each value. */
+.footer-column li.crow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.crow-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  height: 26px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-bright);
+  background: rgba(255, 138, 61, 0.12);
+  border: 1px solid rgba(255, 138, 61, 0.25);
+  flex: none;
+}
+
+.footer-column li.crow a {
+  text-decoration: none;
+  font-weight: 500;
 }
