@@ -627,6 +627,13 @@ body.nav-open {
   color: var(--soft);
   max-width: 660px;
   margin: 0 auto;
+  /*
+   * The headline above stays centred; this paragraph does not. Centred, it ran
+   * to five lines on a wide screen and nine on a phone, where the left edge
+   * moving on every line is the whole difficulty. The block itself is still
+   * centred under the headline, so the hero reads as one composed unit.
+   */
+  text-align: left;
   line-height: 1.65;
   text-shadow: 0 1px 12px rgba(5, 13, 26, 0.6);
 }
@@ -728,13 +735,33 @@ h2.section-title {
   margin: 0 auto 1.5rem;
 }
 
+/*
+ * The one readability standard for body text on this site: left aligned, 16px
+ * or larger, line height 1.6 or more, and a measure of 45 to 75 characters.
+ * Centring is for display headings, eyebrows and short labels only. A centred
+ * paragraph moves its left edge on every line, so past a line or two the eye
+ * has to find the start of each one; .section-intro carries paragraphs of up to
+ * 450 characters, which ran six lines that way.
+ *
+ * The block stays centred under its centred heading. Only the text inside it
+ * is aligned left.
+ */
 .section-intro {
   font-size: 1.05rem;
   color: var(--text-mute);
-  max-width: 720px;
+  max-width: 62ch;
   margin: 0 auto;
-  text-align: center;
+  text-align: left;
   line-height: 1.7;
+}
+
+/*
+ * Several sections run two or three of these in a row. Centred they read as
+ * one block and the shortfall was invisible; left aligned, consecutive
+ * paragraphs need the gap that tells them apart.
+ */
+.section-intro + .section-intro {
+  margin-top: 1.1em;
 }
 
 .section-header {

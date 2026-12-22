@@ -296,7 +296,7 @@
 }
 
 .blog-index-card p {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--text-mute);
   line-height: 1.6;
   margin-bottom: 1.2rem;
@@ -339,9 +339,11 @@
   pointer-events: none;
 }
 
+/* Five centred lines before this. The block stays centred, the text does not. */
 .coming-soon-inner {
   position: relative;
   z-index: 2;
+  text-align: left;
   max-width: 640px;
   margin: 0 auto;
   padding: 0 1.5rem;

@@ -26,7 +26,12 @@
 }
 
 .article {
-  max-width: 780px;
+  /*
+   * peak-prose.css narrows this to 720px, but only on the pages that import
+   * it. The pages that do not were left at 780px, which is 90 characters at
+   * the 1.08rem below.
+   */
+  max-width: 68ch;
   margin: 0 auto;
   position: relative;
   z-index: 2;

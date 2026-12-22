@@ -463,7 +463,8 @@
   box-shadow: var(--shadow-card);
   padding: 32px 36px;
   margin: 48px 0;
-  text-align: center;
+  /* Centred, this paragraph ran seventeen lines in a box this narrow. */
+  text-align: left;
 }
 
 .post-inline-cta h3 {
@@ -489,7 +490,7 @@
 }
 
 .post-article .post-inline-cta p {
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: var(--text-mute);
   margin-bottom: 1.3rem;
 }

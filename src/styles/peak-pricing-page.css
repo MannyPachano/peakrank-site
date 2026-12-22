@@ -52,7 +52,8 @@
   padding: 0 0 4rem;
 }
 .pricing-guarantees .container {
-  max-width: 760px;
+  /* 760px was 88 characters a line at the body size. */
+  max-width: 68ch;
 }
 .pricing-guarantees h2 {
   font-size: clamp(1.5rem, 3vw, 2rem);
@@ -232,13 +233,17 @@
   color: var(--text-mute);
   line-height: 1.7;
   margin: 0;
+  /* 86 characters a line before this cap. */
+  max-width: 68ch;
 }
 
 .pricing-calc-note {
   margin-top: 1.75rem !important;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  font-size: 0.92rem;
+  font-size: 1rem;
+  /* 94 characters a line before this cap. */
+  max-width: 62ch;
 }
 
 @media (max-width: 860px) {

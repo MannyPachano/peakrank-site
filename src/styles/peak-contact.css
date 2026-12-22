@@ -321,11 +321,12 @@ form.form,
 }
 
 .form-note {
-  font-size: 0.82rem;
+  /* 13.1px, under the form it explains. */
+  font-size: 0.95rem;
   color: var(--text-mute);
   text-align: center;
   margin-top: 0.5rem;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 /* Netlify honeypot — keep out of layout / screen readers skip via aria-hidden on parent */
@@ -374,4 +375,14 @@ form.form,
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/*
+ * The note under the form wraps to three centred lines on a phone, which is
+ * where a moving left edge starts to cost. Two lines on a desktop is fine.
+ */
+@media (max-width: 700px) {
+  .form-note {
+    text-align: left;
+  }
 }

@@ -319,7 +319,8 @@
   color: var(--soft);
   line-height: 1.7;
   margin: 0 0 16px;
-  max-width: 44rem;
+  /* 44rem was 87 characters a line. */
+  max-width: 64ch;
 }
 
 .fn-bignum {
@@ -466,9 +467,15 @@
 }
 
 .fn-closing p {
-  margin: 24px 0 0;
+  margin: 24px auto 0;
   color: var(--mute);
-  font-size: 15.5px;
+  /*
+   * 153 characters a line, on one unbroken line across the section. A single
+   * line hides the usual symptom, but the eye still has to travel the whole
+   * width of the page to read it.
+   */
+  font-size: 16px;
+  max-width: 62ch;
 }
 
 /* Without this the email link falls through to the browser default #0000EE,

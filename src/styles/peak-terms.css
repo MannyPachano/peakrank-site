@@ -23,7 +23,8 @@
 }
 
 .legal-article {
-  max-width: 820px;
+  /* 820px was 102 characters a line at this font size. */
+  max-width: 70ch;
   margin: 0 auto;
   position: relative;
   z-index: 2;

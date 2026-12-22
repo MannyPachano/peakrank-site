@@ -149,6 +149,8 @@ main#main-content.error-main {
   color: var(--text-mute);
   line-height: 1.7;
   margin-bottom: 2.5rem;
+  /* Ran four centred lines on a phone. The block stays centred. */
+  text-align: left;
   max-width: 540px;
   margin-left: auto;
   margin-right: auto;
