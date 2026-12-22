@@ -51,7 +51,23 @@ const { backLink } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    flex-wrap: wrap;
+    /*
+     * Never wrap. The logo and the phone pill together come within a couple of
+     * pixels of the full width on a 412px phone, and a webfont whose glyph
+     * widths differ from the fallback's by even that much used to tip the pill
+     * onto a second row once it loaded. That moved the whole page down 52px: a
+     * 0.243 layout shift on every page with this header. Letting the logo
+     * shrink instead costs nothing visible.
+     */
+    flex-wrap: nowrap;
+  }
+
+  .nav-minimal-inner > .logo {
+    min-width: 0;
+  }
+
+  .nav-minimal-right {
+    flex: none;
   }
 
   .nav-minimal-right {

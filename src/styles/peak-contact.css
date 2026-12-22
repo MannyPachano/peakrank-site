@@ -121,7 +121,7 @@
 }
 
 .info-value {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--text);
@@ -188,7 +188,7 @@
 }
 
 .form-header h2 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 800;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   line-height: 1.15;
@@ -242,7 +242,7 @@ form.form,
   min-height: 52px;
   padding: 0.85rem 1rem;
   color: var(--text);
-  font-family: Roboto, sans-serif;
+  font-family: Roboto, "Roboto Fallback", sans-serif;
   /* 16px exactly: iPhone Safari zooms the page in on any input below it. */
   font-size: 1rem;
   transition: all 0.2s;
@@ -278,7 +278,7 @@ form.form,
   border: none;
   padding: 1rem 2rem;
   border-radius: var(--r-sm);
-  font-family: Roboto, sans-serif;
+  font-family: Roboto, "Roboto Fallback", sans-serif;
   font-weight: 700;
   font-size: 1rem;
   cursor: pointer;

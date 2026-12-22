@@ -27,7 +27,7 @@
 }
 
 .rblock-h {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-size: clamp(32px, 3.6vw, 46px);
   font-weight: 800;
   line-height: 1.1;
@@ -68,7 +68,7 @@
 }
 
 .rblock-n {
-  font: 800 88px/1 "Roboto Slab", Georgia, serif;
+  font: 800 88px/1 "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   letter-spacing: -0.03em;
   margin: 10px 0 6px;
   font-variant-numeric: tabular-nums;
@@ -183,7 +183,7 @@
   align-items: center;
   justify-content: flex-end;
   padding-right: 16px;
-  font: 800 24px "Roboto Slab", Georgia, serif;
+  font: 800 24px "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-variant-numeric: tabular-nums;
   transform-origin: left;
   transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -252,7 +252,7 @@
 
 .rblock-stats b {
   display: block;
-  font: 800 30px "Roboto Slab", Georgia, serif;
+  font: 800 30px "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-variant-numeric: tabular-nums;
   color: var(--accent-bright);
 }

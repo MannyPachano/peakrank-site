@@ -31,7 +31,7 @@
 }
 
 .fn-hero h1 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 800;
   font-size: clamp(40px, 4.8vw, 62px);
   line-height: 1.06;
@@ -85,7 +85,7 @@
 }
 
 .fn-form h2 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-size: 23px;
   font-weight: 700;
   margin: 0 0 6px;
@@ -148,7 +148,7 @@
 }
 
 .fn-sec h2 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-size: clamp(32px, 3.6vw, 46px);
   font-weight: 800;
   line-height: 1.1;
@@ -205,7 +205,7 @@
 
 .fn-rtop b {
   color: var(--text);
-  font: 700 16px "Roboto Slab", Georgia, serif;
+  font: 700 16px "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
 }
 
 .fn-rbody {
@@ -308,7 +308,7 @@
 }
 
 .fn-proof h3 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-size: 26px;
   font-weight: 800;
   line-height: 1.15;
@@ -328,7 +328,7 @@
 
 .fn-bignum b {
   display: block;
-  font: 800 72px/1 "Roboto Slab", Georgia, serif;
+  font: 800 72px/1 "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   letter-spacing: -0.03em;
   background: linear-gradient(180deg, #fff, #ffd2b0);
   -webkit-background-clip: text;
@@ -383,7 +383,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font: 700 15px Roboto, system-ui, sans-serif;
+  font: 700 15px Roboto, "Roboto Fallback", system-ui, sans-serif;
   color: var(--accent-bright);
   background: rgba(255, 138, 61, 0.12);
   border: 1px solid rgba(255, 138, 61, 0.3);
@@ -406,7 +406,7 @@
 }
 
 .fn-price-figure b {
-  font: 800 56px/1 "Roboto Slab", Georgia, serif;
+  font: 800 56px/1 "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   color: var(--accent-bright);
   font-variant-numeric: tabular-nums;
 }
@@ -562,4 +562,11 @@
   margin-top: 14px;
   font-size: 14px;
   color: var(--mute);
+}
+
+@media (max-width: 700px) {
+  /* Room at the foot for the sky note, which sky.js drops in after paint. */
+  .fn-hero {
+    padding-bottom: 136px;
+  }
 }

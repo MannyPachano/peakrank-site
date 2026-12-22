@@ -39,7 +39,7 @@
 .hero-eyebrow {
   margin-bottom: 1.4rem;
 }h1.hero-title {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 800;
   font-size: clamp(2.5rem, 5vw, 4.2rem);
   line-height: 1.05;
@@ -122,12 +122,12 @@
   background: rgba(255, 138, 61, 0.12);
   border: 1px solid rgba(255, 138, 61, 0.3);
   color: var(--accent-bright);
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-size: 1.2rem;
   font-weight: 800;
   margin-bottom: 1.1rem;
 }.step h3 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--text);
@@ -294,7 +294,7 @@
   height: 24px;
   color: var(--accent);
 }.svc-card h3 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-size: 1.2rem;
   color: var(--text);
   margin-bottom: 0.6rem;
@@ -420,7 +420,7 @@
 .svc-grid--one {
   grid-template-columns: 1fr;
 }.svc-grid--one h2 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-size: 1.35rem;
   color: var(--text);
   margin-bottom: 0.6rem;
@@ -522,7 +522,7 @@
   background: rgba(255, 138, 61, 0.12);
   border: 1px solid rgba(255, 138, 61, 0.3);
   color: var(--accent-bright);
-  font: 700 15px Roboto, system-ui, sans-serif;
+  font: 700 15px Roboto, "Roboto Fallback", system-ui, sans-serif;
 }
 
 /* 034: the form is a glass card, so it takes .card in the markup. Only the
@@ -585,7 +585,7 @@
 }.fr-field input,
 .fr-field textarea,
 .fr-field select {
-  font: 16px Roboto, system-ui, sans-serif;
+  font: 16px Roboto, "Roboto Fallback", system-ui, sans-serif;
   color: #fff;
   background: rgba(5, 13, 26, 0.6);
   /* Not a hairline. A control's boundary needs 3:1 under WCAG 1.4.11, and the

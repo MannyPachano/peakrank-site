@@ -64,7 +64,7 @@
 }
 
 .article h2 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 800;
   font-size: clamp(1.7rem, 3vw, 2.2rem);
   line-height: 1.2;
@@ -78,7 +78,7 @@
 }
 
 .article h3 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 700;
   font-size: 1.3rem;
   color: var(--accent);
@@ -87,7 +87,7 @@
 }
 
 .article h4 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 700;
   font-size: 1.15rem;
   color: var(--text);
@@ -146,7 +146,7 @@
 }
 
 .cross-link h3 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text);

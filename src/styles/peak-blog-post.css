@@ -130,7 +130,7 @@
 }
 
 .post-title {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 800;
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.15;
@@ -169,7 +169,7 @@
 }
 
 .post-article h2 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 800;
   font-size: clamp(1.6rem, 2.8vw, 2rem);
   line-height: 1.2;
@@ -183,7 +183,7 @@
 }
 
 .post-article h3 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--accent);
@@ -278,7 +278,7 @@
   border: 1px solid rgba(255, 138, 61, 0.3);
   border-radius: 50%;
   color: var(--accent);
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 800;
   font-size: 0.82rem;
   display: flex;
@@ -363,7 +363,7 @@
 
 .post-compare-head > * {
   padding: 1rem 1.2rem;
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 700;
   font-size: 0.92rem;
   color: var(--text);
@@ -480,7 +480,7 @@
 }
 
 .post-article .post-inline-cta h3 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 700;
   font-size: 1.3rem;
   line-height: 1.25;
@@ -519,7 +519,7 @@
 }
 
 .featured-header h2 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 800;
   font-size: clamp(1.8rem, 3.5vw, 2.4rem);
   line-height: 1.15;
@@ -603,7 +603,7 @@
 }
 
 .post-card h3 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--text);

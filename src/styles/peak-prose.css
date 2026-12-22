@@ -30,7 +30,7 @@
 /* 64px above an H2, so a new section is visibly a new section. */
 .article > h2,
 .post-article > h2 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 700;
   font-size: 30px;
   line-height: 1.25;
@@ -111,7 +111,7 @@
 
 .prose-fact b {
   display: block;
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-size: 30px;
   font-weight: 800;
   line-height: 1.1;

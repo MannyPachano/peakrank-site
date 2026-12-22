@@ -32,7 +32,7 @@
 }
 
 .thanks-hero h1 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   font-weight: 800;
   font-size: clamp(32px, 4vw, 48px);
   line-height: 1.1;
@@ -76,7 +76,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font: 700 15px Roboto, system-ui, sans-serif;
+  font: 700 15px Roboto, "Roboto Fallback", system-ui, sans-serif;
   color: var(--accent-bright);
   background: rgba(255, 138, 61, 0.12);
   border: 1px solid rgba(255, 138, 61, 0.3);
@@ -93,4 +93,11 @@
     padding: 48px 0 80px;
   }
 
+}
+
+@media (max-width: 700px) {
+  /* Room at the foot for the sky note, which sky.js drops in after paint. */
+  .thanks-hero {
+    padding-bottom: 136px;
+  }
 }
