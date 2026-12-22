@@ -60,7 +60,6 @@
 .hero-thumb {
   width: 100%;
   aspect-ratio: 2.4 / 1;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
   border-radius: 20px;
   position: relative;
   overflow: hidden;
@@ -559,24 +558,8 @@
 
 .post-thumb {
   aspect-ratio: 16 / 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
   overflow: hidden;
-}
-
-.post-thumb.orange {
-  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
-}
-
-.post-thumb.blue {
-  background: linear-gradient(135deg, var(--blue), #3a7bc8);
-}
-
-.post-thumb.navy {
-  background: linear-gradient(135deg, #1a2f56, #0f2240);
-  border-bottom: 1px solid var(--line);
 }
 
 .post-thumb::before {

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050d1a"/>
+      <stop offset="0.52" stop-color="#0d2140"/>
+      <stop offset="0.78" stop-color="#3a3350"/>
+      <stop offset="1" stop-color="#8a4a33"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a3d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <rect y="300" width="800" height="200" fill="url(#glow)"/>
+
+  <!-- stars, thinning towards the lit horizon -->
+  <g fill="#ffffff">
+    <circle cx="58" cy="44" r="1.5" opacity=".75"/><circle cx="142" cy="92" r="1.1" opacity=".5"/>
+    <circle cx="214" cy="38" r="1.7" opacity=".8"/><circle cx="296" cy="112" r="1" opacity=".42"/>
+    <circle cx="358" cy="56" r="1.3" opacity=".62"/><circle cx="436" cy="30" r="1.6" opacity=".78"/>
+    <circle cx="502" cy="98" r="1.1" opacity=".48"/><circle cx="586" cy="52" r="1.5" opacity=".7"/>
+    <circle cx="658" cy="118" r="1" opacity=".4"/><circle cx="724" cy="40" r="1.4" opacity=".66"/>
+    <circle cx="766" cy="86" r="1.2" opacity=".5"/><circle cx="96" cy="150" r="1" opacity=".34"/>
+    <circle cx="396" cy="160" r="1" opacity=".3"/><circle cx="672" cy="172" r="1" opacity=".28"/>
+  </g>
+
+  <g transform="translate(400 250)">
+    <rect x="-168" y="-104" width="336" height="208" rx="16" fill="#0b1b33" stroke="#24416e" stroke-width="3"/>
+    <path d="M-168 -62 H168" stroke="#24416e" stroke-width="3"/>
+    <circle cx="-144" cy="-83" r="6" fill="#ff8a3d"/>
+    <circle cx="-122" cy="-83" r="6" fill="#3f6194"/>
+    <circle cx="-100" cy="-83" r="6" fill="#3f6194"/>
+    <g stroke-linecap="round" stroke-width="9">
+      <line x1="-136" y1="-32" x2="-74" y2="-32" stroke="#ff8a3d"/>
+      <line x1="-62" y1="-32" x2="16" y2="-32" stroke="#3f6194"/>
+      <line x1="-114" y1="-2" x2="-30" y2="-2" stroke="#3f6194"/>
+      <line x1="-18" y1="-2" x2="52" y2="-2" stroke="#5a7fb8"/>
+      <line x1="-114" y1="28" x2="-52" y2="28" stroke="#5a7fb8"/>
+      <line x1="-136" y1="58" x2="-88" y2="58" stroke="#ff8a3d"/>
+      <line x1="-76" y1="58" x2="-6" y2="58" stroke="#3f6194"/>
+    </g>
+  </g>
+
+
+  <!-- the ridge: a far range, then the near one -->
+  <path d="M0 412 L58 386 L126 342 L196 400 L262 372 L344 318 L418 384 L470 362 L548 404 L612 350 L684 396 L742 374 L800 398 L800 500 L0 500 Z" fill="#132a4c" opacity="0.85"/>
+  <path d="M0 466 L66 440 L134 398 L186 428 L256 452 L332 404 L392 442 L452 420 L520 458 L596 414 L658 450 L730 428 L800 454 L800 500 L0 500 Z" fill="#0a1830"/>
+</svg>
