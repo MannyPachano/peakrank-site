@@ -43,8 +43,8 @@ const REQUIRED = {
   // 033 cut the home page to four sections, so the old markers are gone with
   // the sections they proved. These five are one per section plus the two
   // spliced components, which is what the check is for: price-calc and
-  // results-cards only appear if the splice worked.
-  "dist/index.html": ["price-calc", "monthly-grid", "results-cards", "free-review-form", "form-name"],
+  // rblock-card only appears if the splice worked.
+  "dist/index.html": ["price-calc", "monthly-grid", "rblock-card", "free-review-form", "form-name"],
   // "testimonials" was the RecentWork grid spliced in at that marker. The grid
   // repeated /web-design's portfolio and came off in December 2026, so the
   // proof is now the bands that remain either side of the splice.
@@ -55,8 +55,8 @@ const REQUIRED = {
   // are the spliced-in components, so they still prove the partial rendered.
   "dist/web-design.html": ["areas-served", "cross-link"],
   "dist/local-seo.html": ["areas-served", "cross-link"],
-  "dist/white-label-seo.html": ["svc-grid", "results-cards", "final-cta"],
-  "dist/multi-location-seo.html": ["svc-grid", "results-cards", "final-cta"],
+  "dist/white-label-seo.html": ["svc-grid", "rblock-card", "final-cta"],
+  "dist/multi-location-seo.html": ["svc-grid", "rblock-card", "final-cta"],
   "dist/technical-seo.html": ["svc-grid", "code-art", "final-cta"],
   "dist/blog.html": ["blog-index-grid"],
   "dist/terms.html": ["guarantee"],

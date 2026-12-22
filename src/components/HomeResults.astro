@@ -3,118 +3,174 @@ import { Image } from "astro:assets";
 import ues from "../assets/work/ues-after.png";
 
 /**
- * The results card: a two bar chart, the note under it, the paragraph, the case
- * study link and a screenshot.
+ * The Universal Environmental Services results block, rebuilt for mail 036.
  *
- * A component rather than part of a raw partial because the card carries an
- * Astro <Image>, which a raw partial cannot hold.
+ * A component rather than part of a raw partial because it carries an Astro
+ * <Image>, which a raw partial cannot hold.
  *
  * One company only. The TimeClick card was removed in December 2026: the
  * traffic it reported never turned into signups, so it is no longer shown as an
  * SEO result anywhere. TimeClick stays on the design pages as a design and
  * front-end project, through data/projects.ts.
  *
- * Every number comes from a source Manny holds. The bar heights are in
- * proportion to the values, so the drawing cannot overstate the change.
+ * Every number comes from a source Manny holds. The bars are drawn against a
+ * fixed 0 to 500 scale with gridlines every 100, so the reader can see what the
+ * lengths mean rather than only that one is longer. 299 and 450 are therefore
+ * 59.8% and 90% of the track, not 66% and 100% of each other.
  */
 interface Props {
-  /** Kept so existing callers can pass only="ues". There is one card either way. */
+  /** Kept so existing callers can pass only="ues". There is one block either way. */
   only?: "ues";
+  /** The heading level. The home page section owns an h2; a page that already
+      has one inside this spot passes 3. */
+  headingLevel?: 2 | 3;
 }
 
-const cards = [
-  {
-    id: "ues",
-    eyebrow: "Universal Environmental Services",
-    chartTitle: "Monthly leads grew from 299 to over 450",
-    ariaLabel:
-      "Leads a month at Universal Environmental Services: 299 in July 2026, over 450 in November 2026.",
-    bars: [
-      { label: "July 2026", display: "299", value: 299 },
-      { label: "November 2026", display: "450+", value: 450 },
-    ],
-    note: "Leads a month from calls, emails and website forms across all locations, July to November 2026.",
-    body: "Universal Environmental Services is a used oil collection company that operates in 28 states. I handle its SEO, design and development. I rebuilt the site and gave each location its own page.",
-    stats: [
-      { figure: "53", label: "location pages built" },
-      { figure: "35,000 to 110,000", label: "monthly Google search impressions" },
-    ],
-    linkHref: "https://websitesbymanny.netlify.app/web-developer-project-ues",
-    linkText: "Read the Universal Environmental Services case study",
-    image: ues,
-    alt: "Homepage of Universal Environmental Services, rebuilt by Manny Pachano",
-    caption: "The Universal Environmental Services website I rebuilt",
-  },
+const { headingLevel = 2 } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
+
+/** The axis. Both bars are a percentage of this, never of each other. */
+const SCALE = 500;
+const bars = [
+  { label: "July", year: "2026", display: "299", value: 299, cls: "rblock-fill--july" },
+  { label: "November", year: "2026", display: "450+", value: 450, cls: "rblock-fill--nov" },
 ];
+const ticks = [0, 100, 200, 300, 400, 500];
 
-const shown = cards;
-
-/** 034 draws the bars horizontally, so this is the width each one gets.
-    The longest fills the track; the other is scaled against it, which keeps
-    the drawing honest about the difference. */
-function heights(bars: { value: number }[]) {
-  const max = Math.max(...bars.map((b) => b.value));
-  return bars.map((b) => Math.round((b.value / max) * 100));
-}
+const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
 ---
 
-<div class="results-cards results-cards--one">
-  {
-    shown.map((card) => (
-      <article class="result-card">
-        <div class="chart" role="img" aria-label={card.ariaLabel}>
-          <p class="chart-eyebrow">{card.eyebrow}</p>
-          <p class="chart-title">{card.chartTitle}</p>
-          <div class="chart-plot">
-            {card.bars.map((bar, i) => (
-              <div class="chart-col">
-                <span class="chart-label">{bar.label}</span>
-                <span class="chart-bar" style={`width: ${heights(card.bars)[i]}%`}>
-                  <span class="chart-value">{bar.display}</span>
-                </span>
-              </div>
-            ))}
-          </div>
-          <p class="chart-note">{card.note}</p>
+<div class="rblock">
+  <div class="rblock-head">
+    <div>
+      <span class="rblock-who">Universal Environmental Services</span>
+      <Heading class="rblock-h">Monthly Leads Grew From 299 To Over 450</Heading>
+    </div>
+    <p class="rblock-body">
+      I handle SEO, design and development for this used oil recycler&rsquo;s 53 locations across
+      28 states. I rebuilt the site and gave each location its own page.
+    </p>
+  </div>
+
+  <div class="rblock-card card">
+    <div class="rblock-num">
+      <span class="rblock-k">Leads in November 2026</span>
+      <div class="rblock-n">450<sup>+</sup></div>
+      <span class="rblock-delta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+        Over 50% more than July
+      </span>
+      <p class="rblock-from">Up from 299 leads in July 2026</p>
+    </div>
+
+    <div class="rblock-graph">
+      <div class="rblock-gt">
+        <span>Leads a month from calls, emails and website forms</span>
+        <span>All locations</span>
+      </div>
+
+      <div
+        class="rblock-rows is-pre"
+        data-rblock-bars
+        role="img"
+        aria-label="Leads a month: 299 in July 2026, over 450 in November 2026."
+      >
+        <div class="rblock-grid" aria-hidden="true">
+          {ticks.map(() => <i />)}
         </div>
 
-        <p>{card.body}</p>
+        {
+          bars.map((b) => (
+            <div class="rblock-row">
+              <span class="rblock-m">
+                {b.label}
+                <small>{b.year}</small>
+              </span>
+              <div class="rblock-track">
+                <div class={`rblock-fill ${b.cls}`} style={`width: ${(b.value / SCALE) * 100}%`}>
+                  {b.display}
+                </div>
+              </div>
+            </div>
+          ))
+        }
 
-        <ul class="result-stats">
-          {card.stats.map((s) => (
-            <li>
-              <b>{s.figure}</b>
-              <span>{s.label}</span>
-            </li>
-          ))}
-        </ul>
+        <div class="rblock-axis" aria-hidden="true">
+          <span></span>
+          <div>{ticks.map((t) => <span>{t}</span>)}</div>
+        </div>
+      </div>
 
-        <p class="result-link">
-          <a href={card.linkHref} target="_blank" rel="noopener">
-            {card.linkText}
-            <span class="sr-only"> (opens in a new tab)</span>
-          </a>
-        </p>
+      <p class="rblock-gnote">
+        The month I started (July 2026) against the latest full month (November 2026).
+      </p>
+    </div>
+  </div>
 
-        <figure class="result-shot">
-          <div class="work-shot-frame">
-            <div class="work-shot-bar" data-url="universalenvironmental.com" aria-hidden="true" />
-            <Image
-              src={card.image}
-              alt={card.alt}
-              width={1140}
-              height={713}
-              widths={[380, 760, 1140, 1520]}
-              sizes="(max-width: 860px) calc(100vw - 3rem), min(480px, 42vw)"
-              loading="lazy"
-              decoding="async"
-              quality={76}
-              class="work-shot-img"
-            />
-          </div>
-          {card.caption && <figcaption>{card.caption}</figcaption>}
-        </figure>
-      </article>
-    ))
-  }
+  <div class="rblock-below">
+    <div>
+      <ul class="rblock-stats">
+        <li><b>53</b><span>location pages built</span></li>
+        <li><b>35,000 to 110,000</b><span>monthly Google search impressions</span></li>
+      </ul>
+      <p class="rblock-link">
+        <a class="ghost" href={link} target="_blank" rel="noopener">
+          Read the Universal Environmental Services case study
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </p>
+    </div>
+
+    <figure class="rblock-shot">
+      <div class="work-shot-frame">
+        <div class="work-shot-bar" data-url="universalenvironmental.com" aria-hidden="true"></div>
+        <Image
+          src={ues}
+          alt="Homepage of Universal Environmental Services, rebuilt by Manny Pachano"
+          width={1140}
+          height={713}
+          widths={[380, 760, 1140, 1520]}
+          sizes="(max-width: 960px) calc(100vw - 3rem), min(640px, 52vw)"
+          loading="lazy"
+          decoding="async"
+          quality={76}
+          class="work-shot-img"
+        />
+      </div>
+      <figcaption class="rblock-cap">The Universal Environmental Services website I rebuilt</figcaption>
+    </figure>
+  </div>
 </div>
+
+<script>
+  /*
+   * The bars grow from nothing when the chart comes into view. is-pre holds
+   * them at scaleX(0); taking it off lets the CSS transition run. Under
+   * reduced motion the class comes off at once, so the chart is simply there.
+   *
+   * Written to handle more than one block on a page, because /local-seo and
+   * the other service pages show this same component.
+   */
+  const blocks = document.querySelectorAll("[data-rblock-bars]");
+  const still =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  blocks.forEach((el) => {
+    if (still || !("IntersectionObserver" in window)) {
+      el.classList.remove("is-pre");
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.remove("is-pre");
+            obs.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+  });
+</script>

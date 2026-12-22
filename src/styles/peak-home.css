@@ -11,20 +11,16 @@
     var(--bg);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero .stars {
+@media (prefers-reduced-motion: no-preference) {.hero .stars {
     animation: twinkle 8s ease-in-out infinite;
   }
 }
 
-@media (max-width: 960px) {
-  .hero .stars {
+@media (max-width: 960px) {.hero .stars {
     animation: none;
   }
 
-}
-
-.hero-inner {
+}.hero-inner {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -42,9 +38,7 @@
    rule carries the look; this only keeps the spacing under it. */
 .hero-eyebrow {
   margin-bottom: 1.4rem;
-}
-
-h1.hero-title {
+}h1.hero-title {
   font-family: "Roboto Slab", Georgia, serif;
   font-weight: 800;
   font-size: clamp(2.5rem, 5vw, 4.2rem);
@@ -65,13 +59,10 @@ h1.hero-title {
   text-shadow: 0 1px 12px rgba(5, 13, 26, 0.6);
 }
 
-@media (max-width: 960px) {
-  .hero-sub {
+@media (max-width: 960px) {.hero-sub {
     font-size: 18px;
   }
-}
-
-.hero-ctas {
+}.hero-ctas {
   display: flex;
   gap: 1.4rem;
   flex-wrap: wrap;
@@ -89,21 +80,16 @@ h1.hero-title {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.hero-assure li {
+}.hero-assure li {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.hero-assure svg {
+}.hero-assure svg {
   flex: none;
   color: var(--accent-bright);
 }
 
-@media (max-width: 520px) {
-  .hero-ctas .btn-primary {
+@media (max-width: 520px) {.hero-ctas .btn-primary {
     width: 100%;
   }
 }
@@ -111,18 +97,14 @@ h1.hero-title {
 /* How a redesign works. */
 .steps {
   background: var(--bg-deep);
-}
-
-.steps-grid {
+}.steps-grid {
   list-style: none;
   margin: 3.5rem 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.5rem;
-}
-
-.step {
+}.step {
   background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
   border: 1px solid var(--hair);
   border-radius: var(--r-lg);
@@ -144,28 +126,20 @@ h1.hero-title {
   font-size: 1.2rem;
   font-weight: 800;
   margin-bottom: 1.1rem;
-}
-
-.step h3 {
+}.step h3 {
   font-family: "Roboto Slab", Georgia, serif;
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 0.6rem;
-}
-
-.step p {
+}.step p {
   font-size: 0.93rem;
   line-height: 1.6;
   color: var(--text-mute);
-}
-
-.services {
+}.services {
   background: var(--bg);
   position: relative;
-}
-
-.services::before {
+}.services::before {
   content: "";
   position: absolute;
   top: 10%;
@@ -174,26 +148,16 @@ h1.hero-title {
   height: 300px;
   background: radial-gradient(circle, rgba(255, 138, 61, 0.08), transparent 70%);
   pointer-events: none;
-}
-
-.offer .section-eyebrow {
+}.offer .section-eyebrow {
   /* Darker than accent-deep for ≥4.5:1 on --bg-light (#f7f9fc) */
   color: #7c2d12;
-}
-
-.offer h2.section-title {
+}.offer h2.section-title {
   color: var(--ink);
-}
-
-.offer .section-intro {
+}.offer .section-intro {
   color: var(--ink-soft);
-}
-
-.offer-lead .section-eyebrow {
+}.offer-lead .section-eyebrow {
   text-align: left;
-}
-
-.offer-lead h2.section-title {
+}.offer-lead h2.section-title {
   text-align: left;
   margin-left: 0;
   margin-right: 0;
@@ -206,9 +170,7 @@ h1.hero-title {
   text-decoration: underline;
   text-underline-offset: 2px;
   font-weight: 600;
-}
-
-.offer-lead .section-intro {
+}.offer-lead .section-intro {
   text-align: left;
   margin-left: 0;
   margin-right: 0;
@@ -217,59 +179,39 @@ h1.hero-title {
 
 /* Testimonials moved to src/styles/peak-testimonials.css (shared component). */
 
-@media (max-width: 960px) {
-  .hero {
+@media (max-width: 960px) {.hero {
     padding: 3rem 0 4rem;
-  }
-
-  .hero-inner {
+  }.hero-inner {
     grid-template-columns: 1fr;
     gap: 3rem;
-  }
-
-  .steps-grid {
+  }.steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  section {
+  }section {
     padding: 4rem 0;
-  }
-
-  .services-grid,
-  .perks-grid,
-  .blog-grid,
-  .ba-grid {
+  }.services-grid,
+.perks-grid,
+.blog-grid,
+.ba-grid {
     grid-template-columns: 1fr;
-  }
-
-  .offer-lead .section-eyebrow,
-  .offer-lead h2.section-title,
-  .offer-lead .section-intro {
+  }.offer-lead .section-eyebrow,
+.offer-lead h2.section-title,
+.offer-lead .section-intro {
     text-align: center;
-  }
-
-  .offer-lead .section-intro {
+  }.offer-lead .section-intro {
     margin-left: auto;
     margin-right: auto;
-  }
-
-  .plan.featured {
+  }.plan.featured {
     transform: none;
   }
 }
 
-@media (max-width: 560px) {
-  .hero-ctas {
+@media (max-width: 560px) {.hero-ctas {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .steps-grid {
+  }.steps-grid {
     grid-template-columns: 1fr;
-  }
-
-  .btn-primary,
-  .btn-secondary {
+  }.btn-primary,
+.btn-secondary {
     justify-content: center;
     text-align: center;
   }
@@ -302,7 +244,6 @@ h1.hero-title {
  * ------------------------------------------------------------------------ */
 
 /* Results */
-
 .results {
   background: var(--bg-deep);
   padding: 6rem 0;
@@ -310,92 +251,13 @@ h1.hero-title {
   contain-intrinsic-size: auto 2400px;
 }
 
-.results-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-  gap: 2rem;
-  margin-top: 2.5rem;
-}
-
-.result-card {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-}
-
-.result-card p {
-  font-size: 0.98rem;
-  line-height: 1.65;
-  color: var(--text-body);
-}
-
-.result-link a {
-  color: var(--accent);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.result-link a:hover {
-  color: var(--accent-bright);
-}
-
-/*
- * No margin-top: auto. Pushing the screenshot to the bottom lined the two
- * images up, but it left a tall hole in the middle of the shorter card. The
- * slack now falls below the image, where it reads as spacing rather than a gap.
- */
-.result-shot {
-  margin: 0;
-}
-
-.result-shot figcaption {
-  margin-top: 0.7rem;
-  font-size: 0.85rem;
-  color: var(--text-mute);
-}
-
-/* The company name above the headline, so the headline itself can carry the
-   result rather than the label. */
-.chart-eyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.4rem;
-}
-
-.chart-title {
-  font-family: "Roboto Slab", Georgia, serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.3;
-  margin-bottom: 1.1rem;
-}
-
-/* With a single card the chart has the full card width, which pushes the two
-   bars to opposite ends and makes them hard to compare. Hold the plot to a
-   readable width and keep it on the left, under the heading. */
-.results-cards--one .chart-plot {
-  max-width: 24rem;
-}
-
 /* Services */
-
 .svc-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: 1.5rem;
   margin-top: 3rem;
-}
-
-.svc-card {
+}.svc-card {
   background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
   border: 1px solid var(--hair);
   border-radius: var(--r-lg);
@@ -412,9 +274,7 @@ h1.hero-title {
   transition:
     border-color 0.3s,
     transform 0.3s;
-}
-
-a.svc-card:hover {
+}a.svc-card:hover {
   border-color: rgba(255, 138, 61, 0.4);
   transform: translateY(-3px);
 }
@@ -429,63 +289,46 @@ a.svc-card:hover {
   background: radial-gradient(circle at 30% 25%, rgba(255, 167, 102, 0.35), rgba(255, 138, 61, 0.1));
   border: 1px solid rgba(255, 138, 61, 0.3);
   margin-bottom: 1.1rem;
-}
-
-.svc-icon svg {
+}.svc-icon svg {
   width: 24px;
   height: 24px;
   color: var(--accent);
-}
-
-.svc-card h3 {
+}.svc-card h3 {
   font-family: "Roboto Slab", Georgia, serif;
   font-size: 1.2rem;
   color: var(--text);
   margin-bottom: 0.6rem;
-}
-
-.svc-card p {
+}.svc-card p {
   font-size: 0.95rem;
   line-height: 1.65;
   color: var(--text-body);
 }
 
 /* I make the website changes myself */
-
 .dev-split {
   padding: 5rem 0;
   background: var(--bg-deep);
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
-}
-
-.dev-split-inner {
+}.dev-split-inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
   align-items: center;
-}
-
-.dev-copy .section-title {
+}.dev-copy .section-title {
   text-align: left;
-}
-
-.dev-copy p {
+}.dev-copy p {
   margin-top: 1.25rem;
   font-size: 1.02rem;
   line-height: 1.75;
   color: var(--text-body);
-}
-
-.code-art {
+}.code-art {
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
-}
-
-.code-bar {
+}.code-bar {
   height: 26px;
   border-bottom: 1px solid var(--line);
   background:
@@ -494,38 +337,24 @@ a.svc-card:hover {
     radial-gradient(circle 4px at 46px 50%, #51cf66 100%, transparent 100%),
     var(--bg-deep);
   background-repeat: no-repeat;
-}
-
-.code-art pre {
+}.code-art pre {
   margin: 0;
   padding: 1.25rem;
   overflow-x: auto;
   font-size: 0.8rem;
   line-height: 1.75;
   color: var(--text-body);
-}
-
-.code-art code {
+}.code-art code {
   font-family: "SF Mono", Menlo, Consolas, monospace;
-}
-
-.c-tag {
+}.c-tag {
   color: var(--blue-glow);
-}
-
-.c-attr {
+}.c-attr {
   color: var(--accent-bright);
-}
-
-.c-str {
+}.c-str {
   color: var(--text);
-}
-
-.c-key {
+}.c-key {
   color: var(--star);
 }
-
-/* AI answers */
 
 /*
  * Links inside a prose band. Without this an <a> in a .section-intro falls
@@ -537,9 +366,7 @@ a.svc-card:hover {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.prose-band-text a:hover,
+}.prose-band-text a:hover,
 .ai-answers-text a:hover {
   color: var(--accent-bright);
 }
@@ -550,22 +377,19 @@ a.svc-card:hover {
   padding: 5rem 0;
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
-}
-
-.ai-answers-text,
+}.ai-answers-text,
 .prose-band-text {
   max-width: 820px;
 }
 
-@media (max-width: 960px) {
-  .dev-split-inner {
+@media (max-width: 960px) {.dev-split-inner {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 560px) {
   /* The 170px min-height here was clearance for the old vertical bars. */
-  .results {
+.results {
     padding: 4rem 0;
   }
 }
@@ -573,9 +397,7 @@ a.svc-card:hover {
 /* The agency page has three steps rather than four, and a line under them. */
 .steps-grid--three {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-}
-
-.steps-note {
+}.steps-note {
   margin-top: 2rem;
   text-align: center;
   font-size: 1rem;
@@ -587,8 +409,7 @@ a.svc-card:hover {
  * this container width, which left the fourth card alone on a second row. Two
  * columns gives 2 + 2. Below 860px the shared rules stack them as usual.
  */
-@media (min-width: 861px) {
-  .svc-grid--four {
+@media (min-width: 861px) {.svc-grid--four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -598,16 +419,12 @@ a.svc-card:hover {
    do not use. */
 .svc-grid--one {
   grid-template-columns: 1fr;
-}
-
-.svc-grid--one h2 {
+}.svc-grid--one h2 {
   font-family: "Roboto Slab", Georgia, serif;
   font-size: 1.35rem;
   color: var(--text);
   margin-bottom: 0.6rem;
-}
-
-.related-service {
+}.related-service {
   padding: 0 0 5rem;
 }
 
@@ -621,18 +438,13 @@ a.svc-card:hover {
    033 home page: the hero price panel, the monthly columns and the inline
    review form.
    --------------------------------------------------------------------------- */
-
 .hero-price {
   margin-top: 1.5rem;
   font-size: 1rem;
   color: var(--text-mute);
-}
-
-.hero-price a {
+}.hero-price a {
   color: var(--accent-bright);
-}
-
-.hero-note {
+}.hero-note {
   margin-top: 1rem;
   font-size: 0.95rem;
   color: var(--text-mute);
@@ -641,35 +453,26 @@ a.svc-card:hover {
 /* The calculator is the hero's second column, where the drawing used to be. */
 .hero-calc {
   min-width: 0;
-}
-
-.hero-calc .price-calc {
+}.hero-calc .price-calc {
   margin: 0;
 }
 
 /* What I do each month */
-
 .monthly {
   background: var(--bg);
   padding: 6rem 0;
-}
-
-.monthly-title {
+}.monthly-title {
   font-family: var(--font-slab);
   font-size: clamp(1.8rem, 3.4vw, 2.5rem);
   text-align: center;
-}
-
-.monthly-sub {
+}.monthly-sub {
   margin: 1rem auto 0;
   max-width: 40rem;
   text-align: center;
   color: var(--text-mute);
   font-size: 1.05rem;
   line-height: 1.6;
-}
-
-.monthly-grid {
+}.monthly-grid {
   margin-top: 3.5rem;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
@@ -687,9 +490,7 @@ a.svc-card:hover {
   background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
   border: 1px solid var(--hair);
   transition: transform 0.2s, border-color 0.2s, background 0.2s;
-}
-
-.monthly-card:hover,
+}.monthly-card:hover,
 .card-tile:hover {
   transform: translateY(-3px);
   border-color: rgba(255, 138, 61, 0.35);
@@ -707,22 +508,16 @@ a.svc-card:hover {
   border: 1px solid rgba(255, 138, 61, 0.3);
   color: var(--accent-bright);
   margin-bottom: 22px;
-}
-
-.monthly-icon svg,
+}.monthly-icon svg,
 .card-tile-icon svg {
   width: 24px;
   height: 24px;
-}
-
-.monthly-card h3,
+}.monthly-card h3,
 .card-tile h3 {
   font-size: 21px;
   font-weight: 700;
   margin-bottom: 10px;
-}
-
-.monthly-card p,
+}.monthly-card p,
 .card-tile p {
   color: var(--mute);
   font-size: 16px;
@@ -730,41 +525,30 @@ a.svc-card:hover {
 }
 
 /* The free review section */
-
 .free-review {
   background: var(--bg);
   padding: 6rem 0;
   border-top: 1px solid var(--line);
-}
-
-.free-review-inner {
+}.free-review-inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3.5rem;
   align-items: start;
-}
-
-.free-review-copy h2 {
+}.free-review-copy h2 {
   font-family: var(--font-slab);
   font-size: clamp(1.8rem, 3.4vw, 2.5rem);
-}
-
-.free-review-sub {
+}.free-review-sub {
   margin-top: 1rem;
   color: var(--text-mute);
   font-size: 1.05rem;
   line-height: 1.6;
-}
-
-.free-review-steps {
+}.free-review-steps {
   margin-top: 2rem;
   list-style: none;
   padding: 0;
   display: grid;
   gap: 1.25rem;
-}
-
-.free-review-steps li {
+}.free-review-steps li {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
@@ -790,9 +574,7 @@ a.svc-card:hover {
 .free-review-form .btn-primary {
   width: 100%;
   margin-top: 6px;
-}
-
-.free-review-form button[disabled] {
+}.free-review-form button[disabled] {
   opacity: 0.6;
   cursor: default;
   transform: none;
@@ -801,42 +583,32 @@ a.svc-card:hover {
 /* Empty until the form has been submitted, so it reserves no space. */
 .free-review-status:empty {
   display: none;
-}
-
-.free-review-status {
+}.free-review-status {
   margin-top: 1rem;
   font-size: 0.95rem;
   line-height: 1.5;
   padding: 0.85rem 1rem;
   border-radius: 6px;
-}
-
-.free-review-status.is-done {
+}.free-review-status.is-done {
   color: var(--text);
   background: rgba(118, 196, 142, 0.14);
   border: 1px solid rgba(118, 196, 142, 0.4);
-}
-
-.free-review-status.is-error {
+}.free-review-status.is-error {
   color: var(--text);
   background: rgba(255, 138, 61, 0.12);
   border: 1px solid rgba(255, 138, 61, 0.45);
 }
 
-@media (max-width: 900px) {
-  .free-review-inner {
+@media (max-width: 900px) {.free-review-inner {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
 }
 
-@media (max-width: 600px) {
-  .monthly,
-  .free-review {
+@media (max-width: 600px) {.monthly,
+.free-review {
     padding: 4rem 0;
-  }
-
-  .free-review-form {
+  }.free-review-form {
     padding: 1.5rem;
   }
 }
@@ -850,15 +622,11 @@ a.svc-card:hover {
   flex-direction: column;
   gap: 8px;
   margin-bottom: 18px;
-}
-
-.fr-field label {
+}.fr-field label {
   font-size: 14.5px;
   font-weight: 500;
   color: var(--soft);
-}
-
-.fr-field input,
+}.fr-field input,
 .fr-field textarea,
 .fr-field select {
   font: 16px Roboto, system-ui, sans-serif;
@@ -873,128 +641,26 @@ a.svc-card:hover {
   height: 52px;
   padding: 0 16px;
   transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.fr-field textarea {
+}.fr-field textarea {
   height: auto;
   min-height: 140px;
   padding: 14px 16px;
   resize: vertical;
   line-height: 1.6;
-}
-
-.fr-field input::placeholder,
+}.fr-field input::placeholder,
 .fr-field textarea::placeholder {
   color: var(--faint);
-}
-
-.fr-field input:focus,
+}.fr-field input:focus,
 .fr-field textarea:focus,
 .fr-field select:focus {
   outline: 0;
   border-color: rgba(255, 138, 61, 0.7);
   box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.15);
-}
-
-.fr-honeypot {
+}.fr-honeypot {
   position: absolute;
   left: 0;
   top: -9999px;
   width: 1px;
   height: 1px;
   overflow: hidden;
-}
-
-/* 034 results chart: the July bar in navy and the November bar in the orange
-   gradient, so the two months read apart instead of both being orange. The
-   bars are 50px with the value at the right end, inside a hairline panel. */
-.chart {
-  padding: 24px;
-  border-radius: var(--r-lg);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--hair);
-}
-
-.chart-plot {
-  display: grid;
-  gap: 12px;
-  max-width: none;
-}
-
-.chart-col {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 14px;
-  align-items: center;
-}
-
-.chart-label {
-  font-size: 14.5px;
-  color: var(--mute);
-}
-
-.chart-bar {
-  height: 50px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 0 16px;
-  background: linear-gradient(90deg, #243f66, #3a6197);
-}
-
-/* The last bar is the later month: the one the eye should land on. */
-.chart-col:last-child .chart-bar {
-  background: linear-gradient(90deg, var(--accent-deep), var(--accent-bright));
-  box-shadow: 0 10px 24px -10px rgba(255, 138, 61, 0.6);
-}
-
-.chart-value {
-  font: 800 22px "Roboto Slab", Georgia, serif;
-  font-variant-numeric: tabular-nums;
-  color: #fff;
-}
-
-.chart-col:last-child .chart-value {
-  color: #1a0d03;
-}
-
-.chart-note {
-  font-size: 13.5px;
-  color: var(--faint);
-  margin-top: 12px;
-}
-
-@media (max-width: 960px) {
-  .chart-col {
-    grid-template-columns: 92px minmax(0, 1fr);
-  }
-}
-
-/* The two figures beside the UES chart. */
-.result-stats {
-  list-style: none;
-  padding: 0;
-  margin: 1.5rem 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 3rem;
-}
-
-.result-stats li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.result-stats b {
-  font-family: var(--font-slab);
-  font-size: 1.6rem;
-  color: var(--accent-bright);
-  line-height: 1.1;
-}
-
-.result-stats span {
-  font-size: 0.9rem;
-  color: var(--text-mute);
 }

@@ -1,0 +1,346 @@
+/*
+ * The Universal Environmental Services results block (mail 036).
+ *
+ * Its own sheet because the block appears on the home page and on the service
+ * pages, and build.inlineStylesheets is "always", so keeping it apart from
+ * peak-home.css means a page that does not show the block does not carry it.
+ *
+ * The chart is drawn against a fixed 0 to 500 axis with a gridline every 100,
+ * so the bar lengths mean something on their own. The old version scaled the
+ * bars against each other with no scale at all.
+ */
+
+.rblock-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 44px;
+}
+
+.rblock-who {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-bright);
+  margin-bottom: 14px;
+}
+
+.rblock-h {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.1;
+  max-width: 720px;
+  margin: 0;
+}
+
+.rblock-body {
+  color: var(--soft);
+  max-width: 520px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* One card split in two: the headline number, then the chart. */
+.rblock-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  padding: 0;
+}
+
+.rblock-num {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(500px 300px at 0% 0%, rgba(255, 138, 61, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(24, 44, 78, 0.9), rgba(10, 22, 42, 0.95));
+  border-right: 1px solid var(--hair);
+}
+
+.rblock-k {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.rblock-n {
+  font: 800 88px/1 "Roboto Slab", Georgia, serif;
+  letter-spacing: -0.03em;
+  margin: 10px 0 6px;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff, #ffd2b0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rblock-n sup {
+  font-size: 0.45em;
+  vertical-align: 0.9em;
+  color: var(--accent-bright);
+  -webkit-text-fill-color: var(--accent-bright);
+}
+
+/* Green, not orange: this is the one affirmative badge on the page, and orange
+   is already carrying the brand everywhere else here. */
+.rblock-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(126, 224, 168, 0.12);
+  border: 1px solid rgba(126, 224, 168, 0.35);
+  color: #9ff0c2;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.rblock-delta svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.rblock-from {
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.rblock-graph {
+  padding: 36px 36px 30px;
+  background: linear-gradient(180deg, rgba(18, 36, 66, 0.85), rgba(9, 20, 40, 0.95));
+}
+
+.rblock-gt {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--mute);
+  margin-bottom: 26px;
+}
+
+.rblock-rows {
+  position: relative;
+}
+
+/* The gridlines start where the tracks start, so a line always sits under its
+   own number on the axis. */
+.rblock-grid {
+  position: absolute;
+  inset: 0 0 26px 120px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.rblock-grid i {
+  width: 1px;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0 4px, transparent 4px 8px);
+}
+
+.rblock-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.rblock-m {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+/* --mute, not the reference's --faint: --faint is 3.89:1 on the graph panel
+   and AA wants 4.5 at this size. The same applies to the axis and the note. */
+.rblock-m small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+
+.rblock-track {
+  position: relative;
+  height: 58px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.rblock-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 16px;
+  font: 800 24px "Roboto Slab", Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rblock-fill--july {
+  background: linear-gradient(90deg, #1f3a62, #4471ad);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.rblock-fill--nov {
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent) 60%, #ffb07a);
+  color: #1a0d03;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 30px -12px rgba(255, 138, 61, 0.7);
+}
+
+/* Held at nothing until the chart scrolls into view. The script takes this off. */
+.rblock-rows.is-pre .rblock-fill {
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rblock-fill {
+    transition: none;
+  }
+}
+
+.rblock-axis {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+}
+
+.rblock-axis div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.rblock-gnote {
+  margin: 18px 0 0;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+.rblock-below {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 60px;
+  align-items: center;
+  margin-top: 56px;
+}
+
+.rblock-stats {
+  display: flex;
+  gap: 44px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rblock-stats b {
+  display: block;
+  font: 800 30px "Roboto Slab", Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-bright);
+}
+
+.rblock-stats span {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.rblock-link {
+  margin: 26px 0 0;
+}
+
+.rblock-shot {
+  margin: 0;
+}
+
+.rblock-cap {
+  font-size: 14px;
+  color: var(--mute);
+  margin-top: 14px;
+}
+
+@media (max-width: 960px) {
+  .rblock-head,
+  .rblock-below {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .rblock-card {
+    grid-template-columns: 1fr;
+  }
+
+  /* The number panel goes above the chart on phones, as 036 asks. */
+  .rblock-num {
+    border-right: 0;
+    border-bottom: 1px solid var(--hair);
+    padding: 26px;
+  }
+
+  .rblock-n {
+    font-size: 72px;
+  }
+
+  .rblock-graph {
+    padding: 26px;
+  }
+
+  .rblock-row,
+  .rblock-axis {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .rblock-grid {
+    left: 92px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* The month label moves above its own bar, and the axis keeps 0 to 500. */
+  .rblock-row,
+  .rblock-axis {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .rblock-m small {
+    display: inline;
+    margin-left: 6px;
+  }
+
+  .rblock-grid {
+    left: 0;
+    top: 30px;
+  }
+
+  .rblock-axis > span {
+    display: none;
+  }
+
+  .rblock-gt {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rblock-fill {
+    font-size: 20px;
+    padding-right: 12px;
+  }
+}
