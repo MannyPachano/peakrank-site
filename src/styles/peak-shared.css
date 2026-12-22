@@ -1418,7 +1418,9 @@ footer ul a:hover {
  * the copy. Under 700px it is not placed over the hero at all: it sits under
  * it, in the flow.
  */
-.sky-note {
+/* Doubled: .page-header p is more specific than a single class and was giving
+   the note that paragraph's 18px and 660px measure instead of its own. */
+.sky-note.sky-note {
   position: absolute;
   z-index: 4;
   left: 1.5rem;
@@ -1438,13 +1440,13 @@ footer ul a:hover {
   text-align: left;
 }
 
-.sky-note.show {
+.sky-note.sky-note.show {
   opacity: 1;
   transform: translateY(0);
 }
 
 /* A pill this narrow wraps a long sentence, and a wrapped pill is not a pill. */
-.sky-note:not(:empty) {
+.sky-note.sky-note:not(:empty) {
   border-radius: 14px;
 }
 
@@ -1456,20 +1458,25 @@ footer ul a:hover {
    * page down: that was a 0.243 layout shift on the two funnel pages. The hero
    * padding below reserves the room it lands in.
    */
-  .sky-note {
+  .sky-note.sky-note {
     left: 1.5rem;
-    right: 1.5rem;
+    right: auto;
     bottom: 1.25rem;
-    max-width: none;
+    /*
+     * Capped rather than spanning the hero. sky.js adds the note after the
+     * page has gone idle, and a full-width bar was large enough to become the
+     * largest contentful paint on /pricing, whose header is short: LCP was
+     * recorded at 6.5s, the moment this decoration arrived, and the page
+     * scored 76. It is a caption, so it should never be the biggest thing on
+     * the screen.
+     */
+    max-width: min(240px, calc(100% - 3rem));
+    font-size: 12.5px;
     transform: translateY(.4rem);
   }
 
-  .sky-note.show {
+  .sky-note.sky-note.show {
     transform: translateY(0);
-  }
-
-  .sky-note.show {
-    transform: none;
   }
 }
 
