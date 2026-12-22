@@ -2,6 +2,23 @@
 import PeakLayout from "../layouts/PeakLayout.astro";
 import { business } from "../data/business";
 import "../styles/peak-thanks.css";
+
+/**
+ * The page every form redirects to.
+ *
+ * 037 gave it the sky hero and a "what happens next" list, because it was a
+ * bare dark box: a tick, two paragraphs and two links. It keeps the slim
+ * footer, unlike the funnel pages, since it is a dead end rather than a page
+ * to explore the site from. noindex stays.
+ *
+ * The 3 business day turnaround is stated on /free-local-seo-review too. If one
+ * moves, move the other.
+ */
+const next = [
+  "I read your request today or the next business day.",
+  "Your review reaches your inbox within 3 business days.",
+  "Reply to that email with any questions.",
+];
 ---
 
 <PeakLayout
@@ -11,41 +28,41 @@ import "../styles/peak-thanks.css";
   robots="noindex, follow"
   chrome="minimal"
   footer="minimal"
-  mainClass="thanks-main"
 >
-  <div class="thanks-inner">
-    <svg
-      class="thanks-check"
-      viewBox="0 0 56 56"
-      role="img"
-      aria-label="Request received"
-    >
-      <circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="2.5"
-      ></circle>
-      <path
-        d="M17 29 L25 37 L40 20"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="3"
-        stroke-linecap="round"
-        stroke-linejoin="round"></path>
-    </svg>
+  <section class="fn-hero thanks-hero">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="container thanks-inner">
+      <svg class="thanks-check" viewBox="0 0 56 56" role="img" aria-label="Request received">
+        <circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+        <path d="M17 29 L25 37 L40 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
 
-    <h1>Thanks, Your Request Reached Me</h1>
+      <h1>Thanks, Your Request Reached Me</h1>
 
-    <p>
-      I read every message myself. You will get an email from manny@peakrankingseo.com within
-      one business day.
-    </p>
+      <p class="thanks-lead">
+        I read every message myself. You will get an email from manny@peakrankingseo.com within
+        one business day.
+      </p>
 
-    <p>
-      If you asked for a free local SEO review, it arrives by email within 3 business days. If you do not see it, check your spam folder or text
-      <a href={business.smsHref}>{business.phoneDisplay}</a>.
-    </p>
+      <ol class="thanks-next">
+        {next.map((step) => <li>{step}</li>)}
+      </ol>
 
-    <div class="thanks-actions">
-      <a href="/#work" class="btn-primary">See Websites I Have Built</a>
-      <a href="/pricing" class="thanks-secondary">Read the pricing</a>
+      <p class="thanks-pills">
+        <a class="thanks-pill" href={business.callHref}>
+          <span>Call</span>{business.callDisplay}
+        </a>
+        <a class="thanks-pill" href={business.smsHref}>
+          <span>Text</span>{business.phoneDisplay}
+        </a>
+        <a class="thanks-pill" href={`mailto:${business.email}`}>
+          <span>Email</span>{business.email}
+        </a>
+      </p>
+
+      <p class="thanks-spam">
+        If the review does not arrive, check your spam folder or text me on the number above.
+      </p>
     </div>
-  </div>
+  </section>
 </PeakLayout>

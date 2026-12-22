@@ -1637,3 +1637,71 @@ footer ul a:hover {
   font-size: 16px;
   line-height: 1.6;
 }
+
+/* ---------------------------------------------------------------------------
+   037: the footer columns are accordions under 700px. The Services column
+   alone lists seven services, nine trades and nine towns, which on a phone is a
+   very long scroll past the thing someone actually came to the footer for.
+
+   The markup ships with every group open, so a visitor without JavaScript sees
+   exactly what the footer showed before. A small script closes them below
+   700px. The contact pills are never inside one.
+   --------------------------------------------------------------------------- */
+.footer-acc {
+  margin: 0;
+}
+
+.footer-acc > summary {
+  list-style: none;
+  cursor: default;
+}
+
+.footer-acc > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .footer-acc {
+    border-top: 1px solid var(--hair);
+  }
+
+  .footer-acc > summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0.25rem;
+    margin: 0;
+  }
+
+  /* A chevron that turns a quarter turn, the same as the FAQ list. */
+  .footer-acc > summary::after {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-right: 2.4px solid var(--accent);
+    border-bottom: 2.4px solid var(--accent);
+    transform: rotate(-45deg);
+    transition: transform 0.2s;
+  }
+
+  .footer-acc[open] > summary::after {
+    transform: rotate(45deg);
+  }
+
+  .footer-acc > ul {
+    padding-bottom: 1rem;
+  }
+
+  .footer-acc--stacked {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-acc > summary::after {
+    transition: none;
+  }
+}

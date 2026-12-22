@@ -27,21 +27,23 @@ import { trades } from "../data/trades";
       </div>
 
       <div>
-        <p class="footer-column-title">Quick Links</p>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/local-seo">Local SEO</a></li>
-          <li><a href="/multi-location-seo">Multi-Location SEO</a></li>
-          <li><a href="/technical-seo">Technical SEO</a></li>
-          <li><a href="/white-label-seo">White-Label SEO</a></li>
-          <li><a href="/web-design">Web Design</a></li>
-          <li><a href="/how-it-works">Website Redesign Steps</a></li>
-          <li><a href="/pricing">Pricing And Refunds</a></li>
-          <li><a href="/free-local-seo-review">Free SEO Review</a></li>
-          <li><a href="/blog">Guides</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/contact">Contact</a></li>
-        </ul>
+        <details class="footer-acc" open>
+          <summary class="footer-column-title">Quick Links</summary>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/local-seo">Local SEO</a></li>
+            <li><a href="/multi-location-seo">Multi-Location SEO</a></li>
+            <li><a href="/technical-seo">Technical SEO</a></li>
+            <li><a href="/white-label-seo">White-Label SEO</a></li>
+            <li><a href="/web-design">Web Design</a></li>
+            <li><a href="/how-it-works">Website Redesign Steps</a></li>
+            <li><a href="/pricing">Pricing And Refunds</a></li>
+            <li><a href="/free-local-seo-review">Free SEO Review</a></li>
+            <li><a href="/blog">Guides</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </details>
       </div>
 
       <div>
@@ -71,34 +73,40 @@ import { trades } from "../data/trades";
       </div>
 
       <div>
-        <p class="footer-column-title">Services</p>
-        <ul>
-          <li><a href="/local-seo">Local SEO</a></li>
-          <li><a href="/multi-location-seo">Multi-Location SEO</a></li>
-          <li><a href="/technical-seo">Technical SEO</a></li>
-          <li><a href="/white-label-seo">White-Label SEO For Agencies</a></li>
-          <li><a href="/free-local-seo-review">Free Local SEO Review</a></li>
-          <li><a href="/web-design">Web Design</a></li>
-          <li><a href="/websites-for-contractors">Websites For Contractors</a></li>
-        </ul>
+        <details class="footer-acc" open>
+          <summary class="footer-column-title">Services</summary>
+          <ul>
+            <li><a href="/local-seo">Local SEO</a></li>
+            <li><a href="/multi-location-seo">Multi-Location SEO</a></li>
+            <li><a href="/technical-seo">Technical SEO</a></li>
+            <li><a href="/white-label-seo">White-Label SEO For Agencies</a></li>
+            <li><a href="/free-local-seo-review">Free Local SEO Review</a></li>
+            <li><a href="/web-design">Web Design</a></li>
+            <li><a href="/websites-for-contractors">Websites For Contractors</a></li>
+          </ul>
+        </details>
 
-        <p class="footer-column-title footer-column-title--stacked">Websites For Trades</p>
-        <ul>
-          {trades.map((trade) => (
-            <li>
-              <a href={`/web-design-for-${trade.slug}`}>{trade.label}</a>
-            </li>
-          ))}
-        </ul>
+        <details class="footer-acc footer-acc--stacked" open>
+          <summary class="footer-column-title">Websites For Trades</summary>
+          <ul>
+            {trades.map((trade) => (
+              <li>
+                <a href={`/web-design-for-${trade.slug}`}>{trade.label}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
 
-        <p class="footer-column-title footer-column-title--stacked">Areas I Serve</p>
-        <ul>
-          {locations.map((location) => (
-            <li>
-              <a href={`/web-design-${location.slug}`}>{location.city}, GA</a>
-            </li>
-          ))}
-        </ul>
+        <details class="footer-acc footer-acc--stacked" open>
+          <summary class="footer-column-title">Areas I Serve</summary>
+          <ul>
+            {locations.map((location) => (
+              <li>
+                <a href={`/web-design-${location.slug}`}>{location.city}, GA</a>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </div>
 
@@ -112,3 +120,30 @@ import { trades } from "../data/trades";
     </div>
   </div>
 </footer>
+<script>
+  /*
+   * 037: the footer groups ship open so the footer works with no JavaScript.
+   * Below 700px they close, which is where the long trade and town lists make
+   * the footer a wall. Re-run on resize so rotating a phone does the right
+   * thing, and leave a group alone once the visitor has opened it themselves.
+   */
+  const groups = document.querySelectorAll<HTMLDetailsElement>(".footer-acc");
+  const narrow = window.matchMedia("(max-width: 700px)");
+
+  function sync(matches: boolean) {
+    groups.forEach((g) => {
+      if (g.dataset.touched === "1") return;
+      g.open = !matches;
+    });
+  }
+
+  groups.forEach((g) => {
+    g.addEventListener("toggle", () => {
+      if (narrow.matches) g.dataset.touched = "1";
+    });
+  });
+
+  sync(narrow.matches);
+  narrow.addEventListener("change", (e) => sync(e.matches));
+</script>
+
