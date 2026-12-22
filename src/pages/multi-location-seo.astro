@@ -3,16 +3,20 @@ import PeakLayout from "../layouts/PeakLayout.astro";
 import FinalCta from "../components/FinalCta.astro";
 import HomeResults from "../components/HomeResults.astro";
 import { splitPartial } from "../lib/partial";
+/* 039: the day 120 check, beside the text that explains the per-location refund. */
+import PaperLocationCheck from "../components/papers/PaperLocationCheck.astro";
+import "../styles/peak-paper.css";
 import "../styles/peak-home.css";
 import "../styles/peak-work-shots.css";
 import "../styles/peak-results.css";
 import "../styles/peak-article.css";
 import html from "../partials/multi-location-seo-main.html?raw";
 
-const [beforeResults, betweenResultsAndCta, afterCta] = splitPartial(
+const [beforeResults, betweenResultsAndPaper, betweenPaperAndCta, afterCta] = splitPartial(
   html,
   "multi-location-seo-main.html",
   "<!--RESULTS_CARDS-->",
+  "<!--LOCATION_PAPER-->",
   "<!--FINAL_CTA-->",
 );
 
@@ -39,7 +43,9 @@ const serviceSchema = JSON.stringify({
 >
   <Fragment set:html={beforeResults} />
   <HomeResults only="ues" />
-  <Fragment set:html={betweenResultsAndCta} />
+  <Fragment set:html={betweenResultsAndPaper} />
+  <PaperLocationCheck class="paper-beside-text" />
+  <Fragment set:html={betweenPaperAndCta} />
   <FinalCta heading="Get A Free SEO Review Of Your Locations" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
   <Fragment set:html={afterCta} />
   <script type="application/ld+json" set:html={serviceSchema} is:inline />

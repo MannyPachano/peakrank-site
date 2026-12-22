@@ -1,6 +1,9 @@
 ---
 import PeakLayout from "../layouts/PeakLayout.astro";
 import { business } from "../data/business";
+/* 039: the pinned note beside what happens next. */
+import PaperPinnedNote from "../components/papers/PaperPinnedNote.astro";
+import "../styles/peak-paper.css";
 import "../styles/peak-thanks.css";
 
 /**
@@ -14,9 +17,12 @@ import "../styles/peak-thanks.css";
  * The 3 business day turnaround is stated on /free-local-seo-review too. If one
  * moves, move the other.
  */
+/* Stated on the free review page too. Keep the two in step. */
+const TURNAROUND = "3 business days";
+
 const next = [
   "I read your request today or the next business day.",
-  "Your review reaches your inbox within 3 business days.",
+  `Your review reaches your inbox within ${TURNAROUND}.`,
   "Reply to that email with any questions.",
 ];
 ---
@@ -44,9 +50,12 @@ const next = [
         one business day.
       </p>
 
-      <ol class="thanks-next">
-        {next.map((step) => <li>{step}</li>)}
-      </ol>
+      <div class="thanks-next-row">
+        <ol class="thanks-next">
+          {next.map((step) => <li>{step}</li>)}
+        </ol>
+        <PaperPinnedNote turnaround={TURNAROUND} />
+      </div>
 
       <p class="contact-pills">
         <a class="contact-pill" href={business.callHref}>

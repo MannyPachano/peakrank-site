@@ -4,15 +4,20 @@ import FinalCta from "../components/FinalCta.astro";
 import AreasServed from "../components/AreasServed.astro";
 import HomeResults from "../components/HomeResults.astro";
 import { splitPartial } from "../lib/partial";
+/* 039: the sample monthly report under "What Local SEO Work Covers". */
+import PaperMonthlyReport from "../components/papers/PaperMonthlyReport.astro";
+import "../styles/peak-paper.css";
 import "../styles/peak-home.css";
 import "../styles/peak-work-shots.css";
 import "../styles/peak-results.css";
 import "../styles/peak-article.css";
 import html from "../partials/local-seo-main.html?raw";
 
-const [beforeResults, betweenResultsAndAreas, betweenAreasAndCta, afterCta] = splitPartial(
+const [beforeCovers, betweenCoversAndResults, betweenResultsAndAreas, betweenAreasAndCta, afterCta] =
+  splitPartial(
   html,
   "local-seo-main.html",
+  "<!--LOCAL_SEO_PAPER-->",
   "<!--RESULTS_CARDS-->",
   "<!--AREAS_SERVED-->",
   "<!--FINAL_CTA-->",
@@ -40,7 +45,9 @@ const serviceSchema = JSON.stringify({
   canonicalPath="/local-seo"
   bodyClass="page-local-seo"
 >
-  <Fragment set:html={beforeResults} />
+  <Fragment set:html={beforeCovers} />
+  <PaperMonthlyReport class="paper-after-cards" />
+  <Fragment set:html={betweenCoversAndResults} />
   <HomeResults />
   <Fragment set:html={betweenResultsAndAreas} />
   <AreasServed />

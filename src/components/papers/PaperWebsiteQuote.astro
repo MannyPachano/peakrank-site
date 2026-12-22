@@ -1,0 +1,58 @@
+---
+/*
+ * The website quote (039 #4). The one paper on the site that is not a sample:
+ * these are the real prices, read from plans.ts so they cannot drift from the
+ * pricing page. There is no sample line under it for that reason.
+ *
+ * The handwritten note matches the website design guarantee in /terms: a
+ * refund if the client is not satisfied before approving the design.
+ */
+import PaperDoc from "../PaperDoc.astro";
+import { plans } from "../../data/plans";
+
+interface Props { class?: string }
+const { class: extra = "" } = Astro.props;
+
+const site = plans.find((p) => p.id === "website");
+if (site === undefined) throw new Error("plans.ts no longer has a plan with id 'website'.");
+
+const perPage = Number(site.price.replace(/[^0-9]/g, ""));
+if (!Number.isFinite(perPage) || perPage <= 0)
+  throw new Error(`The website plan's price is no longer a figure: ${site.price}`);
+
+const PAGES = ["Home", "About", "Services", "Gallery", "Contact"];
+const total = perPage * PAGES.length;
+const half = total / 2;
+const money = (n: number) => "$" + n.toLocaleString("en-US");
+---
+
+<div class:list={["paper-block", extra]}>
+  <PaperDoc
+    tilt="b"
+    label={`A website quote on headed paper: five pages at ${money(perPage)} each coming to ${money(total)}, with ${money(half)} due when you say yes and ${money(half)} at launch, and a handwritten note promising a full refund if you are unhappy before you approve the design.`}
+  >
+    <header class="dhead">
+      <div><span class="dk">Website quote</span><p class="dtitle">{PAGES.length} page website</p></div>
+      <div class="dmeta">PeakRanking<br />Valid 30 days</div>
+    </header>
+
+    <table class="dt">
+      <thead><tr><th>Page</th><th class="n">Price</th></tr></thead>
+      <tbody>
+        {PAGES.map((page) => (<tr><td>{page}</td><td class="n">{money(perPage)}</td></tr>))}
+        <tr class="tot"><td>Total</td><td class="n">{money(total)}</td></tr>
+      </tbody>
+    </table>
+
+    <table class="dt">
+      <tbody>
+        <tr><td>Due when you say yes</td><td class="n">{money(half)}</td></tr>
+        <tr><td>Due at launch</td><td class="n">{money(half)}</td></tr>
+      </tbody>
+    </table>
+
+    <p class="handline">
+      <span class="hand">full refund if you&rsquo;re unhappy before you approve the design</span>
+    </p>
+  </PaperDoc>
+</div>

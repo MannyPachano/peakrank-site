@@ -28,6 +28,14 @@
 .paperwrap {
   position: relative;
   padding: 18px 10px 10px 18px;
+  /*
+   * What a paper needs depends on how wide the paper is, not how wide the
+   * window is. The same component is used at 380px inside the home
+   * calculator's disclosure and at 560px on /pricing, both of them on a
+   * 1440px screen, so a viewport media query cannot tell them apart: the two
+   * signature columns collided at 380px while the window said "desktop".
+   */
+  container-type: inline-size;
 }
 
 .paperwrap .paper {
@@ -80,7 +88,7 @@
   font-weight: 700;
 }
 
-.paperwrap .dhead h3 {
+.paperwrap .dtitle {
   font: 800 24px "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
   color: #0b1a2f;
   margin: 4px 0 0;
@@ -236,12 +244,14 @@
   height: 32px;
 }
 
-@media (max-width: 600px) {
+@container (max-width: 520px) {
   /*
-   * No tilt on a phone: at this width the rotation costs more room than it
-   * buys, and a tilted page against a narrow column reads as a mistake.
+   * No tilt on a narrow paper: the rotation costs more room than it buys, and
+   * a tilted page in a narrow column reads as a mistake.
    */
-  .paperwrap .doc {
+  .paperwrap .doc,
+  .paperwrap .doc.r1,
+  .paperwrap .doc.r2 {
     padding: 22px 18px;
     transform: none;
   }
@@ -262,5 +272,346 @@
 
   .paperwrap .pack li.me span {
     display: none;
+  }
+
+  /* One column, or the signature runs into the one beside it. */
+  .paperwrap .sig {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .paperwrap .handb {
+    font-size: 24px;
+  }
+
+  .paperwrap .dt {
+    font-size: 13px;
+  }
+
+  .paperwrap .sev {
+    font-size: 17px;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 039: the rest of the paper set.
+ *
+ * Several colours in the design were picked against the dark site and do not
+ * carry on off-white paper. Seven are darker here, each noted where it sits.
+ * The brand orange is the one that matters: at 3.27:1 it failed by a wide
+ * margin, and Caveat at weight 600 does not count as bold, so even the 24px
+ * handwriting needs the full 4.5:1.
+ * ------------------------------------------------------------------ */
+
+/* Two slight tilts, so a page of several papers does not look stamped out. */
+.paperwrap .doc.r1 {
+  transform: rotate(0.7deg);
+}
+
+.paperwrap .doc.r2 {
+  transform: rotate(-1deg);
+}
+
+/* Figures on a printed page: tabular numerals so columns line up. */
+.paperwrap .dt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: #2a3342;
+  margin-top: 16px;
+}
+
+.paperwrap .dt th {
+  text-align: left;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  /* 3.70:1 before. */
+  color: #6a7281;
+  padding: 0 8px 8px 0;
+  border-bottom: 1px solid #1c2633;
+}
+
+.paperwrap .dt td {
+  padding: 9px 8px 9px 0;
+  border-bottom: 1px dashed #d6d3c8;
+}
+
+.paperwrap .dt td.n,
+.paperwrap .dt th.n {
+  text-align: right;
+}
+
+.paperwrap .dt th.n {
+  padding-right: 0;
+}
+
+.paperwrap .dt tr.tot td {
+  border-bottom: 0;
+  border-top: 2px solid #1c2633;
+  font-weight: 800;
+  color: #0b1a2f;
+}
+
+.paperwrap .dt + .dt {
+  margin-top: 14px;
+}
+
+/*
+ * Fine print on the document. The text on a paper is lettering inside a
+ * picture, sized so the thing looks like a printed page, and the wrapper is
+ * marked role="img" so a screen reader is read the label instead. Every fact
+ * printed here is also written in the page's own text at full size, which is
+ * what makes the small type acceptable. 13px was tight even for that.
+ */
+.paperwrap .dnote {
+  font-size: 14px;
+  color: #5a6372;
+  margin-top: 12px;
+}
+
+/* The handwriting. Same orange as the note on the 038 paper. */
+.paperwrap .hand {
+  font: 600 24px "Caveat", "Bradley Hand", cursive;
+  color: #bf4e1c;
+}
+
+.paperwrap .handline {
+  margin-top: 14px;
+}
+
+.paperwrap .handb {
+  font: 600 30px "Caveat", "Bradley Hand", cursive;
+  color: #1f3f75;
+}
+
+.paperwrap .sig {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.paperwrap .sig div {
+  border-top: 1px solid #1c2633;
+  padding-top: 6px;
+  font-size: 12px;
+  /* 3.70:1 before. */
+  color: #6a7281;
+  position: relative;
+  /* Room above the rule for the signature that sits on it. */
+  margin-top: 46px;
+}
+
+/*
+ * On the line, not inside the block under it. Measured from the block's top
+ * edge rather than its bottom: the caption wraps to two lines on a narrow
+ * paper, and anything positioned from the bottom rose into it.
+ */
+.paperwrap .sig .handb {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 4px;
+  white-space: nowrap;
+}
+
+/*
+ * The rubber stamp, rotated against the page.
+ *
+ * Placed in the flow rather than absolutely. Absolute, it sat over the
+ * signature block, and the paper is used at three widths (380px inside the
+ * home calculator's disclosure, 520px in a reading column, 560px on /pricing),
+ * so there is no one offset that clears the text at all of them. It keeps its
+ * own band above the signatures and still reads as stamped on, because it is
+ * rotated and pulled up into the space beside the paragraph above.
+ */
+.paperwrap .stamp {
+  display: block;
+  width: fit-content;
+  margin: -4px 0 18px auto;
+  transform: rotate(8deg);
+  /* 3.27:1 before, on both the border and the letters. */
+  border: 2.5px solid #bf4e1c;
+  color: #bf4e1c;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: 800 13px Roboto, "Roboto Fallback", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.paperwrap .spark {
+  display: block;
+  width: 100%;
+  height: 96px;
+  margin: 6px 0 4px;
+}
+
+.paperwrap .sparkx {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6a7281;
+}
+
+.paperwrap .done {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.paperwrap .done li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 6px 0;
+  font-size: 14px;
+  color: #2a3342;
+}
+
+.paperwrap .box16 {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.8px solid #1c2633;
+  border-radius: 3px;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+}
+
+.paperwrap .logoslot {
+  width: 120px;
+  height: 40px;
+  /* 2.44:1 before, under the 3:1 a border needs to be seen. */
+  border: 1.5px dashed #868f9c;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  /* 3.70:1 before. */
+  color: #6a7281;
+  text-align: center;
+}
+
+/* Severity, written in by hand down the right of the audit. */
+.paperwrap .sev {
+  font: 600 20px "Caveat", "Bradley Hand", cursive;
+  margin-left: auto;
+  padding-left: 12px;
+  flex: none;
+}
+
+.paperwrap .sev.hi {
+  color: #c0392b;
+}
+
+.paperwrap .sev.md {
+  /* 3.20:1 before. */
+  color: #ac5d00;
+}
+
+.paperwrap .sev.lo {
+  /* 3.87:1 before. */
+  color: #21814d;
+}
+
+/*
+ * The pinned note on /thanks. A different object from the report pages: one
+ * square of yellow paper with a pin through the top, so it has no stack
+ * behind it and no .paperwrap around it.
+ */
+.memo {
+  background: #fff6c9;
+  transform: rotate(-2deg);
+  padding: 26px 26px 22px;
+  border-radius: 2px;
+  box-shadow: 0 24px 40px -16px rgba(0, 0, 0, 0.6);
+  max-width: 420px;
+}
+
+.memo p {
+  font: 600 25px/1.25 "Caveat", "Bradley Hand", cursive;
+  color: #2a2a2a;
+  margin: 0;
+}
+
+.memo .pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffb07a, #d2541f);
+  margin: -34px auto 14px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* A paper and the line under it, as one thing a page can place. */
+.paper-block {
+  min-width: 0;
+}
+
+/*
+ * Inside an open disclosure, where 039 asks for it small.
+ */
+.paper-in-details {
+  max-width: 380px;
+  margin: 22px 0 4px;
+}
+
+/*
+ * Inside a reading column. Narrower than the 720px measure so the paper reads
+ * as an illustration beside the argument rather than interrupting it.
+ */
+.paper-in-prose {
+  max-width: 520px;
+  margin: 36px auto 40px;
+}
+
+/*
+ * Inside a card, where the card already supplies the padding around it.
+ */
+.paper-in-card {
+  margin: 20px 0 24px;
+}
+
+/*
+ * After a column of text. Lines up with the 62ch reading measure above it
+ * rather than with the full container.
+ */
+.paper-beside-text {
+  max-width: 560px;
+  margin: 48px auto 0;
+}
+
+/*
+ * Under a grid of cards. The paper is the picture of what the cards describe,
+ * so it sits apart from them and no wider than the reading column, rather than
+ * stretching across the full grid.
+ */
+.paper-after-cards {
+  max-width: 560px;
+  margin: 56px auto 0;
+}
+
+/*
+ * The line under a paper that says it is a sample. This is the page's own
+ * text, not lettering in the picture, so it meets the sitewide floor.
+ */
+.paper-note {
+  font-size: 15px;
+  color: var(--mute);
+  margin-top: 12px;
+  max-width: 48ch;
+}
+
+/* The memo is not inside a .paperwrap, so it goes by the viewport. */
+@media (max-width: 600px) {
+  .memo {
+    transform: none;
+    max-width: none;
   }
 }

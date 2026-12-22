@@ -1,4 +1,7 @@
 ---
+import PaperGoalsAgreement from "./papers/PaperGoalsAgreement.astro";
+import "../styles/peak-paper.css";
+
 /**
  * The SEO price calculator: locations in, monthly and four month totals out.
  *
@@ -18,6 +21,16 @@
  * the way round rather than striped down one side. The arithmetic, the copy and
  * every test value from 033 are unchanged.
  */
+interface Props {
+  /*
+   * 039: show the written goals agreement at the foot of the refund
+   * disclosure. Off by default, and set only on the home page: /pricing
+   * already carries that paper full size in its guarantees section, and 039
+   * allows at most two papers on a page.
+   */
+  goalsPaper?: boolean;
+}
+const { goalsPaper = false } = Astro.props;
 interface Props {
   /** Heading above the panel. */
   heading?: string;
@@ -91,6 +104,7 @@ const check = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" strok
       <p>I record your starting numbers and check them the same way on day 120. Goals can cover pages published, first-page search results in agreed towns, or more calls, direction requests or website visits from your Google listing. Map rankings are excluded.</p>
       <p>Give me website and Google listing access within 7 days of the start date, and approve or correct content within 5 business days of receiving it. If someone else undoes the work, we reset the goals and restart the four months. Completed maintenance and third-party costs are excluded.</p>
       <p><a href="/terms#seo-guarantee">Read the full refund terms</a></p>
+      {goalsPaper && <PaperGoalsAgreement class="paper-in-details" />}
     </details>
   </div>
 

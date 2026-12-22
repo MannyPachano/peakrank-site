@@ -5,14 +5,18 @@ import FinalCta from "../components/FinalCta.astro";
 import { business } from "../data/business";
 import { plans } from "../data/plans";
 import { splitPartial } from "../lib/partial";
+/* 039: the website quote in the price section. */
+import PaperWebsiteQuote from "../components/papers/PaperWebsiteQuote.astro";
+import "../styles/peak-paper.css";
 import "../styles/peak-article.css";
 import "../styles/peak-how-it-works.css";
 import "../styles/peak-prose.css";
 import html from "../partials/how-it-works-main.html?raw";
 
-const [beforeFaq, betweenFaqAndCta, afterCta] = splitPartial(
+const [beforeQuote, betweenQuoteAndFaq, betweenFaqAndCta, afterCta] = splitPartial(
   html,
   "how-it-works-main.html",
+  "<!--QUOTE_PAPER-->",
   "<!--FAQ-->",
   "<!--FINAL_CTA-->",
 );
@@ -60,7 +64,9 @@ const faqSchema = JSON.stringify({
   canonicalPath="/how-it-works"
   bodyClass="page-how-it-works"
 >
-  <Fragment set:html={beforeFaq} />
+  <Fragment set:html={beforeQuote} />
+  <PaperWebsiteQuote class="paper-in-prose" />
+  <Fragment set:html={betweenQuoteAndFaq} />
   <h2>Questions About How The Website Process Works</h2>
   <div class="hiw-faq">
     {

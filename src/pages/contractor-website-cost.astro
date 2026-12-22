@@ -7,14 +7,19 @@ import RecentWork from "../components/RecentWork.astro";
 import PageFaq from "../components/PageFaq.astro";
 import type { FaqItem } from "../lib/faq";
 import { splitPartial } from "../lib/partial";
+/* 039: the website quote in the price section. */
+import PaperWebsiteQuote from "../components/papers/PaperWebsiteQuote.astro";
+import "../styles/peak-paper.css";
 import "../styles/peak-article.css";
 import "../styles/peak-prose.css";
 import html from "../partials/contractor-website-cost-main.html?raw";
 
-const [beforeFaq, betweenFaqAndWork, betweenWorkAndCta, afterCta] = splitPartial(
-  html,
-  "contractor-website-cost-main.html",
-  "<!--FAQ-->",
+const [beforeQuote, betweenQuoteAndFaq, betweenFaqAndWork, betweenWorkAndCta, afterCta] =
+  splitPartial(
+    html,
+    "contractor-website-cost-main.html",
+    "<!--QUOTE_PAPER-->",
+    "<!--FAQ-->",
   "<!--WORK-->",
   "<!--FINAL_CTA-->",
 );
@@ -49,7 +54,9 @@ const faq: FaqItem[] = [
   description="A contractor website from me costs $80 per designed page. A 5 page site is $400, half up front and half at launch. See what's included and what to expect."
   canonicalPath="/contractor-website-cost"
 >
-  <Fragment set:html={beforeFaq} />
+  <Fragment set:html={beforeQuote} />
+  <PaperWebsiteQuote class="paper-in-prose" />
+  <Fragment set:html={betweenQuoteAndFaq} />
   <PageFaq heading="Questions About Contractor Website Costs" items={faq} />
   <Fragment set:html={betweenFaqAndWork} />
   <HomeBeforeAfter />

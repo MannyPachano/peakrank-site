@@ -2,14 +2,18 @@
 import PeakLayout from "../layouts/PeakLayout.astro";
 import FinalCta from "../components/FinalCta.astro";
 import { splitPartial } from "../lib/partial";
+/* 039: the marked-up audit checklist under the list of what I check. */
+import PaperAuditChecklist from "../components/papers/PaperAuditChecklist.astro";
+import "../styles/peak-paper.css";
 import "../styles/peak-home.css";
 import "../styles/peak-article.css";
 import html from "../partials/technical-seo-main.html?raw";
 
-// One marker, so two segments. splitPartial throws if it is ever renamed away.
-const [beforeCta, afterCta] = splitPartial(
+// splitPartial throws if a marker is ever renamed away.
+const [beforePaper, betweenPaperAndCta, afterCta] = splitPartial(
   html,
   "technical-seo-main.html",
+  "<!--AUDIT_PAPER-->",
   "<!--FINAL_CTA-->",
 );
 
@@ -34,7 +38,9 @@ const serviceSchema = JSON.stringify({
   description="I write your technical SEO audit and can make the fixes myself. I check slow pages, pages Google can't reach, structured data and more."
   canonicalPath="/technical-seo"
 >
-  <Fragment set:html={beforeCta} />
+  <Fragment set:html={beforePaper} />
+  <PaperAuditChecklist class="paper-after-cards" />
+  <Fragment set:html={betweenPaperAndCta} />
   <FinalCta heading="Get A Free SEO Review Of Your Website" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
   <Fragment set:html={afterCta} />
   <script type="application/ld+json" set:html={serviceSchema} is:inline />

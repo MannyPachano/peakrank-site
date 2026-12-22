@@ -1,0 +1,38 @@
+---
+/*
+ * The white-label report (039 #6). Shows the point of the service in one
+ * picture: the report that reaches the agency's client carries the agency's
+ * name and logo, not mine.
+ */
+import PaperDoc from "../PaperDoc.astro";
+import PaperBits from "./PaperBits.astro";
+
+interface Props { class?: string }
+const { class: extra = "" } = Astro.props;
+
+const work = [
+  "Built 3 town pages",
+  "Updated the Google Business Profile",
+  "Fixed 12 broken links",
+];
+---
+
+<div class:list={["paper-block", extra]}>
+  <PaperDoc
+    tilt="b"
+    label="A sample monthly report for an agency's client, headed with a space for the agency's own logo and the words prepared by Your Agency, with a handwritten note reading your name on it, not mine."
+  >
+    <header class="dhead">
+      <div><span class="dk">Monthly SEO report for</span><p class="dtitle">Your client</p></div>
+      <div class="logoslot">Your agency logo</div>
+    </header>
+
+    <p class="dsec">Prepared by Your Agency</p>
+    <ul class="done">
+      {work.map((w) => (<li><PaperBits mark="tick" />{w}</li>))}
+    </ul>
+
+    <p class="handline"><span class="hand">your name on it, not mine</span></p>
+  </PaperDoc>
+  <p class="paper-note">Sample layout.</p>
+</div>

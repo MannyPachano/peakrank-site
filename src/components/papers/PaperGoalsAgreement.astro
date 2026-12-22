@@ -1,0 +1,56 @@
+---
+/*
+ * The written goals agreement (039 #2). The refund promise shown as the
+ * one-page document it actually is: where each number starts, what it has to
+ * reach by day 120, and both signatures.
+ *
+ * Example goals. Real goals are set with each client, and the line under the
+ * paper says so.
+ */
+import PaperDoc from "../PaperDoc.astro";
+
+interface Props { class?: string }
+const { class: extra = "" } = Astro.props;
+
+const goals = [
+  { goal: "Calls from your Google listing a month", start: "20", target: "25" },
+  { goal: "First page for \u201Cplumber kennesaw ga\u201D", start: "No", target: "Yes" },
+  { goal: "Service and town pages published", start: "2", target: "10" },
+];
+---
+
+<div class:list={["paper-block", extra]}>
+  <PaperDoc
+    label="A sample written goals agreement: three goals with where each one starts and what it has to reach by day 120, a stamp reading full refund if missed, and a signature line for each side."
+    class="paper-goals"
+  >
+    <header class="dhead">
+      <div><span class="dk">Written goals</span><p class="dtitle">Smith Plumbing</p></div>
+      <div class="dmeta">Start: September 1<br />Check: day 120</div>
+    </header>
+
+    <table class="dt">
+      <thead>
+        <tr><th>Goal</th><th class="n">Start</th><th class="n">Target</th></tr>
+      </thead>
+      <tbody>
+        {goals.map((g) => (
+          <tr><td>{g.goal}</td><td class="n">{g.start}</td><td class="n">{g.target}</td></tr>
+        ))}
+      </tbody>
+    </table>
+
+    <p class="dnote">
+      Checked the same way on day 120. If the targets are not met, all four payments are
+      refunded within 14 days.
+    </p>
+
+    <span class="stamp">Full refund<br />if missed</span>
+
+    <div class="sig">
+      <div><span class="handb">Manny Pachano</span>Manny Pachano, PeakRanking</div>
+      <div>Your signature</div>
+    </div>
+  </PaperDoc>
+  <p class="paper-note">Example goals, to show the layout. Real goals are set with each client.</p>
+</div>

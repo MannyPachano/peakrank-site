@@ -101,3 +101,28 @@
     padding-bottom: 136px;
   }
 }
+
+/*
+ * 039: the pinned note sits beside the three steps rather than under them, so
+ * the page has something to look at without growing a second screenful. Below
+ * 860px the note drops under the list, where the stylesheet also flattens it.
+ */
+.thanks-next-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+.thanks-next-row .thanks-next {
+  margin-top: 0;
+}
+
+@media (max-width: 860px) {
+  .thanks-next-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    justify-items: start;
+  }
+}

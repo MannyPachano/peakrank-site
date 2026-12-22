@@ -6,6 +6,9 @@ import { plans } from "../data/plans";
 import before from "../assets/work/ues-before.png";
 import after from "../assets/work/ues-after.png";
 import "../styles/peak-funnel.css";
+/* 039: the website quote in place of the price figure. */
+import PaperWebsiteQuote from "../components/papers/PaperWebsiteQuote.astro";
+import "../styles/peak-paper.css";
 /* .faq-item for the accordion. */
 import "../styles/peak-pricing-page.css";
 import "../styles/peak-work-shots.css";
@@ -247,15 +250,17 @@ const faqSchema = JSON.stringify({
 
       <div class="card fn-price">
         <h2>What A Contractor Website Costs</h2>
-        <p class="fn-price-figure">
-          <b>{website.price}</b>
-          <span>per designed page</span>
-        </p>
+        {/*
+          039 replaced the big figure here with the quote itself. The prices
+          stay written out below, because the paper is marked up as a picture
+          and a screen reader is read the label rather than the table.
+        */}
+        <PaperWebsiteQuote class="paper-in-card" />
         <p>
-          A 5 page site (Home, About, Services, Gallery, Contact) is $400. You pay 50% when you say
-          yes and 50% when the site goes live. Design changes are unlimited, and if you aren&rsquo;t
-          happy with the design before you approve it, you get your money back. After launch you get
-          one month of unlimited support.
+          A website is {website.price} per designed page, so a 5 page site (Home, About, Services,
+          Gallery, Contact) is $400. You pay 50% when you say yes and 50% when the site goes live.
+          Design changes are unlimited, and if you aren&rsquo;t happy with the design before you
+          approve it, you get your money back. After launch you get one month of unlimited support.
         </p>
         <p style="margin-top: 14px">
           Hosting fees aren&rsquo;t included. Most small business sites fit on a free hosting plan,

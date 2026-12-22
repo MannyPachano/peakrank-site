@@ -1,0 +1,24 @@
+---
+/*
+ * The pinned note on /thanks (039 #7). Not a report page: one square of yellow
+ * paper with a pin through it, so it has no stack behind it and no .paperwrap.
+ *
+ * The turnaround is passed in rather than written here, so it moves with the
+ * single constant on the free review page.
+ */
+interface Props { turnaround: string; class?: string }
+const { turnaround, class: extra = "" } = Astro.props;
+---
+
+<div
+  class:list={["memo", extra]}
+  role="img"
+  aria-label={`A pinned note reading: got your request, your review lands in your inbox within ${turnaround}, signed Manny.`}
+>
+  <div class="pin" aria-hidden="true"></div>
+  <p>
+    Got your request.<br />
+    Your review lands in your inbox within {turnaround}.<br /><br />
+    Manny
+  </p>
+</div>

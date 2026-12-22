@@ -1,0 +1,44 @@
+---
+/*
+ * The technical SEO audit (039 #5). The audit as the marked-up checklist a
+ * client actually receives, with how urgent each item is written in by hand
+ * down the right.
+ */
+import PaperDoc from "../PaperDoc.astro";
+import PaperBits from "./PaperBits.astro";
+
+interface Props { class?: string }
+const { class: extra = "" } = Astro.props;
+
+const items = [
+  { text: "11 service pages blocked from Google", ok: false, sev: "fix now", tone: "hi" },
+  { text: "Home page loads in 6.8 seconds on a phone", ok: false, sev: "fix now", tone: "hi" },
+  { text: "Duplicate titles on 9 town pages", ok: false, sev: "this month", tone: "md" },
+  { text: "No business schema on the contact page", ok: false, sev: "this month", tone: "md" },
+  { text: "Sitemap submitted and readable", ok: true, sev: "fine", tone: "lo" },
+  { text: "HTTPS on every page", ok: true, sev: "fine", tone: "lo" },
+];
+---
+
+<div class:list={["paper-block", extra]}>
+  <PaperDoc
+    tilt="c"
+    label="A sample technical audit checklist across 42 pages: four problems marked with a cross and written up as fix now or this month, and two checks that passed."
+  >
+    <header class="dhead">
+      <div><span class="dk">Technical SEO audit</span><p class="dtitle">smithplumbing.com</p></div>
+      <div class="dmeta">42 pages checked</div>
+    </header>
+
+    <ul class="done">
+      {items.map((i) => (
+        <li>
+          <PaperBits mark={i.ok ? "tick" : "cross"} />
+          {i.text}
+          <span class:list={["sev", i.tone]}>{i.sev}</span>
+        </li>
+      ))}
+    </ul>
+  </PaperDoc>
+  <p class="paper-note">Sample with made-up site and numbers, to show the layout.</p>
+</div>

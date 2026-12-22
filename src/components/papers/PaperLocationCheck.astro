@@ -1,0 +1,65 @@
+---
+/*
+ * The day 120 check by location (039 #3). Shows what "judged per location"
+ * means: each location has its own targets, and only one that misses gets its
+ * share of the four payments back.
+ *
+ * The figures track the live prices. Six locations is $899 a month, so four
+ * payments are $3,596 and one location's share is $3,596 / 6, about $599. The
+ * line under the paper states that arithmetic so the number is never a claim
+ * on its own.
+ */
+import PaperDoc from "../PaperDoc.astro";
+import PaperBits from "./PaperBits.astro";
+
+interface Props { class?: string }
+const { class: extra = "" } = Astro.props;
+
+const LOCATIONS = 6;
+const MONTHLY = 899;
+const MONTHS = 4;
+const share = Math.round((MONTHLY * MONTHS) / LOCATIONS);
+
+const rows = [
+  { town: "Marietta", met: true },
+  { town: "Kennesaw", met: true },
+  { town: "Smyrna", met: true },
+  { town: "Roswell", met: false },
+  { town: "Acworth", met: true },
+  { town: "Canton", met: true },
+];
+const money = (n: number) => "$" + n.toLocaleString("en-US");
+---
+
+<div class:list={["paper-block", extra]}>
+  <PaperDoc
+    label={`A sample day 120 check across six locations: five met their targets and are refunded nothing, one missed and is refunded ${money(share)}, its share of the four payments.`}
+  >
+    <header class="dhead">
+      <div><span class="dk">Day 120 check, by location</span><p class="dtitle">Smith Plumbing</p></div>
+      <div class="dmeta">{LOCATIONS} locations<br />{money(MONTHLY)} a month</div>
+    </header>
+
+    <table class="dt">
+      <thead>
+        <tr><th>Location</th><th>Targets</th><th class="n">Refund</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td>{r.town}</td>
+            <td><PaperBits mark={r.met ? "tick" : "cross"} box={false} /> {r.met ? "met" : "missed"}</td>
+            <td class="n">{r.met ? "$0" : money(share)}</td>
+          </tr>
+        ))}
+        <tr class="tot"><td>Refunded within 14 days</td><td></td><td class="n">{money(share)}</td></tr>
+      </tbody>
+    </table>
+
+    <p class="handline"><span class="hand">Roswell gets its share back</span></p>
+  </PaperDoc>
+  <p class="paper-note">
+    Example with made-up locations. Each location&rsquo;s share is {money(MONTHLY * MONTHS)} over
+    {MONTHS} months divided by {LOCATIONS}, about {money(share)}.
+  </p>
+</div>

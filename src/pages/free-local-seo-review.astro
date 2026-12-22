@@ -247,7 +247,7 @@ const faqSchema = JSON.stringify({
           includes.map((item) => (
             <div class="card-tile">
               <div class="card-tile-icon" set:html={item.icon} />
-              <h3>{item.title}</h3>
+              <p class="dtitle">{item.title}</p>
               <p>{item.body}</p>
             </div>
           ))
@@ -275,7 +275,7 @@ const faqSchema = JSON.stringify({
           class="fn-paper"
         >
           <header class="dhead">
-            <div><span class="dk">Local SEO review</span><h3>Smith Plumbing</h3></div>
+            <div><span class="dk">Local SEO review</span><p class="dtitle">Smith Plumbing</p></div>
             <div class="dmeta">Page 1 of 3<br />Marietta, GA</div>
           </header>
 
@@ -353,7 +353,7 @@ const faqSchema = JSON.stringify({
       <div class="card fn-proof">
         <div>
           <p class="eyebrow">SEO work I run today: Universal Environmental Services</p>
-          <h3>Monthly Leads Grew From 299 To Over 450</h3>
+          <p class="dtitle">Monthly Leads Grew From 299 To Over 450</p>
           <p>{proof.body}</p>
           <p>
             <a class="ghost" href={proof.href} target="_blank" rel="noopener">
@@ -408,7 +408,7 @@ const faqSchema = JSON.stringify({
           faq.map(([question, answer]) => (
             <details class="faq-item">
               <summary>
-                <h3>{question}</h3>
+                <p class="dtitle">{question}</p>
               </summary>
               <p>{answer}</p>
             </details>

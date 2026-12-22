@@ -5,15 +5,19 @@ import FinalCta from "../components/FinalCta.astro";
 import AreasServed from "../components/AreasServed.astro";
 import RecentWork from "../components/RecentWork.astro";
 import { splitPartial } from "../lib/partial";
+/* 039: the website quote in the price section. */
+import PaperWebsiteQuote from "../components/papers/PaperWebsiteQuote.astro";
+import "../styles/peak-paper.css";
 import "../styles/peak-article.css";
 import "../styles/peak-prose.css";
 import html from "../partials/web-design-main.html?raw";
 
 // Two markers, so splitPartial returns three segments. Destructuring four put
 // AreasServed after </article></div></section>, outside .container.
-const [beforeAreas, betweenAreasAndCta, afterCta] = splitPartial(
+const [beforeQuote, betweenQuoteAndAreas, betweenAreasAndCta, afterCta] = splitPartial(
   html,
   "web-design-main.html",
+  "<!--QUOTE_PAPER-->",
   "<!--AREAS_SERVED-->",
   "<!--FINAL_CTA-->",
 );
@@ -24,7 +28,9 @@ const [beforeAreas, betweenAreasAndCta, afterCta] = splitPartial(
   description="Hand-coded websites for small businesses in Marietta and metro Atlanta. No WordPress, no page builders. $80 per designed page with unlimited revisions."
   canonicalPath="/web-design"
 >
-  <Fragment set:html={beforeAreas} />
+  <Fragment set:html={beforeQuote} />
+  <PaperWebsiteQuote class="paper-in-prose" />
+  <Fragment set:html={betweenQuoteAndAreas} />
   <AreasServed />
   <Fragment set:html={betweenAreasAndCta} />
   <RecentWork tone="deep" id="work" />

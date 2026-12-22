@@ -9,6 +9,9 @@ import { trades } from "../data/trades";
 import { business } from "../data/business";
 import "../styles/peak-article.css";
 import "../styles/peak-prose.css";
+/* 039: the website quote in the price section. */
+import PaperWebsiteQuote from "../components/papers/PaperWebsiteQuote.astro";
+import "../styles/peak-paper.css";
 
 /**
  * One page per trade, built from src/data/trades.ts the same way the city pages
@@ -100,6 +103,8 @@ function priceHighlighted(text: string) {
           Every page I design is $80, so a 5 page {trade.siteNoun} is $400. The {planPages} page plan
           above comes to ${planTotal}. You pay half to start and half when the site launches.
         </p>
+
+        <PaperWebsiteQuote class="paper-in-prose" />
         <p>
           Design changes are unlimited until you approve the design, and if you're not 100% happy
           with it, you get your money back. The site is custom coded with no WordPress or Wix page

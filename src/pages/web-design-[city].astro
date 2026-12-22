@@ -9,6 +9,9 @@ import { trades } from "../data/trades";
 import { business } from "../data/business";
 import "../styles/peak-article.css";
 import "../styles/peak-prose.css";
+/* 039: the website quote in the price section. */
+import PaperWebsiteQuote from "../components/papers/PaperWebsiteQuote.astro";
+import "../styles/peak-paper.css";
 
 export function getStaticPaths() {
   return locations.map((location) => ({
@@ -91,6 +94,8 @@ const reviewHref = `/free-local-seo-review?ref=web-design-${location.slug}`;
           SEO starts at $799 per month with a four month minimum, with a refund if the agreed targets are not met. The
           <a href="/pricing">pricing page</a> has the full details.
         </p>
+
+        <PaperWebsiteQuote class="paper-in-prose" />
 
         <h2>How To Get Your Free SEO Review</h2>
         <p>

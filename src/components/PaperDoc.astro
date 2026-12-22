@@ -12,15 +12,19 @@
 interface Props {
   /** What the picture shows, in a sentence. Read in place of the contents. */
   label: string;
+  /** Which way the top sheet leans. Varying it keeps a page of papers from
+   *  looking stamped out. Flattened below 600px by the stylesheet. */
+  tilt?: "a" | "b" | "c";
   /** Extra class on the wrapper, for per-placement spacing. */
   class?: string;
 }
 
-const { label, class: extra = "" } = Astro.props;
+const { label, tilt = "a", class: extra = "" } = Astro.props;
+const lean = { a: "", b: "r1", c: "r2" }[tilt];
 ---
 
 <div class:list={["paperwrap", extra]} role="img" aria-label={label}>
   <div class="paper back2" aria-hidden="true"></div>
   <div class="paper back1" aria-hidden="true"></div>
-  <article class="paper doc"><slot /></article>
+  <article class:list={["paper", "doc", lean]}><slot /></article>
 </div>

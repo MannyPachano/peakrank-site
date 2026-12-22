@@ -6,17 +6,25 @@ import PriceCalculator from "../components/PriceCalculator.astro";
 import { splitPartial } from "../lib/partial";
 import "../styles/peak-pricing-page.css";
 import html from "../partials/pricing-main.html?raw";
+/* 039: the day 120 check and the written goals agreement. */
+import PaperLocationCheck from "../components/papers/PaperLocationCheck.astro";
+import PaperGoalsAgreement from "../components/papers/PaperGoalsAgreement.astro";
+import "../styles/peak-paper.css";
 
 const [
   beforeCalc,
-  betweenCalcAndPlans,
-  afterPlans,
+  betweenCalcAndLocation,
+  betweenLocationAndPlans,
+  betweenPlansAndGoals,
+  afterGoals,
   afterFinalCta,
 ] = splitPartial(
   html,
   "pricing-main.html",
   "<!--PRICE_CALC-->",
+  "<!--LOCATION_PAPER-->",
   "<!--PRICING_PLANS-->",
+  "<!--GOALS_PAPER-->",
   "<!--FINAL_CTA-->",
 );
 
@@ -71,9 +79,13 @@ const faqSchema = JSON.stringify({
 >
   <Fragment set:html={beforeCalc} />
   <PriceCalculator />
-  <Fragment set:html={betweenCalcAndPlans} />
+  <Fragment set:html={betweenCalcAndLocation} />
+  <PaperLocationCheck class="paper-beside-text" />
+  <Fragment set:html={betweenLocationAndPlans} />
   <PricingPlans variant="page" headingLevel="h2" />
-  <Fragment set:html={afterPlans} />
+  <Fragment set:html={betweenPlansAndGoals} />
+  <PaperGoalsAgreement class="paper-beside-text" />
+  <Fragment set:html={afterGoals} />
   <FinalCta heading="Ready To Get The Site You Always Wanted?" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
   <Fragment set:html={afterFinalCta} />
   <script type="application/ld+json" set:html={faqSchema} is:inline />

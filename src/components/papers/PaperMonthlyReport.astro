@@ -1,0 +1,48 @@
+---
+/*
+ * The monthly SEO report (039 #1). Used on /local-seo and the home page, so
+ * "I email you a report every month" is something a visitor can look at.
+ *
+ * Made-up business and made-up numbers. The line under it says so, and that
+ * line travels with the paper wherever it is placed.
+ */
+import PaperDoc from "../PaperDoc.astro";
+import PaperBits from "./PaperBits.astro";
+
+interface Props { class?: string }
+const { class: extra = "" } = Astro.props;
+
+const changes = [
+  "Built the Kennesaw service page",
+  "Added 14 photos and 3 services to your Google profile",
+  "Fixed the phone number on 4 directory listings",
+];
+const months = ["August", "September", "October", "November"];
+---
+
+<div class:list={["paper-block", extra]}>
+  <PaperDoc label="A sample monthly report: a chart of calls from the Google listing rising from August to November, a list of what changed this month, and a handwritten note that calls are up from 20 to 31 a month.">
+    <header class="dhead">
+      <div><span class="dk">Monthly SEO report</span><p class="dtitle">Smith Plumbing</p></div>
+      <div class="dmeta">November 2026<br />Month 3 of 4</div>
+    </header>
+
+    <p class="dsec">Calls from your Google listing</p>
+    <svg class="spark" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 80H300" stroke="#d6d3c8"></path>
+      <path
+        d="M0 72 C40 70 60 66 90 62 S150 50 180 44 S240 26 300 18"
+        fill="none" stroke="#3d6fb6" stroke-width="3" stroke-linecap="round"></path>
+      <circle cx="300" cy="18" r="5" fill="#bf4e1c"></circle>
+    </svg>
+    <div class="sparkx">{months.map((m) => <span>{m}</span>)}</div>
+
+    <p class="dsec">What I changed this month</p>
+    <ul class="done">
+      {changes.map((c) => (<li><PaperBits mark="tick" />{c}</li>))}
+    </ul>
+
+    <p class="handline"><span class="hand">calls up from 20 to 31 a month</span></p>
+  </PaperDoc>
+  <p class="paper-note">Sample with made-up business and numbers, to show the layout.</p>
+</div>
