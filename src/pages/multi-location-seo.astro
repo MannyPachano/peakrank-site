@@ -6,6 +6,7 @@ import { splitPartial } from "../lib/partial";
 /* 039: the day 120 check, beside the text that explains the per-location refund. */
 import PaperLocationCheck from "../components/papers/PaperLocationCheck.astro";
 import "../styles/peak-paper.css";
+import "../styles/peak-readable.css";
 import "../styles/peak-home.css";
 import "../styles/peak-work-shots.css";
 import "../styles/peak-results.css";
@@ -44,7 +45,7 @@ const serviceSchema = JSON.stringify({
   <Fragment set:html={beforeResults} />
   <HomeResults only="ues" />
   <Fragment set:html={betweenResultsAndPaper} />
-  <PaperLocationCheck class="paper-beside-text" />
+  <PaperLocationCheck class="paper-after-cards" />
   <Fragment set:html={betweenPaperAndCta} />
   <FinalCta heading="Get A Free SEO Review Of Your Locations" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
   <Fragment set:html={afterCta} />

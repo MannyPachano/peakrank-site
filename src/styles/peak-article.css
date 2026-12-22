@@ -31,14 +31,21 @@
    * it. The pages that do not were left at 780px, which is 90 characters at
    * the 1.08rem below.
    */
-  max-width: 68ch;
+  /* 640px, the sitewide measure (peak-prose.css). */
+  max-width: 640px;
   margin: 0 auto;
   position: relative;
   z-index: 2;
 }
 
 .article p {
-  font-size: 1.08rem;
+  /*
+   * 20px, the sitewide prose size. peak-prose.css sets that on .article > p,
+   * a direct child, so a paragraph nested one level deeper (a FAQ answer, a
+   * note inside a block) kept 1.08rem and ran 83 characters a line while the
+   * paragraph above it ran 72.
+   */
+  font-size: 20px;
   color: var(--text-body);
   line-height: 1.8;
   margin-bottom: 1.3rem;
@@ -111,7 +118,7 @@
   padding-top: 0.4rem;
   padding-bottom: 0.4rem;
   color: var(--text-body);
-  font-size: 1.02rem;
+  font-size: 17px;
 }
 
 .article ul li::before {
@@ -159,7 +166,7 @@
 }
 
 .cross-link p {
-  font-size: 0.97rem;
+  font-size: 17px;
   color: var(--text-mute);
   line-height: 1.6;
   margin-bottom: 1rem;
@@ -221,7 +228,7 @@
   display: block;
   font-weight: 700;
   color: var(--accent);
-  font-size: 1rem;
+  font-size: 17px;
 }
 
 .areas-served-note {

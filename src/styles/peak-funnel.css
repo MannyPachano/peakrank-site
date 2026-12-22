@@ -61,7 +61,7 @@
   gap: 14px;
   align-items: flex-start;
   color: var(--soft);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.5;
 }
 
@@ -244,6 +244,7 @@
 .fn-bignum span {
   display: block;
   margin-top: 10px;
+  /* The label under a 72px figure. A caption, so it stays small. */
   font-size: 14px;
   color: var(--mute);
   max-width: 190px;

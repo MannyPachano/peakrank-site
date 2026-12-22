@@ -106,6 +106,12 @@ body {
   font-family: Roboto, "Roboto Fallback", system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
+  /*
+   * 040: body text is 17px. Set here rather than on html, so rem keeps
+   * meaning 16px and every heading, gap and radius on the site stays the size
+   * it was drawn at. Only text that inherits grows.
+   */
+  font-size: 17px;
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -747,7 +753,7 @@ h2.section-title {
  * is aligned left.
  */
 .section-intro {
-  font-size: 1.05rem;
+  font-size: 17px;
   color: var(--text-mute);
   max-width: 62ch;
   margin: 0 auto;
@@ -1298,7 +1304,7 @@ footer ul a:hover {
   padding: 0;
   display: grid;
   gap: 12px;
-  font-size: 15.5px;
+  font-size: 17px;
   color: var(--soft);
 }
 
@@ -1348,7 +1354,7 @@ footer ul a:hover {
 }
 
 .price-refund p {
-  font-size: 15px;
+  font-size: 17px;
   color: var(--soft);
   margin-bottom: 0.5rem;
 }
@@ -1684,7 +1690,7 @@ footer ul a:hover {
   margin-bottom: 10px;
 }.card-tile p {
   color: var(--mute);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.6;
 }
 

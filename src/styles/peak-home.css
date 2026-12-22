@@ -441,7 +441,7 @@
    --------------------------------------------------------------------------- */
 .hero-price {
   margin-top: 1.5rem;
-  font-size: 1rem;
+  font-size: 17px;
   color: var(--text-mute);
 }.hero-price a {
   color: var(--accent-bright);
@@ -471,7 +471,7 @@
   max-width: 40rem;
   text-align: center;
   color: var(--text-mute);
-  font-size: 1.05rem;
+  font-size: 17px;
   line-height: 1.6;
 }.monthly-grid {
   margin-top: 3.5rem;
@@ -497,7 +497,7 @@
 }.free-review-sub {
   margin-top: 1rem;
   color: var(--text-mute);
-  font-size: 1.05rem;
+  font-size: 17px;
   line-height: 1.6;
 }.free-review-steps {
   margin-top: 2rem;
@@ -661,7 +661,8 @@
 }
 
 .monthly-card p {
-  color: var(--mute);
-  font-size: 16px;
+  /* Body text, so the soft colour rather than the muted one. */
+  color: var(--soft);
+  font-size: 17px;
   line-height: 1.6;
 }

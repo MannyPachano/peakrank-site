@@ -439,7 +439,7 @@
 
 .post-callout p {
   margin-bottom: 0.8rem;
-  font-size: 1rem;
+  font-size: 17px;
 }
 
 .post-callout p:last-child {
@@ -474,7 +474,7 @@
 
 .post-inline-cta p {
   color: var(--mute);
-  font-size: 16.5px;
+  font-size: 17px;
   line-height: 1.65;
   margin: 0 0 24px;
   max-width: none;
@@ -490,7 +490,7 @@
 }
 
 .post-article .post-inline-cta p {
-  font-size: 1rem;
+  font-size: 17px;
   color: var(--text-mute);
   margin-bottom: 1.3rem;
 }

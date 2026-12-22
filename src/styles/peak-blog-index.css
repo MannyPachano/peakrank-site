@@ -133,7 +133,7 @@
 }
 
 .featured-post-body p {
-  font-size: 1rem;
+  font-size: 17px;
   color: var(--text-mute);
   line-height: 1.6;
   margin-bottom: 1.5rem;
@@ -296,7 +296,7 @@
 }
 
 .blog-index-card p {
-  font-size: 1rem;
+  font-size: 17px;
   color: var(--text-mute);
   line-height: 1.6;
   margin-bottom: 1.2rem;
@@ -377,7 +377,7 @@
 
 .coming-soon p {
   color: var(--text-mute);
-  font-size: 1rem;
+  font-size: 17px;
   line-height: 1.6;
 }
 

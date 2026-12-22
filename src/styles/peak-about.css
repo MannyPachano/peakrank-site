@@ -193,7 +193,8 @@
   color: var(--soft);
   font-size: 17.5px;
   line-height: 1.75;
-  max-width: 68ch;
+  /* 640px, the sitewide measure. 68ch was 83 characters. */
+  max-width: 640px;
   margin: 0 0 1.25rem;
 }
 

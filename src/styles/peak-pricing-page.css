@@ -53,7 +53,8 @@
 }
 .pricing-guarantees .container {
   /* 760px was 88 characters a line at the body size. */
-  max-width: 68ch;
+  /* 640px, the sitewide measure. */
+  max-width: 640px;
 }
 .pricing-guarantees h2 {
   font-size: clamp(1.5rem, 3vw, 2rem);
@@ -234,14 +235,15 @@
   line-height: 1.7;
   margin: 0;
   /* 86 characters a line before this cap. */
-  max-width: 68ch;
+  /* 640px, the sitewide measure. */
+  max-width: 640px;
 }
 
 .pricing-calc-note {
   margin-top: 1.75rem !important;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  font-size: 1rem;
+  font-size: 17px;
   /* 94 characters a line before this cap. */
   max-width: 62ch;
 }

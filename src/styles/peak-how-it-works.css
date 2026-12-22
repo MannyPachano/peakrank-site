@@ -19,7 +19,8 @@
   position: relative;
   padding-left: 3.25rem;
   /* 89 characters a line before this cap, counting the indent. */
-  max-width: calc(68ch + 3.25rem);
+  /* 640px plus the step indent, matching the sitewide measure. */
+  max-width: calc(640px + 3.25rem);
 }
 
 .hiw-steps li::before {

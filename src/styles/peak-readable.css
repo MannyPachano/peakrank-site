@@ -1,0 +1,177 @@
+/*
+ * Blocks for turning running text into something a person can scan: a price
+ * list, a numbered procedure, and the two-card grid that holds them.
+ *
+ * 040, from Manny with a screenshot of the multi-location cost section: "this
+ * is so hard to read, make sure nothing is hard to read". That section was
+ * three centred paragraphs, about 250 words, with every price and every
+ * refund condition buried in a sentence. Prices belong in a price list and
+ * conditions belong in numbered steps, where the eye can find one row without
+ * reading the rest.
+ *
+ * Every rule here is shared, because the same treatment is wanted on the
+ * pricing page, the cost pages and the trade and city price sections. The
+ * stylesheet is inlined into each page that imports it, so a block used by one
+ * page would not earn its bytes; these are used by several.
+ */
+
+/* Two cards side by side, stacked on a phone. */
+.factgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  text-align: left;
+}
+
+.factcard {
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
+  border: 1px solid var(--hair);
+  border-radius: var(--r-lg);
+  padding: 1.75rem;
+}
+
+.factcard > h3 {
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
+  font-size: 1.2rem;
+  color: var(--text);
+  margin: 0 0 1.1rem;
+}
+
+/*
+ * The price list. A <dl> because that is what it is: each row is a thing and
+ * what it costs. The row is the grid item, so the label and the amount sit on
+ * one line with the hairline under both.
+ */
+.pricelist {
+  margin: 0;
+}
+
+.pricelist > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.pricelist > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pricelist dt {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.pricelist dd {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--text);
+  text-align: right;
+  /* Figures line up down the column instead of wandering. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* An amount that is a word rather than a figure reads as ordinary text. */
+.pricelist dd.word {
+  font-weight: 600;
+  color: var(--soft);
+}
+
+/* The numbered procedure, using the same orange circle as the step cards. */
+.steplist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: steplist;
+}
+
+.steplist li {
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 1.1rem;
+  counter-increment: steplist;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--soft);
+  max-width: 62ch;
+}
+
+.steplist li:last-child {
+  margin-bottom: 0;
+}
+
+.steplist li::before {
+  content: counter(steplist);
+  position: absolute;
+  left: 0;
+  top: -0.15em;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 138, 61, 0.12);
+  border: 1px solid rgba(255, 138, 61, 0.3);
+  color: var(--accent-bright);
+  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/*
+ * A link in a card needs its colour said here. Nothing sets one for this
+ * block, so a link rendered at the browser default #0000EE on navy: 1.6:1,
+ * and all but invisible. The same trap is noted on .svc-card.
+ */
+.factcard a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.factcard a:hover {
+  color: var(--accent-bright);
+}
+
+/* The line under a list: the thing to do next, or where the detail lives. */
+.factnote {
+  margin: 1.3rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--soft);
+  max-width: 62ch;
+}
+
+@media (max-width: 860px) {
+  .factgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .factcard {
+    padding: 1.4rem;
+  }
+
+  /*
+   * A label and a four word amount do not share a line at this width. The row
+   * stacks, and the amount keeps its weight so it is still the thing the eye
+   * lands on.
+   */
+  .pricelist > div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .pricelist dd {
+    text-align: left;
+  }
+}

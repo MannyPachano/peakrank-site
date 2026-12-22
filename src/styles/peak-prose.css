@@ -6,8 +6,22 @@
  * comparison pages at 780px and 17.28px; the blog posts at 708px and 18px.
  * Same kind of page, three different measures, three different type sizes.
  *
- * It is 720px, 18px and 1.7 everywhere now, which is the measure 037 asks for
- * and close to what the blog posts already had.
+ * It is 640px, 20px and 1.7 everywhere now.
+ *
+ * 037 set 720px at 18px. 040 asks for no more than 75 characters a line and
+ * suggests a 680px column to get there, but the column alone does not: at
+ * 18px, 680px still runs 85 to 91 characters, and 720px runs 91. The measure
+ * depends on the type size as much as the width, so both moved. Measured on
+ * the longest cost page and on /terms, full lines come to:
+ *
+ *   680px at 18px   91 longest, 85 median
+ *   680px at 20px   80 longest, 76 median
+ *   640px at 20px   74 longest, 72 median
+ *   580px at 18px   78 longest, 74 median
+ *
+ * 640px at 20px is the only pair that clears 75 without shrinking the column
+ * to something mean, and it makes the type bigger rather than smaller, which
+ * is what "make sure nothing is hard to read" asks for.
  *
  * Two article wrappers exist: .article on the marketing pages and
  * .post-article on the blog posts. Both are listed on every rule rather than
@@ -16,15 +30,15 @@
  */
 .article,
 .post-article {
-  max-width: 720px;
+  max-width: 640px;
 }
 
 .article > p,
 .post-article > p {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.7;
   color: var(--soft);
-  max-width: 720px;
+  max-width: 640px;
 }
 
 /* 64px above an H2, so a new section is visibly a new section. */
@@ -65,7 +79,7 @@
   margin: 20px 0;
   display: grid;
   gap: 12px;
-  max-width: 720px;
+  max-width: 640px;
 }
 
 .article > ul > li,
@@ -74,7 +88,7 @@
 .post-article > ol:not([class]) > li {
   position: relative;
   padding-left: 34px;
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.7;
   color: var(--soft);
 }
@@ -169,7 +183,7 @@
 @media (min-width: 1101px) {
   .article-shell {
     display: grid;
-    grid-template-columns: minmax(0, 720px) minmax(0, 220px);
+    grid-template-columns: minmax(0, 640px) minmax(0, 220px);
     gap: 56px;
     align-items: start;
     justify-content: center;
