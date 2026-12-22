@@ -1,8 +1,10 @@
 ---
 import PeakLayout from "../../layouts/PeakLayout.astro";
+import ProseMenu from "../../components/ProseMenu.astro";
 import FinalCta from "../../components/FinalCta.astro";
 import { splitPartial } from "../../lib/partial";
 import "../../styles/peak-blog-post.css";
+import "../../styles/peak-prose.css";
 import html from "../../partials/blog-slow-website-main.html?raw";
 
 const [beforeCta, afterCta] = splitPartial(
@@ -28,4 +30,5 @@ const [beforeCta, afterCta] = splitPartial(
   <Fragment set:html={beforeCta} />
   <FinalCta heading="Want To Know What Is Slowing Your Site Down?" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
   <Fragment set:html={afterCta} />
+  <ProseMenu />
 </PeakLayout>

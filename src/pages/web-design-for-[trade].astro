@@ -1,5 +1,6 @@
 ---
 import PeakLayout from "../layouts/PeakLayout.astro";
+import ProseMenu from "../components/ProseMenu.astro";
 import FinalCta from "../components/FinalCta.astro";
 import HomeBeforeAfter from "../components/HomeBeforeAfter.astro";
 import RecentWork from "../components/RecentWork.astro";
@@ -7,6 +8,7 @@ import PageFaq from "../components/PageFaq.astro";
 import { trades } from "../data/trades";
 import { business } from "../data/business";
 import "../styles/peak-article.css";
+import "../styles/peak-prose.css";
 
 /**
  * One page per trade, built from src/data/trades.ts the same way the city pages
@@ -165,4 +167,5 @@ function priceHighlighted(text: string) {
     ctaLabel="Get A Free SEO Review"
     ctaHref={reviewHref}
   />
+  <ProseMenu />
 </PeakLayout>

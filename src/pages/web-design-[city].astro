@@ -1,5 +1,6 @@
 ---
 import PeakLayout from "../layouts/PeakLayout.astro";
+import ProseMenu from "../components/ProseMenu.astro";
 import FinalCta from "../components/FinalCta.astro";
 import HomeBeforeAfter from "../components/HomeBeforeAfter.astro";
 import PageFaq from "../components/PageFaq.astro";
@@ -7,6 +8,7 @@ import { locations } from "../data/locations";
 import { trades } from "../data/trades";
 import { business } from "../data/business";
 import "../styles/peak-article.css";
+import "../styles/peak-prose.css";
 
 export function getStaticPaths() {
   return locations.map((location) => ({
@@ -131,4 +133,5 @@ const reviewHref = `/free-local-seo-review?ref=web-design-${location.slug}`;
   <HomeBeforeAfter />
 
   <FinalCta heading={`Ready To Get Found in ${location.city}?`} ctaLabel="Get A Free SEO Review" ctaHref={reviewHref} />
+  <ProseMenu />
 </PeakLayout>

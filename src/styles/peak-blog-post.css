@@ -430,10 +430,10 @@
 }
 
 .post-callout {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.6), rgba(11, 26, 47, 0.4));
+  border: 1px solid var(--hair2);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
   padding: 1.5rem 1.8rem;
   margin: 2rem 0;
 }
@@ -456,13 +456,28 @@
   margin-bottom: 0.6rem;
 }
 
+/* 037: the glass card shape used everywhere else on the site. */
 .post-inline-cta {
-  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(255, 138, 61, 0.08) 100%);
-  border: 1px solid rgba(255, 138, 61, 0.3);
-  border-radius: 14px;
-  padding: 2rem 2.2rem;
-  margin: 2.5rem 0;
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.6), rgba(11, 26, 47, 0.4));
+  border: 1px solid var(--hair2);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  padding: 32px 36px;
+  margin: 48px 0;
   text-align: center;
+}
+
+.post-inline-cta h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.post-inline-cta p {
+  color: var(--mute);
+  font-size: 16.5px;
+  line-height: 1.65;
+  margin: 0 0 24px;
+  max-width: none;
 }
 
 .post-article .post-inline-cta h3 {

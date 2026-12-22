@@ -128,10 +128,10 @@
 
 
 .cross-link {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.6), rgba(11, 26, 47, 0.4));
+  border: 1px solid var(--hair2);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
   padding: 1.8rem 2rem;
   margin: 2.5rem 0;
 }

@@ -1,0 +1,30 @@
+---
+/**
+ * Loads public/prose-menu.js, which builds the sticky H2 menu on a long page.
+ *
+ * A plain <script defer> would be fine for size (the file is small), but the
+ * menu is navigation for a page the reader has not scrolled yet, so there is
+ * nothing to lose by waiting for idle, and the long pages are where the GTM
+ * main-thread cost already hurts most. Same shape as SkyBackground.
+ *
+ * It is not skipped under reduced motion: the menu is not an animation, and
+ * someone who asked for less movement still wants to jump between sections.
+ */
+---
+
+<script is:inline>
+  (function () {
+    var load = function () {
+      var s = document.createElement("script");
+      s.src = "/prose-menu.js";
+      s.async = true;
+      document.head.appendChild(s);
+    };
+    var idle = function () {
+      if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 2000 });
+      else setTimeout(load, 200);
+    };
+    if (document.readyState === "complete") idle();
+    else addEventListener("load", idle, { once: true });
+  })();
+</script>

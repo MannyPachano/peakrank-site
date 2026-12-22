@@ -1,11 +1,13 @@
 ---
 import PeakLayout from "../layouts/PeakLayout.astro";
+import ProseMenu from "../components/ProseMenu.astro";
 import FinalCta from "../components/FinalCta.astro";
 import { business } from "../data/business";
 import { plans } from "../data/plans";
 import { splitPartial } from "../lib/partial";
 import "../styles/peak-article.css";
 import "../styles/peak-how-it-works.css";
+import "../styles/peak-prose.css";
 import html from "../partials/how-it-works-main.html?raw";
 
 const [beforeFaq, betweenFaqAndCta, afterCta] = splitPartial(
@@ -74,4 +76,5 @@ const faqSchema = JSON.stringify({
   <FinalCta heading="Start With A Free SEO Review" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
   <Fragment set:html={afterCta} />
   <script type="application/ld+json" set:html={faqSchema} is:inline />
+  <ProseMenu />
 </PeakLayout>

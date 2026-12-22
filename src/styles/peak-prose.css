@@ -1,0 +1,240 @@
+/*
+ * One reading treatment for every long text page (mail 037).
+ *
+ * Before this there were three. /how-it-works, /web-design and
+ * /contractor-website-cost ran at 660px and 19px; the trade, city and
+ * comparison pages at 780px and 17.28px; the blog posts at 708px and 18px.
+ * Same kind of page, three different measures, three different type sizes.
+ *
+ * It is 720px, 18px and 1.7 everywhere now, which is the measure 037 asks for
+ * and close to what the blog posts already had.
+ *
+ * Two article wrappers exist: .article on the marketing pages and
+ * .post-article on the blog posts. Both are listed on every rule rather than
+ * one being renamed, because the blog posts carry their own hero and byline
+ * styling keyed to .post-article.
+ */
+.article,
+.post-article {
+  max-width: 720px;
+}
+
+.article > p,
+.post-article > p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--soft);
+  max-width: 720px;
+}
+
+/* 64px above an H2, so a new section is visibly a new section. */
+.article > h2,
+.post-article > h2 {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 64px 0 18px;
+  /* The sticky header's offset is html { scroll-padding-top: 90px } in
+     peak-shared.css. A scroll-margin here would add to it, not replace it. */
+}
+
+.article > h2:first-child,
+.post-article > h2:first-child {
+  margin-top: 0;
+}
+
+.article > h3,
+.post-article > h3,
+.article li > h3 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 32px 0 10px;
+}
+
+/* Orange check bullets. The marker is drawn with a background image rather
+   than ::before so a wrapped line still indents under the text, not the tick. */
+.article > ul,
+.post-article > ul,
+.article > ol:not([class]),
+.post-article > ol:not([class]) {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+}
+
+.article > ul > li,
+.post-article > ul > li,
+.article > ol:not([class]) > li,
+.post-article > ol:not([class]) > li {
+  position: relative;
+  padding-left: 34px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--soft);
+}
+
+.article > ul > li::before,
+.post-article > ul > li::before,
+.article > ol:not([class]) > li::before,
+.post-article > ol:not([class]) > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 18px;
+  height: 18px;
+  background: no-repeat center/13px 13px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23ff8a3d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5 L8.5 15 L16 6'/%3E%3C/svg%3E");
+  border-radius: 50%;
+  background-color: rgba(255, 138, 61, 0.12);
+}
+
+/*
+ * A price stated in the body, pulled out beside the paragraph so the eye finds
+ * it. Above 1100px it sits in the right margin; below, it is a card in the
+ * flow. The number stays in the sentence as well: the card repeats it, it does
+ * not replace it, so the page still reads correctly with CSS off.
+ */
+.prose-fact {
+  margin: 28px 0;
+  padding: 18px 22px;
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
+  border: 1px solid var(--hair2);
+}
+
+.prose-fact b {
+  display: block;
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent-bright);
+}
+
+.prose-fact span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+/*
+ * The callout inside a blog post. It was a box with a coloured stripe down one
+ * side, which 037 rules out. It is a glass card with the orange button now,
+ * the same card shape as everywhere else.
+ */
+.prose-callout {
+  margin: 48px 0;
+  padding: 30px 32px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.6), rgba(11, 26, 47, 0.4));
+  border: 1px solid var(--hair2);
+  box-shadow: var(--shadow-card);
+}
+
+.prose-callout h3 {
+  margin: 0 0 10px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.prose-callout p {
+  margin: 0 0 22px;
+  color: var(--mute);
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+.prose-callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   The sticky menu of the page's H2s, above 1100px only. It is built by
+   prose-menu.js from the headings already on the page, so nothing has to be
+   listed twice and it cannot fall out of step with the article.
+   --------------------------------------------------------------------------- */
+.prose-menu {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  .article-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) minmax(0, 220px);
+    gap: 56px;
+    align-items: start;
+    justify-content: center;
+  }
+
+  .prose-menu {
+    display: block;
+    position: sticky;
+    top: 96px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    padding-left: 22px;
+    border-left: 1px solid var(--hair);
+  }
+
+  .prose-menu-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    /* --faint is 4.45:1 on this band, just under AA at 12px. */
+    color: var(--mute);
+    margin: 0 0 14px;
+  }
+
+  .prose-menu ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .prose-menu a {
+    display: block;
+    padding: 6px 10px;
+    margin-left: -11px;
+    border-left: 2px solid transparent;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--mute);
+    text-decoration: none;
+  }
+
+  .prose-menu a:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .prose-menu a[aria-current="true"] {
+    color: var(--accent-bright);
+    border-left-color: var(--accent);
+    background: rgba(255, 138, 61, 0.08);
+  }
+}
+
+@media (max-width: 700px) {
+  .article > h2,
+  .post-article > h2 {
+    font-size: 26px;
+    margin-top: 48px;
+  }
+
+  .prose-callout {
+    padding: 24px;
+  }
+}

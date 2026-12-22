@@ -1,10 +1,12 @@
 ---
 import PeakLayout from "../layouts/PeakLayout.astro";
+import ProseMenu from "../components/ProseMenu.astro";
 import FinalCta from "../components/FinalCta.astro";
 import AreasServed from "../components/AreasServed.astro";
 import RecentWork from "../components/RecentWork.astro";
 import { splitPartial } from "../lib/partial";
 import "../styles/peak-article.css";
+import "../styles/peak-prose.css";
 import html from "../partials/web-design-main.html?raw";
 
 // Two markers, so splitPartial returns three segments. Destructuring four put
@@ -28,4 +30,5 @@ const [beforeAreas, betweenAreasAndCta, afterCta] = splitPartial(
   <RecentWork tone="deep" id="work" />
   <FinalCta heading="Ready For The Site You&rsquo;ve Always Wanted?" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
   <Fragment set:html={afterCta} />
+  <ProseMenu />
 </PeakLayout>

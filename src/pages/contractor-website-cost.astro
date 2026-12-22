@@ -1,5 +1,6 @@
 ---
 import PeakLayout from "../layouts/PeakLayout.astro";
+import ProseMenu from "../components/ProseMenu.astro";
 import FinalCta from "../components/FinalCta.astro";
 import HomeBeforeAfter from "../components/HomeBeforeAfter.astro";
 import RecentWork from "../components/RecentWork.astro";
@@ -7,6 +8,7 @@ import PageFaq from "../components/PageFaq.astro";
 import type { FaqItem } from "../lib/faq";
 import { splitPartial } from "../lib/partial";
 import "../styles/peak-article.css";
+import "../styles/peak-prose.css";
 import html from "../partials/contractor-website-cost-main.html?raw";
 
 const [beforeFaq, betweenFaqAndWork, betweenWorkAndCta, afterCta] = splitPartial(
@@ -64,4 +66,5 @@ const faq: FaqItem[] = [
     ctaHref="/free-local-seo-review?ref=contractor-website-cost"
   />
   <Fragment set:html={afterCta} />
+  <ProseMenu />
 </PeakLayout>
