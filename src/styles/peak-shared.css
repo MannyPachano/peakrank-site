@@ -1593,3 +1593,47 @@ footer ul a:hover {
 .prose-band + .prose-band {
   border-top: 0;
 }
+
+/*
+ * 034 feature card, moved here from peak-home.css in 037: the funnel pages use
+ * it too, and they do not load the home page sheet.
+ *
+ * Feature card: gradient navy, hairline border, lifting 3px on hover with
+   the border picking up orange. The same shape is used for every card grid on
+   the site through .card-tile. */
+.card-tile {
+  position: relative;
+  padding: 30px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
+  border: 1px solid var(--hair);
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}.card-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 138, 61, 0.35);
+}
+
+/* The icon tile glows from its top left, so it reads as lit rather than filled. */
+.card-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-md);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 167, 102, 0.35), rgba(255, 138, 61, 0.1));
+  border: 1px solid rgba(255, 138, 61, 0.3);
+  color: var(--accent-bright);
+  margin-bottom: 22px;
+}.monthly-icon svg,
+.card-tile-icon svg {
+  width: 24px;
+  height: 24px;
+}.card-tile h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}.card-tile p {
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.6;
+}

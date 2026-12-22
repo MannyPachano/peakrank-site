@@ -545,3 +545,21 @@
     padding: 64px 0;
   }
 }
+
+/* The before and after pair on /websites-for-contractors. */
+.fn-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+  margin-top: 44px;
+}
+
+.fn-shots figure {
+  margin: 0;
+}
+
+.fn-shotcap {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--mute);
+}

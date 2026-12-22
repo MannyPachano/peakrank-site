@@ -479,50 +479,6 @@
   gap: 1.5rem;
 }
 
-/* 034 feature card: gradient navy, hairline border, lifting 3px on hover with
-   the border picking up orange. The same shape is used for every card grid on
-   the site through .card-tile. */
-.monthly-card,
-.card-tile {
-  position: relative;
-  padding: 30px;
-  border-radius: var(--r-lg);
-  background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
-  border: 1px solid var(--hair);
-  transition: transform 0.2s, border-color 0.2s, background 0.2s;
-}.monthly-card:hover,
-.card-tile:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 138, 61, 0.35);
-}
-
-/* The icon tile glows from its top left, so it reads as lit rather than filled. */
-.monthly-icon,
-.card-tile-icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: var(--r-md);
-  background: radial-gradient(circle at 30% 25%, rgba(255, 167, 102, 0.35), rgba(255, 138, 61, 0.1));
-  border: 1px solid rgba(255, 138, 61, 0.3);
-  color: var(--accent-bright);
-  margin-bottom: 22px;
-}.monthly-icon svg,
-.card-tile-icon svg {
-  width: 24px;
-  height: 24px;
-}.monthly-card h3,
-.card-tile h3 {
-  font-size: 21px;
-  font-weight: 700;
-  margin-bottom: 10px;
-}.monthly-card p,
-.card-tile p {
-  color: var(--mute);
-  font-size: 16px;
-  line-height: 1.6;
-}
 
 /* The free review section */
 .free-review {
@@ -613,8 +569,8 @@
   }
 }
 
-/* Fields for the inline review form. The mk-field rules in peak-mockup.css are
-   a light theme for the review page, so the dark home page has its own. */
+/* Fields for the inline review form, shared with the contact form and the
+   funnel pages' forms. */
 /* 034 form input: 52px, dark inset, with an orange border and a 4px glow on
    focus. Shared with the contact page through .fr-field there too. */
 .fr-field {
@@ -663,4 +619,48 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* The home page's monthly columns are the shared .card-tile under another name. */
+.monthly-card {
+  position: relative;
+  padding: 30px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(22, 44, 78, 0.55), rgba(11, 26, 47, 0.35));
+  border: 1px solid var(--hair);
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.monthly-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 138, 61, 0.35);
+}
+
+.monthly-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-md);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 167, 102, 0.35), rgba(255, 138, 61, 0.1));
+  border: 1px solid rgba(255, 138, 61, 0.3);
+  color: var(--accent-bright);
+  margin-bottom: 22px;
+}
+
+.monthly-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.monthly-card h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.monthly-card p {
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.6;
 }

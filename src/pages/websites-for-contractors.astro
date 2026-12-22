@@ -5,13 +5,16 @@ import { business, claims } from "../data/business";
 import { plans } from "../data/plans";
 import before from "../assets/work/ues-before.png";
 import after from "../assets/work/ues-after.png";
-import "../styles/peak-mockup.css";
+import "../styles/peak-funnel.css";
+/* .faq-item for the accordion. */
+import "../styles/peak-pricing-page.css";
+import "../styles/peak-work-shots.css";
 
 /**
  * Landing page for contractors and home service businesses, the page the cold
  * email follow-up links to.
  *
- * It has one job, so it uses the minimal chrome and the light design of
+ * It has one job, so it uses the minimal chrome and the 034 design of
  * /free-local-seo-review and reuses that page's stylesheet. It has no form of
  * its own: every button opens the review form with ?ref=contractors, so these
  * requests arrive in the same Netlify form as a direct review request, fire
@@ -34,18 +37,22 @@ const ticks = [
 
 const problems = [
   {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/></svg>`,
     title: "The phone number can’t be tapped",
     body: "On a phone, customers have to copy your number by hand to call you.",
   },
   {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
     title: "Template filler is still on the page",
     body: "Sample reviews that start “This is your Testimonial quote”, placeholder headings and stock text the builder left behind.",
   },
   {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
     title: "The site is on a free builder address",
     body: "Something like yourname.wixsite.com instead of your own domain.",
   },
   {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
     title: "The services aren’t listed",
     body: "A “What we do” section that only says to get in touch, so customers can’t tell if you do the job they need.",
   },
@@ -107,59 +114,55 @@ const faqSchema = JSON.stringify({
   title="Website Design For Contractors And Home Service Businesses"
   description="Website redesigns for contractors and home service businesses at $80 per page. Get a free SEO review first. Money back if you don't like the design."
   canonicalPath="/websites-for-contractors"
-  bodyClass="page-mockup"
   chrome="minimal"
   backLink={{ href: "/", label: "Back to the homepage" }}
 >
   <!-- HERO -->
-  <section class="mk-hero">
-    <div class="mk-wrap mk-hero-inner">
-      <div class="mk-hero-copy">
-        <p class="mk-eyebrow">For contractors and home service businesses</p>
-        <h1>Website Redesigns For Contractors And Home Service Businesses</h1>
-        <p class="mk-lead">
-          I redesign websites for lawn care, landscaping, HVAC, plumbing, electrical, cleaning, roofing and other home service businesses. It&rsquo;s {website.price} per page, so a 5 page site is $400. You can ask for as many design changes as you need. If you&rsquo;re not happy with the design before you approve it, I&rsquo;ll refund everything you&rsquo;ve paid.
-        </p>
-        <ul class="mk-ticks">
+  <section class="fn-hero">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="container fn-hero-inner">
+      <div class="fn-hero-copy">
+        <div class="fn-hero-head">
+          <p class="eyebrow">For contractors and home service businesses</p>
+          <h1>Website Redesigns For Contractors And Home Service Businesses</h1>
+          <p class="fn-lead">
+            I redesign websites for lawn care, landscaping, HVAC, plumbing, electrical, cleaning, roofing and other home service businesses. It&rsquo;s {website.price} per page, so a 5 page site is $400. You can ask for as many design changes as you need. If you&rsquo;re not happy with the design before you approve it, I&rsquo;ll refund everything you&rsquo;ve paid.
+          </p>
+          <div class="page-header-ctas" style="justify-content: flex-start">
+            <a href={REVIEW_HREF} class="btn-primary" data-review-link>
+              Get A Free SEO Review
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a href="/contractor-website-cost" class="ghost">See what a website costs</a>
+          </div>
+          <p class="fn-note">I reply by email within one business day.</p>
+        </div>
+
+        <ul class="fn-ticks">
           {
             ticks.map((item) => (
               <li>
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path
-                    d="M4 10.5 L8.5 15 L16 6"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 {item}
               </li>
             ))
           }
         </ul>
-        <p>
-          <a href={REVIEW_HREF} class="btn-primary" data-review-link>Get A Free SEO Review</a>
-        </p>
-        <p class="mk-lead">I reply by email within one business day.</p>
       </div>
     </div>
   </section>
 
   <!-- COMMON PROBLEMS -->
-  <section class="mk-includes">
-    <div class="mk-wrap">
-      <div class="mk-example-head">
-        <h2>Problems I Find Most Often On Contractor Websites</h2>
-        <p>
-          I see these problems again and again on contractor websites built with Wix, Weebly and other site builders. Each one can cost you jobs. The free SEO review shows you which ones are on your site and what I&rsquo;d fix first.
-        </p>
-      </div>
-      <div class="mk-cards">
+  <section class="fn-sec fn-sec--deep">
+    <div class="container">
+      <p class="eyebrow">What I see on most contractor sites</p>
+      <h2>Problems I Find Most Often On Contractor Websites</h2>
+      <p class="fn-sub">I see these problems again and again on contractor websites built with Wix, Weebly and other site builders. Each one can cost you jobs. The free SEO review shows you which ones are on your site and what I&rsquo;d fix first.</p>
+      <div class="fn-grid">
         {
           problems.map((item) => (
-            <div class="mk-card">
+            <div class="card-tile">
+              <div class="card-tile-icon" set:html={item.icon} />
               <h3>{item.title}</h3>
               <p>{item.body}</p>
             </div>
@@ -170,75 +173,71 @@ const faqSchema = JSON.stringify({
   </section>
 
   <!-- BEFORE AND AFTER -->
-  <section class="mk-example">
-    <div class="mk-wrap">
-      <div class="mk-example-head">
-        <h2>Before And After: A Homepage I Redesigned For A Field Service Company</h2>
-        <p>
-          Universal Environmental Services is a used oil collection company that operates in 28
+  <section class="fn-sec">
+    <div class="container">
+      <p class="eyebrow">One redesign, start to finish</p>
+      <h2>Before And After: A Homepage I Redesigned For A Field Service Company</h2>
+      <p class="fn-sub">Universal Environmental Services is a used oil collection company that operates in 28
           states. The old homepage was a single photo with a phone number. The new one says what the
           company does, where it works and how to request a pickup, and it links to a page for each
-          of its 53 facilities and 28 states.
-        </p>
-      </div>
+          of its 53 facilities and 28 states.</p>
 
-      <div class="mk-shots">
+      <div class="fn-shots">
         <figure>
-          <Image
-            src={before}
-            alt="The previous Universal Environmental Services homepage, a single photograph with a phone number over it"
-            width={880}
-            height={550}
-            widths={[440, 880]}
-            sizes="(max-width: 760px) calc(100vw - 3rem), min(540px, 46vw)"
-            loading="lazy"
-            decoding="async"
-            quality={76}
-          />
-          <figcaption>Before</figcaption>
+          <div class="work-shot-frame">
+            <div class="work-shot-bar" data-url="" aria-hidden="true"></div>
+            <Image
+              src={before}
+              alt="The previous Universal Environmental Services homepage, a single photograph with a phone number over it"
+              width={880}
+              height={550}
+              widths={[440, 880]}
+              sizes="(max-width: 760px) calc(100vw - 3rem), min(540px, 46vw)"
+              loading="lazy"
+              decoding="async"
+              quality={76}
+              class="work-shot-img"
+            />
+          </div>
+          <figcaption class="fn-shotcap">Before</figcaption>
         </figure>
         <figure>
-          <Image
-            src={after}
-            alt="Homepage of Universal Environmental Services, designed and built by Manny Pachano in 2026"
-            width={880}
-            height={550}
-            widths={[440, 880]}
-            sizes="(max-width: 760px) calc(100vw - 3rem), min(540px, 46vw)"
-            loading="lazy"
-            decoding="async"
-            quality={76}
-          />
-          <figcaption class="mk-after">After</figcaption>
+          <div class="work-shot-frame">
+            <div class="work-shot-bar" data-url="universalenvironmental.com" aria-hidden="true"></div>
+            <Image
+              src={after}
+              alt="Homepage of Universal Environmental Services, designed and built by Manny Pachano in 2026"
+              width={880}
+              height={550}
+              widths={[440, 880]}
+              sizes="(max-width: 760px) calc(100vw - 3rem), min(540px, 46vw)"
+              loading="lazy"
+              decoding="async"
+              quality={76}
+              class="work-shot-img"
+            />
+          </div>
+          <figcaption class="fn-shotcap">After</figcaption>
         </figure>
       </div>
 
-      <p class="mk-centered-link">
-        <a href="https://websitesbymanny.netlify.app/web-developer-project-ues" target="_blank" rel="noopener">Read the Universal Environmental Services case study<span class="sr-only"> (opens in a new tab)</span></a>
+      <p class="fn-note">
+        <a class="ghost" href="https://websitesbymanny.netlify.app/web-developer-project-ues" target="_blank" rel="noopener">Read the Universal Environmental Services case study<span class="sr-only"> (opens in a new tab)</span></a>
       </p>
-      <p class="mk-centered-link"><a href="/#work">See all websites I have built</a></p>
+      <p class="fn-note"><a class="ghost" href="/#work">See all websites I have built</a></p>
     </div>
   </section>
 
   <!-- WHAT YOU GET, AND THE PRICE -->
-  <section class="mk-how">
-    <div class="mk-wrap mk-how-inner">
-      <div class="mk-steps">
+  <section class="fn-sec fn-sec--deep">
+    <div class="container fn-how">
+      <div>
         <h2>What A New Contractor Website From Me Includes</h2>
-        <ul class="mk-ticks">
+        <ul class="fn-ticks">
           {
             includes.map((item) => (
               <li>
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path
-                    d="M4 10.5 L8.5 15 L16 6"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 {item}
               </li>
             ))
@@ -246,11 +245,11 @@ const faqSchema = JSON.stringify({
         </ul>
       </div>
 
-      <div class="mk-price">
+      <div class="card fn-price">
         <h2>What A Contractor Website Costs</h2>
-        <p class="mk-price-figure">
-          <span class="mk-price-amount">{website.price}</span>
-          <span class="mk-price-unit">per designed page</span>
+        <p class="fn-price-figure">
+          <b>{website.price}</b>
+          <span>per designed page</span>
         </p>
         <p>
           A 5 page site (Home, About, Services, Gallery, Contact) is $400. You pay 50% when you say
@@ -258,39 +257,46 @@ const faqSchema = JSON.stringify({
           happy with the design before you approve it, you get your money back. After launch you get
           one month of unlimited support.
         </p>
-        <p>
+        <p style="margin-top: 14px">
           Hosting fees aren&rsquo;t included. Most small business sites fit on a free hosting plan,
           and you pay the host directly.
         </p>
-        <p class="mk-price-links">
-          <a href="/how-it-works">See how your website gets built</a>
-          <a href="/terms#guarantee">Read the guarantee terms</a>
+        <p class="fn-price-links">
+          <a class="ghost" href="/how-it-works">See how your website gets built</a>
+          <a class="ghost" href="/terms#guarantee">Read the guarantee terms</a>
         </p>
       </div>
     </div>
   </section>
 
   <!-- QUESTIONS -->
-  <section class="mk-faq">
-    <div class="mk-wrap">
+  <section class="fn-sec">
+    <div class="container">
       <h2>Questions About A New Website For Your Contracting Business</h2>
-      {
-        faq.map(([question, answer]) => (
-          <div class="mk-faq-item">
-            <h3>{question}</h3>
-            <p>{answer}</p>
-          </div>
-        ))
-      }
+      <div class="faq-list fn-faq">
+        {
+          faq.map(([question, answer]) => (
+            <details class="faq-item">
+              <summary>
+                <h3>{question}</h3>
+              </summary>
+              <p>{answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 
   <!-- CLOSING -->
-  <section class="mk-closing">
-    <div class="mk-wrap">
+  <section class="fn-closing">
+    <div class="container">
       <h2>Get A Free SEO Review For Your Contracting Business</h2>
-      <p>Send me your website and the towns you serve, and I&rsquo;ll email you a free review of where your business stands in search within {TURNAROUND}.</p>
-      <a href={REVIEW_HREF} class="btn-primary" data-review-link>Get A Free SEO Review</a>
+      <p style="margin-bottom: 28px">Send me your website and the towns you serve, and I&rsquo;ll email you a free review of where your business stands in search within {TURNAROUND}.</p>
+      <a href={REVIEW_HREF} class="btn-primary" data-review-link>
+        Get A Free SEO Review
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
       <p>
         Or email <a href={`mailto:${business.email}`}>{business.email}</a> with your website
         address.
