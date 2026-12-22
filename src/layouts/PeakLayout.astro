@@ -50,6 +50,8 @@ interface Props {
    * which is the whole point of sending paid and cold traffic to them.
    */
   chrome?: "full" | "minimal";
+  /** Which footer to show. Defaults to the full one, whatever the chrome is. */
+  footer?: "full" | "minimal";
   /** Only with chrome="minimal": the one link back out of the page. */
   backLink?: { href: string; label: string };
 }
@@ -66,6 +68,7 @@ const {
   ogType = "website",
   article,
   chrome = "full",
+  footer = "full",
   backLink,
 } = Astro.props;
 
@@ -282,7 +285,12 @@ const structuredData = JSON.stringify({
     <main id="main-content" tabindex="-1" class:list={[mainClass]}>
       <slot />
     </main>
-    {chrome === "minimal" ? <PeakFooterMinimal /> : <PeakFooter />}
+    {
+      /* 037: a funnel page keeps the slim header, but the full footer, which is
+         where the phone, the email and the rest of the site live. A page that
+         wants the slim footer too passes footer="minimal". */
+      footer === "minimal" ? <PeakFooterMinimal /> : <PeakFooter />
+    }
     <SkyBackground />
     <script src="/js/peak-nav.js" defer is:inline></script>
   </body>

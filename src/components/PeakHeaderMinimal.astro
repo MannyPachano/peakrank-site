@@ -1,10 +1,13 @@
 ---
 /**
- * The funnel header: the logo and at most one link out.
+ * The funnel header: the logo, the phone, and at most one link out.
  *
  * The full nav offers nine other places to go, which is the right trade on the
  * marketing pages and the wrong one on a page whose only job is a single form.
+ * The phone is the one exception: someone who would rather call than fill in a
+ * form should not have to go back to another page to find the number.
  */
+import { business } from "../data/business";
 interface Props {
   backLink?: { href: string; label: string };
 }
@@ -24,7 +27,13 @@ const { backLink } = Astro.props;
       </span>
       <span>PeakRanking</span>
     </a>
-    {backLink && <a href={backLink.href} class="nav-minimal-back">{backLink.label}</a>}
+    <div class="nav-minimal-right">
+      {backLink && <a href={backLink.href} class="nav-minimal-back">{backLink.label}</a>}
+      <a href={business.callHref} class="nav-phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <span class="nav-phone-word">Call</span> {business.callDisplay}
+      </a>
+    </div>
   </div>
 </nav>
 
@@ -45,10 +54,50 @@ const { backLink } = Astro.props;
     flex-wrap: wrap;
   }
 
+  .nav-minimal-right {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
   .nav-minimal-back {
     color: var(--text-body);
     font-size: 0.95rem;
     text-decoration: none;
+  }
+
+  /* The pill itself is the shared .nav-phone rule in peak-shared.css, so the
+     funnel header's phone looks exactly like the one in the full nav. */
+  .nav-minimal-right :global(.nav-phone) {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--hair2);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-minimal-right :global(.nav-phone svg) {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  .nav-minimal-right :global(.nav-phone-word) {
+    color: var(--accent-bright);
+    font-weight: 500;
+  }
+
+  @media (max-width: 560px) {
+    .nav-minimal-back {
+      display: none;
+    }
   }
 
   .nav-minimal-back:hover {

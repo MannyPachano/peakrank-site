@@ -1,0 +1,547 @@
+/*
+ * The two funnel pages: /free-local-seo-review and /websites-for-contractors
+ * (mail 037).
+ *
+ * These were on peak-mockup.css, a light theme of white and off-white panels
+ * built for the free homepage mockup offer that was retired in December 2026.
+ * They are on the dark 034 design now, so they match the rest of the site.
+ * Everything here uses the shared tokens; the shared .card, .svc-like tiles,
+ * .btn-primary, .ghost and .eyebrow do the heavy lifting.
+ */
+
+/* --------------------------------------------------------------------------
+   Hero: copy on the left, the form card on the right.
+   -------------------------------------------------------------------------- */
+.fn-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 64px 0 150px;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 20%, rgba(255, 138, 61, 0.08), transparent 60%),
+    var(--bg);
+}
+
+.fn-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.fn-hero h1 {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(40px, 4.8vw, 62px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.1rem;
+}
+
+.fn-lead {
+  font-size: 19px;
+  color: var(--soft);
+  line-height: 1.7;
+  max-width: 34rem;
+  text-shadow: 0 1px 12px rgba(5, 13, 26, 0.6);
+  margin: 0;
+}
+
+.fn-ticks {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.fn-ticks li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.fn-ticks svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(255, 138, 61, 0.12);
+  border: 1px solid rgba(255, 138, 61, 0.3);
+  color: var(--accent-bright);
+}
+
+/* --------------------------------------------------------------------------
+   The form card.
+   -------------------------------------------------------------------------- */
+.fn-form {
+  padding: 30px;
+}
+
+.fn-form h2 {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.fn-form-hint {
+  font-size: 14.5px;
+  color: var(--mute);
+  margin: 0 0 24px;
+}
+
+.fn-form .btn-primary {
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* Off screen, not hidden: a bot that reads the DOM should still find it. */
+.fn-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.fn-trust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.45;
+}
+
+.fn-trust svg {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgba(255, 138, 61, 0.12);
+  border: 1px solid rgba(255, 138, 61, 0.3);
+  color: var(--accent-bright);
+}
+
+/* --------------------------------------------------------------------------
+   Sections.
+   -------------------------------------------------------------------------- */
+.fn-sec {
+  padding: 96px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.fn-sec--deep {
+  background: var(--bg-deep);
+}
+
+.fn-sec h2 {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.1;
+  max-width: 720px;
+  margin: 0;
+}
+
+.fn-sub {
+  color: var(--mute);
+  font-size: 18px;
+  max-width: 620px;
+  margin: 16px 0 0;
+  line-height: 1.65;
+}
+
+.fn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 22px;
+  margin-top: 44px;
+}
+
+.fn-note {
+  margin: 32px 0 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   The sample review, so a reader can see what arrives.
+   -------------------------------------------------------------------------- */
+.fn-sample {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 60px;
+  align-items: center;
+}
+
+.fn-report {
+  padding: 0;
+  overflow: hidden;
+}
+
+.fn-rtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.fn-rtop b {
+  color: var(--text);
+  font: 700 16px "Roboto Slab", Georgia, serif;
+}
+
+.fn-rbody {
+  padding: 22px 24px;
+}
+
+.fn-rt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fn-rt th {
+  text-align: left;
+  font-weight: 500;
+  /* --mute, not --faint: --faint is under 4.5:1 on this card. */
+  color: var(--mute);
+  font-size: 13px;
+  padding: 0 0 10px;
+}
+
+.fn-rt td {
+  padding: 11px 0;
+  border-top: 1px solid var(--hair);
+  color: var(--soft);
+}
+
+.fn-pos {
+  display: inline-block;
+  min-width: 64px;
+  text-align: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.fn-pos--good {
+  background: rgba(126, 224, 168, 0.12);
+  color: #9ff0c2;
+  border: 1px solid rgba(126, 224, 168, 0.3);
+}
+
+.fn-pos--mid {
+  background: rgba(255, 200, 90, 0.12);
+  color: #ffd27a;
+  border: 1px solid rgba(255, 200, 90, 0.3);
+}
+
+.fn-pos--bad {
+  background: rgba(255, 110, 110, 0.1);
+  color: #ff9d9d;
+  border: 1px solid rgba(255, 110, 110, 0.28);
+}
+
+.fn-rlabel {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 20px 0 4px;
+}
+
+.fn-fix {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+  font-size: 14.5px;
+  color: var(--soft);
+  line-height: 1.5;
+}
+
+.fn-fix b {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 138, 61, 0.14);
+  color: var(--accent-bright);
+  font-size: 13px;
+}
+
+.fn-samplenote {
+  font-size: 13.5px;
+  color: var(--mute);
+  margin-top: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Proof, steps and the price.
+   -------------------------------------------------------------------------- */
+.fn-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: center;
+  padding: 36px;
+}
+
+.fn-proof h3 {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 14px 0 12px;
+}
+
+.fn-proof p {
+  color: var(--soft);
+  line-height: 1.7;
+  margin: 0 0 16px;
+  max-width: 44rem;
+}
+
+.fn-bignum {
+  text-align: center;
+}
+
+.fn-bignum b {
+  display: block;
+  font: 800 72px/1 "Roboto Slab", Georgia, serif;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #fff, #ffd2b0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fn-bignum b sup {
+  font-size: 0.45em;
+  vertical-align: 0.9em;
+  -webkit-text-fill-color: var(--accent-bright);
+}
+
+.fn-bignum span {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--mute);
+  max-width: 190px;
+}
+
+.fn-how {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 60px;
+  align-items: start;
+}
+
+.fn-steps {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  counter-reset: fn-step;
+}
+
+.fn-steps li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  color: var(--soft);
+  line-height: 1.6;
+}
+
+.fn-steps li::before {
+  counter-increment: fn-step;
+  content: counter(fn-step);
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 15px Roboto, system-ui, sans-serif;
+  color: var(--accent-bright);
+  background: rgba(255, 138, 61, 0.12);
+  border: 1px solid rgba(255, 138, 61, 0.3);
+}
+
+.fn-price {
+  padding: 30px;
+}
+
+.fn-price h2 {
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.fn-price-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.fn-price-figure b {
+  font: 800 56px/1 "Roboto Slab", Georgia, serif;
+  color: var(--accent-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.fn-price-figure span {
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.fn-price p {
+  color: var(--soft);
+  line-height: 1.7;
+  font-size: 16px;
+  margin: 0;
+}
+
+.fn-price-links {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* --------------------------------------------------------------------------
+   FAQ and the closing call.
+   -------------------------------------------------------------------------- */
+.fn-faq {
+  max-width: 820px;
+  margin: 44px auto 0;
+}
+
+.fn-closing {
+  position: relative;
+  text-align: center;
+  padding: 110px 0;
+  border-top: 1px solid var(--hair);
+  overflow: hidden;
+}
+
+.fn-closing::before {
+  content: "";
+  position: absolute;
+  inset: auto 50% -40% auto;
+  transform: translateX(50%);
+  width: 760px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(255, 138, 61, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.fn-closing > * {
+  position: relative;
+  z-index: 2;
+}
+
+.fn-closing h2 {
+  margin: 0 auto 28px;
+}
+
+.fn-closing p {
+  margin: 24px 0 0;
+  color: var(--mute);
+  font-size: 15.5px;
+}
+
+/* Without this the email link falls through to the browser default #0000EE,
+   which is 1.96:1 on this background. */
+.fn-closing p a,
+.fn-sub a,
+.fn-note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fn-closing p a:hover,
+.fn-sub a:hover,
+.fn-note a:hover {
+  color: var(--accent-bright);
+}
+
+/* --------------------------------------------------------------------------
+   Narrow screens.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1020px) {
+  .fn-hero-inner,
+  .fn-sample,
+  .fn-how {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .fn-proof {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .fn-bignum {
+    text-align: left;
+  }
+
+  .fn-bignum span {
+    max-width: none;
+  }
+
+  /*
+   * 037: on a phone the form comes straight after the lead paragraph, so it is
+   * on the first or second screen rather than below four bullet points. The
+   * ticks follow it. Source order keeps the form after the whole copy block
+   * for a screen reader, and this reorders only the visual column.
+   */
+  .fn-hero-copy {
+    display: contents;
+  }
+
+  .fn-hero-head {
+    order: 1;
+  }
+
+  .fn-hero-form {
+    order: 2;
+  }
+
+  .fn-ticks {
+    order: 3;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .fn-hero {
+    padding: 44px 0 96px;
+  }
+
+  .fn-sec,
+  .fn-closing {
+    padding: 64px 0;
+  }
+}

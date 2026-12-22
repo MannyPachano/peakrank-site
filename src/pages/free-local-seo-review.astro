@@ -2,15 +2,19 @@
 import PeakLayout from "../layouts/PeakLayout.astro";
 import { business } from "../data/business";
 import { plans } from "../data/plans";
-import "../styles/peak-mockup.css";
+import "../styles/peak-funnel.css";
+/* .fr-field for the form fields, .faq-item for the accordion. */
+import "../styles/peak-home.css";
+import "../styles/peak-pricing-page.css";
 
 /**
  * The local SEO review request page, and since December 2026 the only free
  * offer on the site.
  *
- * Every "Get A Free SEO Review" button on the site points here. It uses the
- * minimal chrome, light design and stylesheet it shares with
- * /websites-for-contractors, and one form. Requests post to
+ * Every "Get A Free SEO Review" button on the site points here. It keeps the
+ * funnel header, which is the logo and the phone and nothing else, but carries
+ * the full 034 design and the full footer (mail 037; it was on the retired
+ * light mockup theme before). One form. Requests post to
  * /thanks?offer=seo-review: /thanks ignores the query string, so the page a
  * visitor sees is the same, but the page_location GA4 records with
  * generate_lead tells a form request from a /contact enquiry.
@@ -35,38 +39,58 @@ const ticks = [
 /* Only what the review really contains. Do not add items that are not delivered. */
 const includes = [
   {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
     title: "Where your business shows up today",
     body: "I check how your business shows up on Google, Google Maps, Bing and AI search tools such as ChatGPT. I look at every town or location you serve, since results can differ from one place to the next.",
   },
   {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>`,
     title: "Your Google Business Profile",
     body: "Which parts of your profile are filled in and which are missing: categories, services, service areas, hours, photos and description.",
   },
   {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
     title: "The top 3 map results for your search",
     body: "The 3 businesses Google Maps shows first for your main service in your town, and where your business stands against them.",
   },
   {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h6"/></svg>`,
     title: "Website basics that affect local rankings",
     body: "Your page titles, whether you have pages for your towns and services, and how fast your site loads on a phone.",
   },
   {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>`,
     title: "Your name, address and phone number online",
     body: "Whether the directories that list your business show the same name, address and phone number as your Google profile.",
   },
   {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>`,
     title: "3 fixes in order of priority",
     body: "The three changes I would make first, in order, so you can do them yourself or hand them to anyone.",
   },
 ];
 
-const proof = [
-  {
-    title: "Universal Environmental Services",
-    body: "A used oil collection company that operates in 28 states. I designed and rebuilt the website, including a locations page for 53 facilities and 28 state pages, and I run its SEO program.",
-    href: `${portfolio}/web-developer-project-ues`,
-    label: "Read the Universal Environmental Services case study",
-  },
+const proof = {
+  body: "A used oil collection company that operates in 28 states. I designed and rebuilt the website, including a locations page for 53 facilities and 28 state pages, and I run its SEO program.",
+  href: `${portfolio}/web-developer-project-ues`,
+  label: "Read the Universal Environmental Services case study",
+};
+
+/*
+ * The sample review. Made-up business, made-up numbers, and the page says so
+ * under it. It is here so a reader can see what arrives rather than only read
+ * a description of it.
+ */
+const sample = [
+  { search: "plumber marietta ga", map: "#6", mapTone: "mid", web: "#3", webTone: "good" },
+  { search: "plumber kennesaw ga", map: "Not top 20", mapTone: "bad", web: "#11", webTone: "mid" },
+  { search: "water heater repair marietta", map: "#2", mapTone: "good", web: "Not top 20", webTone: "bad" },
+];
+
+const sampleFixes = [
+  "Add Kennesaw as a service area and build a Kennesaw page on your site",
+  "Add water heater repair as a service on your Google profile",
+  "Fix the old phone number on 4 directory listings",
 ];
 
 const steps = [
@@ -116,36 +140,32 @@ const faqSchema = JSON.stringify({
   title="Free Local SEO Review For Small Businesses | PeakRanking"
   description="A free local SEO review by email within 3 business days: your Google Business Profile, the top 3 map results for your service and town, 3 fixes."
   canonicalPath="/free-local-seo-review"
-  bodyClass="page-mockup"
   chrome="minimal"
   backLink={{ href: "/local-seo", label: "Back to the local SEO page" }}
 >
   <!-- HERO AND FORM -->
-  <section class="mk-hero">
-    <div class="mk-wrap mk-hero-inner">
-      <div class="mk-hero-copy">
-        <p class="mk-eyebrow">Free for small businesses, no obligation</p>
-        <h1>Get A Free Local SEO Review For Your Business</h1>
-        <p class="mk-lead">
-          Send me your website address and a list of every town or market you want to show up in.
-          Within {TURNAROUND}, I&rsquo;ll email you a review covering every town or location you
-          serve. It shows where your business stands on Google, Bing and AI search tools such as
-          ChatGPT, who appears above you and the three things I&rsquo;d fix first, in priority
-          order. The review is free and yours to keep, with no obligation to hire me.
-        </p>
-        <ul class="mk-ticks">
+  <section class="fn-hero">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="container fn-hero-inner">
+      <div class="fn-hero-copy">
+        <div class="fn-hero-head">
+          <p class="eyebrow">Free for small businesses, no obligation</p>
+          <h1>Get A Free Local SEO Review For Your Business</h1>
+          <p class="fn-lead">
+            Send me your website address and a list of every town or market you want to show up
+            in. Within {TURNAROUND}, I&rsquo;ll email you a review covering every town or location
+            you serve. It shows where your business stands on Google, Bing and AI search tools
+            such as ChatGPT, who appears above you and the three things I&rsquo;d fix first, in
+            priority order. The review is free and yours to keep, with no obligation to hire me.
+          </p>
+        </div>
+
+        <ul class="fn-ticks">
           {
             ticks.map((item) => (
               <li>
                 <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path
-                    d="M4 10.5 L8.5 15 L16 6"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
+                  <path d="M4 10.5 L8.5 15 L16 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 {item}
               </li>
@@ -155,7 +175,7 @@ const faqSchema = JSON.stringify({
       </div>
 
       <form
-        class="mk-form"
+        class="fn-form card fn-hero-form"
         id="seo-review-form"
         name="seo-review"
         method="POST"
@@ -170,7 +190,7 @@ const faqSchema = JSON.stringify({
           distinguishable from organic traffic without loading a tracking script.
         -->
         <input type="hidden" name="source" id="sr-source" value="" />
-        <p class="mk-honeypot" aria-hidden="true">
+        <p class="fn-honeypot" aria-hidden="true">
           <label>
             Don&rsquo;t fill this out if you&rsquo;re human:
             <input name="bot-field" tabindex="-1" autocomplete="off" />
@@ -178,146 +198,198 @@ const faqSchema = JSON.stringify({
         </p>
 
         <h2>Request your free local SEO review</h2>
+        <p class="fn-form-hint">Three fields. I reply within one business day.</p>
 
-        <div class="mk-field">
+        <div class="fr-field">
           <label for="sr-site">Website or business name</label>
           <input id="sr-site" name="website" type="text" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com, or Smith Plumbing" required />
         </div>
 
-        <div class="mk-field">
+        <div class="fr-field">
           <label for="sr-service">Your services and towns</label>
           <input id="sr-service" name="service-town" type="text" placeholder="Plumbing in Marietta and Kennesaw, GA" required />
         </div>
 
-        <div class="mk-field">
+        <div class="fr-field">
           <label for="sr-email">Email</label>
-          <input
-            id="sr-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            autocapitalize="off"
-            spellcheck="false"
-            placeholder="you@yourbusiness.com"
-            required
-          />
+          <input id="sr-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourbusiness.com" required />
         </div>
 
-        <button type="submit">Send Me My Free Review</button>
-        <p class="mk-form-note">
-          Call, text or email. I reply within one business day. No sales pitch.
+        <button type="submit" class="btn-primary">
+          Send Me My Free Review
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+
+        <p class="fn-trust">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          I do every review myself. No sales pitch, and no call needed.
         </p>
       </form>
     </div>
   </section>
 
   <!-- WHAT THE REVIEW COVERS -->
-  <section class="mk-includes">
-    <div class="mk-wrap">
-      <h2 class="mk-centered">What The Free Local SEO Review Covers</h2>
-      <div class="mk-cards mk-cards--five">
+  <section class="fn-sec fn-sec--deep">
+    <div class="container">
+      <p class="eyebrow">Six checks for every town you serve</p>
+      <h2>What The Free Local SEO Review Covers</h2>
+      <div class="fn-grid">
         {
           includes.map((item) => (
-            <div class="mk-card">
+            <div class="card-tile">
+              <div class="card-tile-icon" set:html={item.icon} />
               <h3>{item.title}</h3>
               <p>{item.body}</p>
             </div>
           ))
         }
       </div>
-      <p class="mk-centered-link">I email the review to you within {TURNAROUND}.</p>
+      <p class="fn-note">I email the review to you within {TURNAROUND}.</p>
     </div>
   </section>
 
-  <!-- SEO WORK -->
-  <section class="mk-example">
-    <div class="mk-wrap">
-      <div class="mk-example-head">
-        <h2>SEO Work I Have Done For Other Businesses</h2>
-        <p>
-          These are the two SEO programs I have run. You can read how each one worked in its case
-          study.
+  <!-- WHAT ARRIVES -->
+  <section class="fn-sec">
+    <div class="container fn-sample">
+      <div>
+        <p class="eyebrow">Emailed within {TURNAROUND}</p>
+        <h2>What The Review Looks Like When It Reaches You</h2>
+        <p class="fn-sub">
+          One page per town or location: where you rank on the map and in regular results, who is
+          above you, and the fixes in the order I would make them.
         </p>
       </div>
-      <div class="mk-cards">
-        {
-          proof.map((item) => (
-            <div class="mk-card">
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-              <p>
-                <a href={item.href} target="_blank" rel="noopener">
-                  {item.label}
-                  <span class="sr-only"> (opens in a new tab)</span>
-                </a>
-              </p>
-            </div>
-          ))
-        }
+
+      <div>
+        <div class="card fn-report">
+          <div class="fn-rtop">
+            <b>Smith Plumbing</b>
+            <span>Local SEO review</span>
+          </div>
+          <div class="fn-rbody">
+            <table class="fn-rt">
+              <thead>
+                <tr>
+                  <th>Search</th>
+                  <th>Google Maps</th>
+                  <th>Regular results</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  sample.map((row) => (
+                    <tr>
+                      <td>{row.search}</td>
+                      <td>
+                        <span class={`fn-pos fn-pos--${row.mapTone}`}>{row.map}</span>
+                      </td>
+                      <td>
+                        <span class={`fn-pos fn-pos--${row.webTone}`}>{row.web}</span>
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+
+            <p class="fn-rlabel">The 3 fixes I would make first</p>
+            {
+              sampleFixes.map((fix, i) => (
+                <div class="fn-fix">
+                  <b>{i + 1}</b>
+                  {fix}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <p class="fn-samplenote">Sample with made-up business and numbers, to show the layout.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="fn-sec fn-sec--deep">
+    <div class="container">
+      <div class="card fn-proof">
+        <div>
+          <p class="eyebrow">SEO work I run today: Universal Environmental Services</p>
+          <h3>Monthly Leads Grew From 299 To Over 450</h3>
+          <p>{proof.body}</p>
+          <p>
+            <a class="ghost" href={proof.href} target="_blank" rel="noopener">
+              {proof.label}
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
+        </div>
+        <p class="fn-bignum">
+          <b>450<sup>+</sup></b>
+          <span>leads in November 2026, up from 299 in July</span>
+        </p>
       </div>
     </div>
   </section>
 
   <!-- HOW IT WORKS, AND THE PRICE AFTER -->
-  <section class="mk-how">
-    <div class="mk-wrap mk-how-inner">
-      <div class="mk-steps">
+  <section class="fn-sec">
+    <div class="container fn-how">
+      <div>
         <h2>How The Free Local SEO Review Works</h2>
-        <ol>
-          {
-            steps.map((step, i) => (
-              <li>
-                <span class="mk-step-number" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span class="mk-step-body">{step}</span>
-              </li>
-            ))
-          }
+        <ol class="fn-steps">
+          {steps.map((step) => <li>{step}</li>)}
         </ol>
       </div>
 
-      <div class="mk-price">
+      <div class="card fn-price">
         <h2>What Local SEO Costs After The Review</h2>
-        <p class="mk-price-figure">
-          <span class="mk-price-label">Starting at</span>
-          <span class="mk-price-amount">{seo.price}</span>
-          <span class="mk-price-unit">per month</span>
+        <p class="fn-price-figure">
+          <b>{seo.price}</b>
+          <span>a month, 4 month minimum</span>
         </p>
         <p>
-          The minimum is 4 months. Before I start, you and I agree in writing on the targets the work has to reach by the end of month 4. If they aren&rsquo;t met, I refund all four payments. After month 4 it&rsquo;s $399 a month if you want to keep going.
+          Before I start, you and I agree in writing on the targets the work has to reach by the
+          end of month 4. If they aren&rsquo;t met, I refund all four payments. After month 4
+          it&rsquo;s $399 a month if you want to keep going.
         </p>
-        <p class="mk-price-links">
-          <a href="/local-seo">Read about the local SEO work</a>
-          <a href="/terms#seo-guarantee">Read the guarantee terms</a>
+        <p class="fn-price-links">
+          <a class="ghost" href="/local-seo">Read about the local SEO work</a>
+          <a class="ghost" href="/terms#seo-guarantee">Read the guarantee terms</a>
         </p>
       </div>
     </div>
   </section>
 
   <!-- QUESTIONS -->
-  <section class="mk-faq">
-    <div class="mk-wrap">
+  <section class="fn-sec fn-sec--deep">
+    <div class="container">
       <h2>Questions About The Free Local SEO Review</h2>
-      {
-        faq.map(([question, answer]) => (
-          <div class="mk-faq-item">
-            <h3>{question}</h3>
-            <p>{answer}</p>
-          </div>
-        ))
-      }
+      <div class="faq-list fn-faq">
+        {
+          faq.map(([question, answer]) => (
+            <details class="faq-item">
+              <summary>
+                <h3>{question}</h3>
+              </summary>
+              <p>{answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 
   <!-- CLOSING -->
-  <section class="mk-closing">
-    <div class="mk-wrap">
+  <section class="fn-closing">
+    <div class="container">
       <h2>Request Your Free Local SEO Review</h2>
-      <a href="#seo-review-form" class="btn-primary">Send Me My Free Review</a>
+      <a href="#seo-review-form" class="btn-primary">
+        Send Me My Free Review
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
       <p>
-        Or email <a href={`mailto:${business.email}`}>{business.email}</a> with your business name,
-        website, main service and town.
+        Or email <a href={`mailto:${business.email}`}>{business.email}</a> with your business
+        name, website, main service and town.
       </p>
     </div>
   </section>
