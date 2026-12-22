@@ -10,6 +10,13 @@
  *
  * Rendered server side at one location, so the panel is complete and correct
  * before any JavaScript runs. The script only updates it as the number changes.
+ *
+ * 034 rebuilt the look to the glass card in the reference: the minimum as a
+ * pill in the header, the stepper in an inset track with quick-choice chips
+ * beside it, the price as a small orange dollar sign against a 64px slab
+ * number, check circles on the included list, and the refund panel bordered all
+ * the way round rather than striped down one side. The arithmetic, the copy and
+ * every test value from 033 are unchanged.
  */
 interface Props {
   /** Heading above the panel. */
@@ -20,40 +27,75 @@ interface Props {
 const { heading = "Monthly SEO pricing", level = "h2" } = Astro.props;
 const Heading = level;
 const SubHeading = level === "h2" ? "h3" : "h4";
+
+const check = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`;
 ---
 
-<div class="price-calc">
-  <Heading class="price-calc-title">{heading}</Heading>
+<div class="price-calc card">
+  <div class="pc-head">
+    <Heading class="price-calc-title">{heading}</Heading>
+    <span class="pc-tag">4 month minimum</span>
+  </div>
 
-  <div class="price-stepper">
-    <label for="pc-loc">How many locations do you have?</label>
+  <label class="pc-label" for="pc-loc">How many locations do you have?</label>
+
+  <div class="pc-row">
     <div class="price-ctrl">
-      <button type="button" data-pc-minus aria-label="One fewer location">&minus;</button>
+      <button type="button" data-pc-minus aria-label="One fewer location">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+      </button>
       <input id="pc-loc" data-pc-input type="number" min="1" max="200" value="1" inputmode="numeric" />
-      <button type="button" data-pc-plus aria-label="One more location">+</button>
+      <button type="button" data-pc-plus aria-label="One more location">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      </button>
+    </div>
+
+    <div class="pc-chips" role="group" aria-label="Common numbers of locations">
+      <button type="button" data-pc-chip="1" class="on">1</button>
+      <button type="button" data-pc-chip="5">5</button>
+      <button type="button" data-pc-chip="10">10</button>
+      <button type="button" data-pc-chip="25">25</button>
     </div>
   </div>
 
-  <p class="price-amount"><b data-pc-monthly>$799</b><span>a month</span></p>
-  <p class="price-total" data-pc-total>4 month minimum, $3,196 in total</p>
+  <div class="pc-price">
+    <p class="price-amount" aria-live="polite">
+      <small>$</small><b data-pc-monthly>799</b><span>a month</span>
+    </p>
+    <p class="price-total">First 4 months<b data-pc-total>$3,196 in total</b></p>
+  </div>
+
+  <div class="pc-rule"></div>
 
   <ul class="price-points">
-    <li data-pc-extra>One location. $799 also covers up to 5 locations.</li>
-    <li>Website changes and any rebuild the SEO needs are included.</li>
-    <li data-pc-maint>Optional maintenance after month 4 is $399 a month.</li>
+    <li><i set:html={check}></i><span data-pc-extra>One location. $799 also covers up to 5 locations.</span></li>
+    <li><i set:html={check}></i><span>Website changes and any rebuild the SEO needs are included.</span></li>
+    <li><i set:html={check}></i><span data-pc-maint>Optional maintenance after month 4 is $399 a month.</span></li>
   </ul>
 
   <div class="price-refund">
-    <SubHeading>Refund if the written goals are missed</SubHeading>
+    <div class="pc-refund-head">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"></path>
+        <path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"></path>
+      </svg>
+      <SubHeading>Refund if the written goals are missed</SubHeading>
+    </div>
     <p>Before I start, you and I agree on measurable goals in writing.</p>
     <p data-pc-refund>If I miss those goals after 120 days, I refund all four payments within 14 days.</p>
     <details>
-      <summary>Goals and refund conditions</summary>
+      <summary>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        Goals and refund conditions
+      </summary>
       <p>I record your starting numbers and check them the same way on day 120. Goals can cover pages published, first-page search results in agreed towns, or more calls, direction requests or website visits from your Google listing. Map rankings are excluded.</p>
       <p>Give me website and Google listing access within 7 days of the start date, and approve or correct content within 5 business days of receiving it. If someone else undoes the work, we reset the goals and restart the four months. Completed maintenance and third-party costs are excluded.</p>
       <p><a href="/terms#seo-guarantee">Read the full refund terms</a></p>
     </details>
   </div>
+
+  <a class="btn-primary pc-cta" href="/free-local-seo-review">Start With A Free SEO Review</a>
+  <p class="pc-fine">No obligation. I reply within one business day.</p>
 </div>
 
 <script>
@@ -63,6 +105,7 @@ const SubHeading = level === "h2" ? "h3" : "h4";
     if (!input) continue;
     const pick = (sel: string) => root.querySelector<HTMLElement>(sel);
     const money = (n: number) => "$" + n.toLocaleString("en-US");
+    const chips = root.querySelectorAll<HTMLButtonElement>("[data-pc-chip]");
 
     const update = () => {
       const n = Math.max(1, Math.min(200, parseInt(input.value, 10) || 1));
@@ -71,9 +114,10 @@ const SubHeading = level === "h2" ? "h3" : "h4";
       const maint = 399 + extra * 50;
 
       const m = pick("[data-pc-monthly]");
-      if (m) m.textContent = money(monthly);
+      /* The dollar sign is its own element now, so the number alone goes here. */
+      if (m) m.textContent = money(monthly).replace("$", "");
       const t = pick("[data-pc-total]");
-      if (t) t.textContent = `4 month minimum, ${money(4 * monthly)} in total`;
+      if (t) t.textContent = `${money(4 * monthly)} in total`;
       const e = pick("[data-pc-extra]");
       if (e)
         e.textContent =
@@ -95,15 +139,21 @@ const SubHeading = level === "h2" ? "h3" : "h4";
           n === 1
             ? "If I miss those goals after 120 days, I refund all four payments within 14 days."
             : "I check each location separately after 120 days. For each location that misses its goals, I refund its share of all four payments within 14 days.";
+
+      /* A chip is lit only when the number is exactly its own. */
+      for (const chip of chips) chip.classList.toggle("on", chip.dataset.pcChip === String(n));
     };
 
     input.addEventListener("input", update);
-    const step = (by: number) => {
-      input.value = String(Math.max(1, Math.min(200, (parseInt(input.value, 10) || 1) + by)));
+    const set = (n: number) => {
+      input.value = String(Math.max(1, Math.min(200, n)));
       update();
     };
+    const step = (by: number) => set((parseInt(input.value, 10) || 1) + by);
     root.querySelector("[data-pc-minus]")?.addEventListener("click", () => step(-1));
     root.querySelector("[data-pc-plus]")?.addEventListener("click", () => step(1));
+    for (const chip of chips)
+      chip.addEventListener("click", () => set(parseInt(chip.dataset.pcChip || "1", 10)));
     update();
   }
 </script>

@@ -1,22 +1,50 @@
 /* PeakRanking — shared tokens, nav, footer, buttons, inner-page shells */
 :root {
-  --bg: #0b1a2f;
-  --bg-deep: #060f1f;
-  --bg-card: #0f2240;
+  /* 034 navy scale. The old names are kept and repointed, so every rule that
+     already used them moves with the scale instead of being rewritten. */
+  --navy-950: #050d1a;
+  --navy-900: #081427;
+  --navy-850: #0b1a2f;
+  --navy-800: #0f2240;
+  --navy-700: #163056;
+
+  --bg: var(--navy-900);
+  --bg-deep: var(--navy-950);
+  --bg-card: var(--navy-800);
   --bg-light: #f7f9fc;
   --ink: #0b1a2f;
   --ink-soft: #3d4a5c;
-  --text: #e8eef7;
-  --text-mute: #94a3b8;
-  --text-body: #c5cedc;
+
+  /* text-mute carried most of the body copy on dark sections at #94a3b8, which
+     034 rules out. It is now soft. --mute and --faint are for captions and fine
+     print, which are the only places that should sit below soft. */
+  --text: #eef3fa;
+  --soft: #d3dceb;
+  --text-mute: var(--soft);
+  --mute: #9fb0c6;
+  --faint: #6f829b;
+  --text-body: var(--soft);
+
   --accent: #ff8a3d;
-  --accent-bright: #ffa05c;
+  --accent-bright: #ffa766;
   --accent-deep: #e56a1a;
-  --blue: #4a90e2;
+  --blue: #5b8fd0;
   --blue-glow: #6fafe8;
   --star: #ffd56b;
+
   --line: rgba(255, 255, 255, 0.08);
+  --hair: rgba(255, 255, 255, 0.08);
+  --hair2: rgba(255, 255, 255, 0.14);
   --line-light: #e3e8f0;
+
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 12px;
+
+  --shadow-card:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 60px -24px rgba(0, 0, 0, 0.65),
+    0 12px 24px -12px rgba(0, 0, 0, 0.4);
 }
 
 *,
@@ -359,44 +387,152 @@ body.nav-open {
 }
 
 /* Buttons */
+/* 034 primary button: a gradient rather than a flat fill, with an inset top
+   highlight so it reads as a raised surface, and the arrow sliding on hover. */
 .btn-primary {
-  background: var(--accent);
-  color: var(--bg);
-  padding: 1rem 2rem;
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 1rem;
-  text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  transition: all 0.25s;
-  border: none;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--r-sm);
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(255, 138, 61, 0.25);
+  text-decoration: none;
+  font-family: Roboto, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16.5px;
+  color: #1a0d03;
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent) 55%, var(--accent-deep));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.15) inset,
+    0 10px 24px -8px rgba(255, 138, 61, 0.55);
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .btn-primary:hover {
-  background: var(--accent-bright);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(255, 138, 61, 0.4);
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 14px 30px -8px rgba(255, 138, 61, 0.7);
+}
+
+.btn-primary svg {
+  transition: transform 0.15s;
+}
+
+.btn-primary:hover svg {
+  transform: translateX(3px);
 }
 
 .btn-secondary {
-  background: transparent;
-  color: var(--text);
-  padding: 1rem 2rem;
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--soft);
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 16px;
   text-decoration: none;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  transition: all 0.25s;
+  border: 1px solid var(--hair2);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
 
 .btn-secondary:hover {
+  border-color: rgba(255, 138, 61, 0.5);
+  background: rgba(255, 138, 61, 0.08);
+  color: #fff;
+}
+
+/* 034 secondary link: a thin underline that turns orange, for the places a
+   second full button would compete with the primary one. */
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--soft);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 2px;
+}
+
+.ghost:hover {
+  color: #fff;
   border-color: var(--accent);
-  color: var(--accent);
+}
+
+/* 034 eyebrow: a pill with an orange dot, replacing the plain orange kicker. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--soft);
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hair2);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.18);
+}
+
+/* 034 glass card: the gradient border is drawn with a masked pseudo-element so
+   it runs all the way round, white at the top left fading to orange at the
+   bottom right. Never a coloured stripe down one side. */
+.card {
+  position: relative;
+  border-radius: var(--r-lg);
+  padding: 30px;
+  background: linear-gradient(180deg, rgba(24, 44, 78, 0.88), rgba(10, 22, 42, 0.94));
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.06) 35%,
+    rgba(255, 138, 61, 0) 60%,
+    rgba(255, 138, 61, 0.45)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Numbers in prices, stats and charts line up column by column. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 22px;
+  }
 }
 
 /* Page header (inner pages) */
@@ -890,170 +1026,314 @@ footer ul a:hover {
   outline: 3px solid var(--accent-bright);
   outline-offset: 2px;
 }
-
 /* ---------------------------------------------------------------------------
-   The SEO price calculator (components/PriceCalculator.astro).
-   Shared because it appears on the home page hero and on /pricing. Panel
-   styling only: the arithmetic and the wording live in the component.
+   The SEO price calculator (components/PriceCalculator.astro), rebuilt to the
+   034 reference. It is a .card, so the glass background and the gradient border
+   come from there; everything below is the panel's own furniture.
    --------------------------------------------------------------------------- */
 .price-calc {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 1.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
 }
 
 .price-calc-title {
-  font-family: "Roboto Slab", Georgia, serif;
-  font-size: 1.15rem;
+  font-size: 20px;
   font-weight: 700;
-  color: var(--text);
-  margin: 0 0 1.25rem;
 }
 
-.price-stepper label {
+.pc-tag {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-bright);
+  background: rgba(255, 138, 61, 0.12);
+  border: 1px solid rgba(255, 138, 61, 0.3);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pc-label {
   display: block;
-  font-size: 0.92rem;
-  color: var(--text-mute);
-  margin-bottom: 0.6rem;
+  font-size: 14px;
+  color: var(--mute);
+  margin-bottom: 10px;
 }
 
+.pc-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* The stepper sits in a dark inset track, so it reads as a control rather than
+   three loose buttons. */
 .price-ctrl {
   display: flex;
-  align-items: stretch;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-md);
+  background: rgba(5, 13, 26, 0.55);
+  border: 1px solid var(--hair2);
 }
 
 .price-ctrl button {
-  flex: none;
-  width: 2.75rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg-deep);
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.06);
   color: var(--text);
-  font-size: 1.25rem;
-  line-height: 1;
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
+  display: grid;
+  place-items: center;
 }
 
 .price-ctrl button:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: rgba(255, 138, 61, 0.18);
+  color: var(--accent-bright);
 }
 
-/* 16px or larger, so iOS does not zoom the page when the field is focused. */
 .price-ctrl input {
-  flex: 1;
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg-deep);
-  color: var(--text);
-  font-size: 1rem;
-  font-weight: 700;
+  width: 64px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fff;
   text-align: center;
-  padding: 0.7rem 0.5rem;
+  font: 700 20px Roboto, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
-.price-ctrl input:focus-visible,
-.price-ctrl button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.price-ctrl input::-webkit-inner-spin-button,
+.price-ctrl input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.pc-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.pc-chips button {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--hair2);
+  background: transparent;
+  color: var(--soft);
+  font: 500 14px Roboto, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.pc-chips button:hover {
+  border-color: rgba(255, 138, 61, 0.5);
+  color: #fff;
+}
+
+.pc-chips button.on {
+  background: rgba(255, 138, 61, 0.16);
+  border-color: rgba(255, 138, 61, 0.55);
+  color: var(--accent-bright);
+}
+
+.pc-price {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 26px 0 6px;
+  flex-wrap: wrap;
 }
 
 .price-amount {
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin: 1.5rem 0 0.35rem;
-}
-
-.price-amount b {
+  align-items: flex-start;
+  gap: 4px;
   font-family: "Roboto Slab", Georgia, serif;
-  font-size: clamp(2rem, 5vw, 2.6rem);
   font-weight: 800;
-  color: var(--accent);
   line-height: 1;
 }
 
+.price-amount small {
+  font-size: 26px;
+  margin-top: 8px;
+  color: var(--accent-bright);
+}
+
+.price-amount b {
+  font-size: 64px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff, #dfe7f2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .price-amount span {
-  font-size: 0.95rem;
-  color: var(--text-mute);
+  align-self: flex-end;
+  font: 500 16px Roboto, system-ui, sans-serif;
+  color: var(--mute);
+  margin: 0 0 8px 6px;
 }
 
 .price-total {
-  font-size: 0.95rem;
+  text-align: right;
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.4;
+}
+
+.price-total b {
+  display: block;
   color: var(--text);
-  font-weight: 600;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fades out at both ends, so it divides without drawing a hard line edge. */
+.pc-rule {
+  height: 1px;
+  margin: 22px 0;
+  background: linear-gradient(90deg, transparent, var(--hair2) 15%, var(--hair2) 85%, transparent);
 }
 
 .price-points {
   list-style: none;
-  margin: 1.25rem 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.6rem;
+  gap: 12px;
+  font-size: 15.5px;
+  color: var(--soft);
 }
 
 .price-points li {
-  position: relative;
-  padding-left: 1.4rem;
-  font-size: 0.92rem;
-  color: var(--text-mute);
-  line-height: 1.55;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
 }
 
-.price-points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 0.5rem;
-  height: 0.5rem;
+.price-points li i {
+  flex: none;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: var(--accent);
+  display: grid;
+  place-items: center;
+  background: rgba(255, 138, 61, 0.14);
+  color: var(--accent-bright);
+  margin-top: 1px;
 }
 
+/* Bordered all the way round, not striped down one side. */
 .price-refund {
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, rgba(255, 138, 61, 0.09), rgba(255, 138, 61, 0.03));
+  border: 1px solid rgba(255, 138, 61, 0.22);
+}
+
+.pc-refund-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--accent-bright);
+}
+
+.pc-refund-head svg {
+  flex: none;
 }
 
 .price-refund h3,
 .price-refund h4 {
-  font-family: "Roboto Slab", Georgia, serif;
-  font-size: 1rem;
-  font-weight: 700;
+  font: 700 16px Roboto, system-ui, sans-serif;
   color: var(--text);
-  margin: 0 0 0.6rem;
 }
 
 .price-refund p {
-  font-size: 0.92rem;
-  color: var(--text-mute);
-  line-height: 1.6;
-  margin: 0 0 0.6rem;
+  font-size: 15px;
+  color: var(--soft);
+  margin-bottom: 0.5rem;
 }
 
 .price-refund details {
-  margin-top: 0.9rem;
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--mute);
 }
 
 .price-refund summary {
   cursor: pointer;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-bright);
+  font-weight: 700;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
 }
 
-.price-refund details[open] summary {
-  margin-bottom: 0.7rem;
+.price-refund summary::-webkit-details-marker {
+  display: none;
+}
+
+.price-refund summary svg {
+  transition: transform 0.2s;
+}
+
+.price-refund details[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.price-refund details p {
+  font-size: 14.5px;
+  color: var(--mute);
+  margin-top: 8px;
 }
 
 .price-refund details p:last-child {
   margin-bottom: 0;
+}
+
+.price-refund a {
+  color: var(--accent-bright);
+}
+
+.pc-cta {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.pc-fine {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--faint);
+  margin-top: 12px;
+}
+
+@media (max-width: 520px) {
+  .price-amount b {
+    font-size: 54px;
+  }
+
+  .price-total {
+    text-align: left;
+  }
 }
 
 /* ---------------------------------------------------------------------------
