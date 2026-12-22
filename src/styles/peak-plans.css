@@ -123,12 +123,16 @@ h3.plan-name {
 }
 
 .plan-perk--excluded {
-  /* Solid colour rather than opacity: 0.5, which dropped this to 2.58:1. */
-  color: #8fa0b8;
+  /*
+   * Solid colour rather than opacity: 0.5, which dropped this to 2.58:1.
+   * #8fa0b8 was 5.64:1 on the card, which clears AA but not the 7:1 that 040
+   * asks for. #a8b8cc is 7.43:1 and still reads as the dimmer of the two.
+   */
+  color: #a8b8cc;
 }
 
 .plan-perk--excluded svg {
-  color: #8fa0b8;
+  color: #a8b8cc;
 }
 
 .plan-price-block {

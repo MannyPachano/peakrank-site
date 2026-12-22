@@ -229,7 +229,9 @@
 
 .rblock-gnote {
   margin: 18px 0 0;
-  font-size: 13.5px;
+  font-size: 14px;
+  /* 687px of 14px text was 78 characters a line. */
+  max-width: 62ch;
   color: var(--mute);
 }
 

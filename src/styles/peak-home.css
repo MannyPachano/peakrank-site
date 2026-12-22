@@ -133,7 +133,7 @@
   color: var(--text);
   margin-bottom: 0.6rem;
 }.step p {
-  font-size: 1rem;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--text-mute);
 }.services {
@@ -299,7 +299,14 @@
   color: var(--text);
   margin-bottom: 0.6rem;
 }.svc-card p {
-  font-size: 1rem;
+  font-size: 17px;
+  /*
+   * A card that spans the whole grid row ran 1134px wide, so its one
+   * paragraph came to 151 characters on a single line. A single line hides
+   * the usual symptom, but the eye still crosses the whole page to read it.
+   * 62ch came to 76 characters at this size, so 58ch.
+   */
+  max-width: 58ch;
   line-height: 1.65;
   color: var(--text-body);
 }
@@ -319,7 +326,7 @@
   text-align: left;
 }.dev-copy p {
   margin-top: 1.25rem;
-  font-size: 1.02rem;
+  font-size: 17px;
   line-height: 1.75;
   color: var(--text-body);
 }.code-art {
@@ -400,9 +407,10 @@
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }.steps-note {
   margin-top: 2rem;
-  text-align: center;
-  font-size: 1rem;
+  text-align: left;
+  font-size: 17px;
   color: var(--text-body);
+  max-width: 62ch;
 }
 
 /*

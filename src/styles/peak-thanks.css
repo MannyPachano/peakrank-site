@@ -42,6 +42,7 @@
 
 .thanks-lead {
   font-size: 18px;
+  max-width: 62ch;
   color: var(--soft);
   line-height: 1.7;
   margin: 0;
@@ -83,6 +84,7 @@
 }
 
 .thanks-spam {
+  max-width: 62ch;
   margin: 2rem 0 0;
   font-size: 14.5px;
   color: var(--mute);

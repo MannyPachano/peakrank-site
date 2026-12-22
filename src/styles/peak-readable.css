@@ -62,14 +62,14 @@
 }
 
 .pricelist dt {
-  font-size: 1rem;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--soft);
 }
 
 .pricelist dd {
   margin: 0;
-  font-size: 1rem;
+  font-size: 17px;
   line-height: 1.5;
   font-weight: 700;
   color: var(--text);
@@ -97,7 +97,7 @@
   padding-left: 3rem;
   margin-bottom: 1.1rem;
   counter-increment: steplist;
-  font-size: 1rem;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--soft);
   max-width: 62ch;
@@ -144,7 +144,7 @@
 /* The line under a list: the thing to do next, or where the detail lives. */
 .factnote {
   margin: 1.3rem 0 0;
-  font-size: 1rem;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--soft);
   max-width: 62ch;

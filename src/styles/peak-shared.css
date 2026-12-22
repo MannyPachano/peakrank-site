@@ -631,7 +631,8 @@ body.nav-open {
 .page-header p {
   font-size: 19px;
   color: var(--soft);
-  max-width: 660px;
+  /* 600px: 660px at 19px was 78 characters a line. */
+  max-width: 600px;
   margin: 0 auto;
   /*
    * The headline above stays centred; this paragraph does not. Centred, it ran
@@ -1411,7 +1412,7 @@ footer ul a:hover {
    text this size. --mute is 7.28:1 and still reads as fine print. */
 .pc-fine {
   text-align: center;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--mute);
   margin-top: 12px;
 }

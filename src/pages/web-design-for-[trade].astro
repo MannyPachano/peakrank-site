@@ -12,6 +12,7 @@ import "../styles/peak-prose.css";
 /* 039: the website quote in the price section. */
 import PaperWebsiteQuote from "../components/papers/PaperWebsiteQuote.astro";
 import "../styles/peak-paper.css";
+import { splitProse } from "../lib/paras";
 
 /**
  * One page per trade, built from src/data/trades.ts the same way the city pages
@@ -68,21 +69,21 @@ function priceHighlighted(text: string) {
   <section class="content">
     <div class="container">
       <article class="article">
-        <p>{trade.intro}</p>
+        {splitProse(trade.intro).map((para) => <p>{para}</p>)}
 
         {
           trade.sections.map((section) => (
             <>
               <h2>{section.heading}</h2>
-              {section.body.map((paragraph) => (
-                <p>{paragraph}</p>
+              {section.body.flatMap((paragraph) => splitProse(paragraph)).map((para) => (
+                <p>{para}</p>
               ))}
             </>
           ))
         }
 
         <h2>{trade.pagesHeading}</h2>
-        <p>{trade.pagesIntro}</p>
+        {splitProse(trade.pagesIntro).map((para) => <p>{para}</p>)}
         <ul>
           {
             trade.pages.map((page) => (
@@ -108,19 +109,26 @@ function priceHighlighted(text: string) {
         <p>
           Design changes are unlimited until you approve the design, and if you're not 100% happy
           with it, you get your money back. The site is custom coded with no WordPress or Wix page
-          builder, and you get a simple editor to change text, photos and prices yourself. The
-          hosting is set up in an account in your name, and you get one month of unlimited support
-          after launch. The <a href="/pricing">pricing page</a> lists everything that's included, and
-          my page on <a href="/contractor-website-cost">what a contractor website costs</a> goes
-          through the numbers in more detail.
+          builder, and you get a simple editor to change text, photos and prices yourself.
+        </p>
+        <p>
+          The hosting is set up in an account in your name, and you get one month of unlimited
+          support after launch. The <a href="/pricing">pricing page</a> lists everything that's
+          included, and my page on <a href="/contractor-website-cost">what a contractor website
+          costs</a> goes through the numbers in more detail.
         </p>
 
         <h2>Local SEO For {trade.businessesHeading}</h2>
         <p>
           A website gives Google something to rank. Getting into the map results for searches in
-          your towns takes ongoing work on your Google Business Profile, citations and reviews. My
-          local SEO service starts at $799 a month with a 4 month minimum. You and I agree on the targets in writing
-          before I start, and if they aren't met after 4 months, you get all four payments back.
+          your towns takes ongoing work on your Google Business Profile, citations and reviews.
+        </p>
+        <p>
+          My local SEO service starts at $799 a month with a 4 month minimum. You and I agree on
+          the targets in writing before I start, and if they aren't met after 4 months, you get all
+          four payments back.
+        </p>
+        <p>
           After that it's $399 a month if you want to keep going. The
           <a href="/local-seo">local SEO page</a> explains the work.
         </p>
@@ -128,10 +136,14 @@ function priceHighlighted(text: string) {
         <h2>How To Get A Free SEO Review For Your {trade.siteHeading}</h2>
         <p>
           To request a free SEO review, send me your website address. If you don&rsquo;t have a
-          site yet, send me a few lines about your business instead. Within 3 business days,
-          I&rsquo;ll email you a review that shows where your business stands in search and the
-          first three things I&rsquo;d fix. There&rsquo;s no obligation. If the review points to a
-          new site, I charge $80 per designed page.
+          site yet, send me a few lines about your business instead.
+        </p>
+        <p>
+          Within 3 business days, I&rsquo;ll email you a review that shows where your business
+          stands in search and the first three things I&rsquo;d fix. There&rsquo;s no obligation.
+        </p>
+        <p>
+          If the review points to a new site, I charge $80 per designed page.
           <a href={reviewHref}>Request a review</a>, or text
           <a href={business.smsHref}>{business.phoneDisplay}</a> or email
           <a href={`mailto:${business.email}`}>{business.email}</a>.

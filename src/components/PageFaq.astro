@@ -11,6 +11,7 @@
  * Renders inside <article class="article">, so it inherits the article styles.
  */
 import type { FaqItem } from "../lib/faq";
+import { splitProse } from "../lib/paras";
 
 interface Props {
   heading: string;
@@ -36,7 +37,10 @@ const faqSchema = JSON.stringify({
     items.map((item) => (
       <div class="page-faq-item">
         <h3>{item.q}</h3>
-        <p>{item.a}</p>
+        {/* The schema above keeps each answer whole; this is only what a reader sees. */}
+        {splitProse(item.a).map((para) => (
+          <p>{para}</p>
+        ))}
       </div>
     ))
   }

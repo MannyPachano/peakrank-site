@@ -319,7 +319,7 @@
 .fn-price p {
   color: var(--soft);
   line-height: 1.7;
-  font-size: 16px;
+  font-size: 17px;
   margin: 0;
 }
 
@@ -373,7 +373,7 @@
    * line hides the usual symptom, but the eye still has to travel the whole
    * width of the page to read it.
    */
-  font-size: 16px;
+  font-size: 17px;
   max-width: 62ch;
 }
 

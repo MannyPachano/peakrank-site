@@ -12,6 +12,7 @@ import "../styles/peak-prose.css";
 /* 039: the website quote in the price section. */
 import PaperWebsiteQuote from "../components/papers/PaperWebsiteQuote.astro";
 import "../styles/peak-paper.css";
+import { splitProse } from "../lib/paras";
 
 export function getStaticPaths() {
   return locations.map((location) => ({
@@ -51,14 +52,14 @@ const reviewHref = `/free-local-seo-review?ref=web-design-${location.slug}`;
   <section class="content">
     <div class="container">
       <article class="article">
-        <p>{location.intro}</p>
+        {splitProse(location.intro).map((para) => <p>{para}</p>)}
 
         {
           location.sections.map((section) => (
             <>
               <h2>{section.heading}</h2>
-              {section.body.map((paragraph) => (
-                <p>{paragraph}</p>
+              {section.body.flatMap((paragraph) => splitProse(paragraph)).map((para) => (
+                <p>{para}</p>
               ))}
             </>
           ))
@@ -86,14 +87,14 @@ const reviewHref = `/free-local-seo-review?ref=web-design-${location.slug}`;
         </ul>
 
         <h2>Web Design Prices In {location.city}, GA</h2>
-        <p>
-          Pricing is the same here as everywhere else. A website redesign is $80 per designed page,
-          so a 5 page site is $400, paid half to start and half at launch. Design revisions are
+        <p>Pricing is the same here as everywhere else. A website redesign is $80 per designed page,
+          so a 5 page site is $400, paid half to start and half at launch.</p>
+        <p>Design revisions are
           unlimited, you get an editor to make changes yourself and one month of unlimited support
-          after launch, and you get your money back if you are not satisfied with the design. Local
+          after launch, and you get your money back if you are not satisfied with the design.</p>
+        <p>Local
           SEO starts at $799 per month with a four month minimum, with a refund if the agreed targets are not met. The
-          <a href="/pricing">pricing page</a> has the full details.
-        </p>
+          <a href="/pricing">pricing page</a> has the full details.</p>
 
         <PaperWebsiteQuote class="paper-in-prose" />
 
@@ -102,10 +103,16 @@ const reviewHref = `/free-local-seo-review?ref=web-design-${location.slug}`;
           Request a free SEO review by sending me your website address and the towns where you
           want to show up in search. Within 3 business days, I&rsquo;ll email you a review that
           shows where your business stands, who&rsquo;s ahead of you and the first three things
-          I&rsquo;d fix. I&rsquo;ll also flag anything on the site itself that&rsquo;s holding you
-          back. There&rsquo;s no obligation. If your site needs a rebuild and you take an SEO
-          plan, the rebuild is included at no extra cost. A website on its own is $80
-          per designed page. <a href={reviewHref}>Request a review</a>, or
+          I&rsquo;d fix.
+        </p>
+        <p>
+          I&rsquo;ll also flag anything on the site itself that&rsquo;s holding you back.
+          There&rsquo;s no obligation. If your site needs a rebuild and you take an SEO plan, the
+          rebuild is included at no extra cost.
+        </p>
+        <p>
+          A website on its own is $80 per designed page.
+          <a href={reviewHref}>Request a review</a>, or
           <a href={business.smsHref}>text {business.phoneDisplay}</a>.
         </p>
 

@@ -191,7 +191,8 @@
 
 .about-text {
   color: var(--soft);
-  font-size: 17.5px;
+  /* 20px, the sitewide prose size. 17.5px here was 77 characters a line. */
+  font-size: 20px;
   line-height: 1.75;
   /* 640px, the sitewide measure. 68ch was 83 characters. */
   max-width: 640px;
@@ -234,7 +235,7 @@
 
 .about-facts dd {
   margin: 0;
-  font-size: 16px;
+  font-size: 17px;
   color: var(--text);
   line-height: 1.5;
 }
