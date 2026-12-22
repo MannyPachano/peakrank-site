@@ -199,6 +199,21 @@
     border-left: 1px solid var(--hair);
   }
 
+  /* A grid item will not shrink below its content without this. */
+  .prose-main {
+    min-width: 0;
+  }
+
+  /*
+   * A blog post's shell is 780px, which was room for one column and no more.
+   * With the menu beside it that has to hold 640 + 56 + 220, the same total
+   * the service pages give it. Only when the menu is actually there: a post
+   * with fewer than three headings never gets one and keeps its own width.
+   */
+  .post-wrap.article-shell {
+    max-width: 916px;
+  }
+
   .prose-menu-title {
     font-size: 12px;
     font-weight: 700;

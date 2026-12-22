@@ -75,6 +75,28 @@
     }
 
     nav.appendChild(list);
+
+    /*
+     * Put everything that was already in the shell into one wrapper, so the
+     * two-column grid below always has exactly two children: the reading
+     * column and the menu.
+     *
+     * Without this the grid lays the shell's children out in source order, and
+     * a shell with more than one of them puts the wrong thing in the 220px
+     * menu column. On a blog post, whose shell holds a title block as well as
+     * the article, that is what happened: the title took the reading column
+     * and the article itself was laid out 220px wide, which is about 24
+     * characters a line. The menu then landed on the row below, full width,
+     * where it could not stick to anything.
+     *
+     * Wrapping also gives the menu a grid area as tall as the whole article,
+     * which is the distance it needs to travel while sticking.
+     */
+    var main = document.createElement("div");
+    main.className = "prose-main";
+    while (shell.firstChild) main.appendChild(shell.firstChild);
+    shell.appendChild(main);
+
     shell.classList.add("article-shell");
     shell.appendChild(nav);
     built = true;
