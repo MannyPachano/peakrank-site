@@ -30,6 +30,15 @@ const planTotal = planPages * 80;
 const otherTrades = trades.filter((other) => other.slug !== trade.slug);
 /** "An Electrician Website", "An HVAC Website", "A Plumbing Website". */
 const siteArticle = /^(?:[AEIOU]|HVAC)/.test(trade.siteHeading) ? "An" : "A";
+
+/**
+ * 037: the subtitle reads as soft text with only the price in orange, so the
+ * line stays legible over the day sky. The text comes from trades.ts, which is
+ * ours, and only a $00 token is wrapped, so nothing else can be injected.
+ */
+function priceHighlighted(text: string) {
+  return text.replace(/\$[\d,]+/g, (m) => `<b>${m}</b>`);
+}
 ---
 
 <PeakLayout title={trade.title} description={trade.description} canonicalPath={path}>
@@ -38,7 +47,7 @@ const siteArticle = /^(?:[AEIOU]|HVAC)/.test(trade.siteHeading) ? "An" : "A";
     <div class="page-header-inner">
       <p class="page-header-eyebrow eyebrow">Built for how {trade.label.toLowerCase()} get found</p>
       <h1>{trade.h1}</h1>
-      <p class="subtitle">{trade.subtitle}</p>
+      <p class="subtitle" set:html={priceHighlighted(trade.subtitle)}></p>
       <p>
         Unlimited design changes, and your money back if you're not 100% happy with the design.
       </p>

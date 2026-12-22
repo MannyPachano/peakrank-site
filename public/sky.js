@@ -23,10 +23,21 @@
 (function () {
   var host = document.querySelector(".page-header .stars, .hero .stars, .stars");
   if (!host) return;
-  host.innerHTML =
-    '<canvas id="pr-sky" aria-hidden="true"></canvas>' +
-    '<p class="sky-note" id="pr-sky-note" role="status"></p>';
+  host.innerHTML = '<canvas id="pr-sky" aria-hidden="true"></canvas>';
   host.classList.add("stars--live");
+
+  /*
+   * The note goes on the hero itself, not inside .stars. .stars is absolutely
+   * positioned over the whole hero, so a child of it can only ever sit on top
+   * of the copy. As the hero's own last child the note can be absolute in the
+   * bottom corner on a wide screen and static, under everything, on a phone.
+   */
+  var heroEl = host.closest(".page-header, .hero") || host.parentElement;
+  var noteEl = document.createElement("p");
+  noteEl.className = "sky-note";
+  noteEl.id = "pr-sky-note";
+  noteEl.setAttribute("role", "status");
+  heroEl.appendChild(noteEl);
   document.documentElement.classList.add("sky-on");
 
   /* One line for anyone who opens the console. */
