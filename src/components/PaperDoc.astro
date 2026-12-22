@@ -1,0 +1,26 @@
+---
+/*
+ * A paper illustration: a printed page lying on the dark background with two
+ * sheets behind it. Mail 038 introduced it on the free review page; 039 uses
+ * it across the site.
+ *
+ * The paper is a picture, not a document. Everything inside it is decoration
+ * for the eye, so the wrapper carries role="img" and one label that says what
+ * it shows, and screen readers skip the contents. Whatever the paper says must
+ * also be in the page's own text: never put a fact here and nowhere else.
+ */
+interface Props {
+  /** What the picture shows, in a sentence. Read in place of the contents. */
+  label: string;
+  /** Extra class on the wrapper, for per-placement spacing. */
+  class?: string;
+}
+
+const { label, class: extra = "" } = Astro.props;
+---
+
+<div class:list={["paperwrap", extra]} role="img" aria-label={label}>
+  <div class="paper back2" aria-hidden="true"></div>
+  <div class="paper back1" aria-hidden="true"></div>
+  <article class="paper doc"><slot /></article>
+</div>

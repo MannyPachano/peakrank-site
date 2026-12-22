@@ -1,0 +1,266 @@
+/*
+ * The paper illustrations (mail 038, extended sitewide by 039).
+ *
+ * A printed report page lying on the dark background, with two sheets behind
+ * it so it reads as a stack. Everything inside is drawn: there is no image
+ * file and no photograph, so it stays sharp at any size and costs no request.
+ *
+ * Every rule here is scoped under .paperwrap on purpose. The design these come
+ * from uses short, generic class names (.doc, .note, .arrow, .pack), and this
+ * stylesheet is inlined into every page that uses a paper. Scoping keeps those
+ * names from ever meeting markup elsewhere on the site.
+ */
+
+/*
+ * Caveat, for the handwritten notes only. Subset here to the Latin characters
+ * the site can actually print, with kerning kept and the contextual alternates
+ * dropped: those give the font its varied repeated letters and cost 22KB of
+ * the 38KB, which is not a trade worth making for six short notes.
+ */
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/caveat-600-subset.woff2") format("woff2");
+}
+
+.paperwrap {
+  position: relative;
+  padding: 18px 10px 10px 18px;
+}
+
+.paperwrap .paper {
+  background: #fbfaf6;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 30px 60px -20px rgba(0, 0, 0, 0.7),
+    0 6px 14px -6px rgba(0, 0, 0, 0.4);
+}
+
+.paperwrap .back1,
+.paperwrap .back2 {
+  position: absolute;
+  inset: 18px 10px 10px 18px;
+}
+
+.paperwrap .back1 {
+  transform: rotate(-2.2deg) translate(-8px, 6px);
+  background: #f1efe8;
+}
+
+.paperwrap .back2 {
+  transform: rotate(1.8deg) translate(10px, 10px);
+  background: #e9e6dd;
+}
+
+.paperwrap .doc {
+  position: relative;
+  padding: 28px 30px 30px;
+  color: #1c2633;
+  transform: rotate(-0.6deg);
+  font-family: Roboto, "Roboto Fallback", system-ui, sans-serif;
+}
+
+.paperwrap .dhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #1c2633;
+}
+
+.paperwrap .dk {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7482;
+  font-weight: 700;
+}
+
+.paperwrap .dhead h3 {
+  font: 800 24px "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
+  color: #0b1a2f;
+  margin: 4px 0 0;
+}
+
+.paperwrap .dmeta {
+  font-size: 12.5px;
+  color: #6b7482;
+  text-align: right;
+  line-height: 1.5;
+}
+
+.paperwrap .dsec {
+  font: 700 13.5px Roboto, "Roboto Fallback", system-ui, sans-serif;
+  color: #0b1a2f;
+  margin: 18px 0 10px;
+}
+
+.paperwrap .dmap {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #dcdcd2;
+  height: 150px;
+}
+
+.paperwrap .dmap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.paperwrap .dmap .you {
+  position: absolute;
+  right: 20px;
+  bottom: 8px;
+  font: 700 11px Roboto, "Roboto Fallback", system-ui, sans-serif;
+  color: #c2511f;
+  background: #fff;
+  padding: 2px 7px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.paperwrap .pack {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 14.5px;
+}
+
+.paperwrap .pack li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #d6d3c8;
+  color: #3a4352;
+}
+
+.paperwrap .pack b {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #3d6fb6;
+  color: #fff;
+  font-size: 12px;
+}
+
+.paperwrap .pack li.me {
+  color: #0b1a2f;
+  font-weight: 700;
+}
+
+.paperwrap .pack li.me b {
+  /*
+   * Darker than the brand orange. This circle carries a white numeral at 12px,
+   * and the orange used everywhere else on the site only reaches 4.18:1 behind
+   * white, under the 4.5:1 that small text needs.
+   */
+  background: #c04c1b;
+}
+
+.paperwrap .pack .nm {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: #6b7482;
+}
+
+.paperwrap .pack li.me span {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 12.5px;
+  color: #a8441c;
+}
+
+.paperwrap .fixes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14.5px;
+  color: #1c2633;
+}
+
+.paperwrap .fixes li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 7px 0;
+}
+
+.paperwrap .fixes i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.8px solid #1c2633;
+  border-radius: 3px;
+  margin-top: 2px;
+}
+
+.paperwrap .fixwrap {
+  position: relative;
+}
+
+/*
+ * The handwritten note and its arrow sit above the list they point at, in the
+ * gap under the section label. They are decoration over the paper, so they are
+ * placed rather than laid out, and the media rule below keeps them clear of
+ * the text on a phone.
+ */
+.paperwrap .note {
+  position: absolute;
+  right: 0;
+  top: -40px;
+  font: 600 24px "Caveat", "Bradley Hand", cursive;
+  /*
+   * Darker than the brand orange. Caveat at 600 is not bold enough to count as
+   * large text, so this needs the full 4.5:1 against the paper even at 21px;
+   * the lighter orange reached 4.47 and failed the audit.
+   */
+  color: #bf4e1c;
+  transform: rotate(-5deg);
+}
+
+.paperwrap .arrow {
+  position: absolute;
+  right: 92px;
+  top: -26px;
+  width: 46px;
+  height: 32px;
+}
+
+@media (max-width: 600px) {
+  /*
+   * No tilt on a phone: at this width the rotation costs more room than it
+   * buys, and a tilted page against a narrow column reads as a mistake.
+   */
+  .paperwrap .doc {
+    padding: 22px 18px;
+    transform: none;
+  }
+
+  .paperwrap .dmap {
+    height: 112px;
+  }
+
+  .paperwrap .note {
+    font-size: 21px;
+    top: -36px;
+  }
+
+  .paperwrap .arrow {
+    right: 80px;
+    width: 38px;
+  }
+
+  .paperwrap .pack li.me span {
+    display: none;
+  }
+}

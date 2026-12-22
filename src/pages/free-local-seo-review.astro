@@ -6,6 +6,9 @@ import "../styles/peak-funnel.css";
 /* .fr-field for the form fields, .faq-item for the accordion. */
 import "../styles/peak-home.css";
 import "../styles/peak-pricing-page.css";
+/* 038: the drawn paper report in "What The Review Looks Like When It Reaches You". */
+import PaperDoc from "../components/PaperDoc.astro";
+import "../styles/peak-paper.css";
 
 /**
  * The local SEO review request page, and since December 2026 the only free
@@ -81,10 +84,16 @@ const proof = {
  * under it. It is here so a reader can see what arrives rather than only read
  * a description of it.
  */
-const sample = [
-  { search: "plumber marietta ga", map: "#6", mapTone: "mid", web: "#3", webTone: "good" },
-  { search: "plumber kennesaw ga", map: "Not top 20", mapTone: "bad", web: "#11", webTone: "mid" },
-  { search: "water heater repair marietta", map: "#2", mapTone: "good", web: "Not top 20", webTone: "bad" },
+/*
+ * The map pack on the sample page. Placeholder names only: a real Marietta
+ * plumber could otherwise be shown sitting above a made-up competitor, which
+ * would be a claim about a real business that I have not checked.
+ */
+const samplePack = [
+  { rank: 1, name: "Competitor 1", note: "named in your review" },
+  { rank: 2, name: "Competitor 2" },
+  { rank: 3, name: "Competitor 3" },
+  { rank: 6, name: "Smith Plumbing", note: "not in the top 3", me: true },
 ];
 
 const sampleFixes = [
@@ -261,48 +270,78 @@ const faqSchema = JSON.stringify({
       </div>
 
       <div>
-        <div class="card fn-report">
-          <div class="fn-rtop">
-            <b>Smith Plumbing</b>
-            <span>Local SEO review</span>
-          </div>
-          <div class="fn-rbody">
-            <table class="fn-rt">
-              <thead>
-                <tr>
-                  <th>Search</th>
-                  <th>Google Maps</th>
-                  <th>Regular results</th>
-                </tr>
-              </thead>
-              <tbody>
-                {
-                  sample.map((row) => (
-                    <tr>
-                      <td>{row.search}</td>
-                      <td>
-                        <span class={`fn-pos fn-pos--${row.mapTone}`}>{row.map}</span>
-                      </td>
-                      <td>
-                        <span class={`fn-pos fn-pos--${row.webTone}`}>{row.web}</span>
-                      </td>
-                    </tr>
-                  ))
-                }
-              </tbody>
-            </table>
+        <PaperDoc
+          label="A sample page of the review: the business name and town at the top, a map of the search results with the business sitting sixth, the three competitors above it, and the first three fixes to make."
+          class="fn-paper"
+        >
+          <header class="dhead">
+            <div><span class="dk">Local SEO review</span><h3>Smith Plumbing</h3></div>
+            <div class="dmeta">Page 1 of 3<br />Marietta, GA</div>
+          </header>
 
-            <p class="fn-rlabel">The 3 fixes I would make first</p>
+          <p class="dsec">Google Maps for &ldquo;plumber marietta ga&rdquo;</p>
+          <div class="dmap">
+            {/* preserveAspectRatio keeps the right edge in view at every width, so
+                the orange pin, which is the point of the picture, is never cropped. */}
+            <svg viewBox="0 0 520 190" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+              <rect width="520" height="190" fill="#eef1ea"></rect>
+              <path d="M0 120 C120 100 220 150 520 110" stroke="#cfe0f2" stroke-width="16" fill="none"></path>
+              <g stroke="#ffffff" stroke-width="9" fill="none">
+                <path d="M-10 60 L530 40"></path>
+                <path d="M90 -10 L130 200"></path>
+                <path d="M300 -10 L280 200"></path>
+                <path d="M-10 160 L530 175"></path>
+                <path d="M420 -10 L460 200"></path>
+              </g>
+              <g stroke="#f4d58a" stroke-width="5" fill="none"><path d="M200 -10 L215 200"></path></g>
+              <rect x="330" y="72" width="60" height="30" rx="4" fill="#dbe8d2"></rect>
+              <rect x="30" y="80" width="44" height="26" rx="4" fill="#dbe8d2"></rect>
+              <g font-family="Roboto, sans-serif" font-weight="700" font-size="13" text-anchor="middle">
+                <g transform="translate(160 70)">
+                  <path d="M0 0c-9-14-16-20-16-29a16 16 0 0 1 32 0c0 9-7 15-16 29z" fill="#3d6fb6"></path>
+                  <text y="-24" fill="#fff">1</text>
+                </g>
+                <g transform="translate(250 92)">
+                  <path d="M0 0c-9-14-16-20-16-29a16 16 0 0 1 32 0c0 9-7 15-16 29z" fill="#3d6fb6"></path>
+                  <text y="-24" fill="#fff">2</text>
+                </g>
+                <g transform="translate(355 62)">
+                  <path d="M0 0c-9-14-16-20-16-29a16 16 0 0 1 32 0c0 9-7 15-16 29z" fill="#3d6fb6"></path>
+                  <text y="-24" fill="#fff">3</text>
+                </g>
+                <g transform="translate(445 150)">
+                  <path d="M0 0c-9-14-16-20-16-29a16 16 0 0 1 32 0c0 9-7 15-16 29z" fill="#c04c1b"></path>
+                  <text y="-24" fill="#fff">6</text>
+                </g>
+              </g>
+            </svg>
+            <span class="you">You</span>
+          </div>
+
+          <ol class="pack">
             {
-              sampleFixes.map((fix, i) => (
-                <div class="fn-fix">
-                  <b>{i + 1}</b>
-                  {fix}
-                </div>
+              samplePack.map((row) => (
+                <li class={row.me ? "me" : undefined}>
+                  <b>{row.rank}</b>
+                  {row.name}
+                  {row.note && <span class={row.me ? undefined : "nm"}>{row.note}</span>}
+                </li>
               ))
             }
+          </ol>
+
+          <p class="dsec">Fix these first</p>
+          <div class="fixwrap">
+            <ol class="fixes">
+              {sampleFixes.map((fix) => (<li><i></i>{fix}</li>))}
+            </ol>
+            <span class="note">start here</span>
+            <svg class="arrow" viewBox="0 0 60 40" aria-hidden="true">
+              <path d="M56 6 C40 4 22 12 12 30" fill="none" stroke="#bf4e1c" stroke-width="2.4" stroke-linecap="round"></path>
+              <path d="M6 20 L11 32 L22 27" fill="none" stroke="#bf4e1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
           </div>
-        </div>
+        </PaperDoc>
         <p class="fn-samplenote">Sample with made-up business and numbers, to show the layout.</p>
       </div>
     </div>
