@@ -589,14 +589,11 @@ body.nav-open {
   padding: 0 1.5rem;
 }
 
+/* 034: the page eyebrow is the shared pill now. Only its spacing is its own,
+   and the uppercase letter-spacing is gone, since the pill carries the words
+   as a sentence rather than a label. */
 .page-header-eyebrow {
-  display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 1rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  margin-bottom: 1.4rem;
 }
 
 .page-header h1 {
@@ -1497,4 +1494,29 @@ footer ul a:hover {
 .footer-column li.crow a {
   text-decoration: none;
   font-weight: 500;
+}
+
+/* ---------------------------------------------------------------------------
+   034 section rhythm. Backgrounds already alternate navy 900 and 950 through
+   --bg and --bg-deep; this is the hairline between them. The hero is excluded,
+   since the nav already draws a line under itself.
+   --------------------------------------------------------------------------- */
+.content,
+.before-after,
+.testimonials,
+.prose-band,
+.services,
+.steps,
+.monthly,
+.free-review,
+.results,
+.featured-posts,
+.final-cta {
+  border-top: 1px solid var(--hair);
+}
+
+/* A section that follows one with the same line would draw two. */
+.content + .content,
+.prose-band + .prose-band {
+  border-top: 0;
 }

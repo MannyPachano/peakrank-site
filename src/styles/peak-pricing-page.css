@@ -103,11 +103,18 @@
   margin: 0 auto;
 }
 
+/* 034: a hairline divider between questions rather than a stack of boxes, so a
+   long FAQ reads as one list. */
 .faq-item {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--bg-card);
-  margin-bottom: 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--hair);
+  border-radius: 0;
+  background: none;
+  margin-bottom: 0;
+}
+
+.faq-item:first-of-type {
+  border-top: 1px solid var(--hair);
 }
 
 .faq-item summary {
@@ -115,7 +122,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.25rem 1.5rem;
+  padding: 1.35rem 0.25rem;
   cursor: pointer;
   list-style: none;
 }
@@ -125,19 +132,20 @@
   display: none;
 }
 
+/* A chevron that rotates a quarter turn, matching the calculator's. */
 .faq-item summary::after {
   content: "";
   flex-shrink: 0;
-  width: 10px;
-  height: 10px;
-  border-right: 2px solid var(--accent);
-  border-bottom: 2px solid var(--accent);
-  transform: rotate(45deg) translate(-2px, -2px);
+  width: 9px;
+  height: 9px;
+  border-right: 2.4px solid var(--accent);
+  border-bottom: 2.4px solid var(--accent);
+  transform: rotate(-45deg);
   transition: transform 0.2s;
 }
 
 .faq-item[open] summary::after {
-  transform: rotate(-135deg) translate(-2px, -2px);
+  transform: rotate(45deg);
 }
 
 .faq-item summary h3 {
@@ -155,9 +163,9 @@
 
 .faq-item > p {
   margin: 0;
-  padding: 0 1.5rem 1.4rem;
-  color: var(--text-body);
-  line-height: 1.65;
+  padding: 0 2.5rem 1.5rem 0.25rem;
+  color: var(--soft);
+  line-height: 1.7;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -191,10 +199,12 @@
   padding: 3.5rem 0 1rem;
 }
 
+/* 28rem, not 24: at 24 the price row wrapped, stacking "a month" above the
+   four month total and making the panel look cramped beside the copy. */
 .pricing-calc-inner {
   display: grid;
-  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+  gap: 3rem;
   align-items: start;
 }
 

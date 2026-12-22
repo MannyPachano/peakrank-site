@@ -191,11 +191,18 @@
   margin: 2.2rem 0 0.9rem;
 }
 
+/* 034: 18px soft, and the reading column capped at 70 characters, which is
+   narrower than the 780px shell the headings and images still use. */
 .post-article p {
-  font-size: 1.08rem;
-  color: var(--text-body);
+  font-size: 18px;
+  color: var(--soft);
   line-height: 1.8;
   margin-bottom: 1.3rem;
+  max-width: 70ch;
+}
+
+.post-article li {
+  max-width: 70ch;
 }
 
 .post-article p a {
@@ -334,21 +341,25 @@
 }
 
 /* Comparison table (blog) */
+/* 034: the table sits in a glass card, with hairline rows, a soft header row
+   and tabular numbers. */
 .post-compare-wrap {
   border-collapse: collapse;
   margin: 2.5rem 0;
   width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid var(--hair2);
+  border-radius: var(--r-lg);
   overflow: hidden;
-  background: var(--bg-card);
+  background: linear-gradient(180deg, rgba(24, 44, 78, 0.88), rgba(10, 22, 42, 0.94));
+  box-shadow: var(--shadow-card);
+  font-variant-numeric: tabular-nums;
 }
 
 .post-compare-head {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr 1fr;
-  background: var(--bg-deep);
-  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--hair2);
 }
 
 .post-compare-head > * {
