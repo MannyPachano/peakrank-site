@@ -197,6 +197,17 @@
     max-height: calc(100vh - 140px);
     overflow-y: auto;
     padding-left: 22px;
+    /*
+     * This is a <nav>, and peak-shared.css styles the site header as plain
+     * nav: without these it shared the header's z-index and, coming later in
+     * the page, slid over it as the article ended. It also wore the header's
+     * tint and bottom line.
+     */
+    z-index: 1;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: 0;
   }
 
   /* A grid item will not shrink below its content without this. */
