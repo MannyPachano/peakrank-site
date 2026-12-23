@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import ues from "../assets/work/ues-after.png";
 
 /**
- * The Universal Environmental Services results block, rebuilt for mail 036.
+ * The Universal Environmental Services case study block (mail 043).
  *
  * A component rather than part of a raw partial because it carries an Astro
  * <Image>, which a raw partial cannot hold.
@@ -13,10 +13,19 @@ import ues from "../assets/work/ues-after.png";
  * SEO result anywhere. TimeClick stays on the design pages as a design and
  * front-end project, through data/projects.ts.
  *
- * Every number comes from a source Manny holds. The bars are drawn against a
- * fixed 0 to 500 scale with gridlines every 100, so the reader can see what the
- * lengths mean rather than only that one is longer. 299 and 450 are therefore
- * 59.8% and 90% of the track, not 66% and 100% of each other.
+ * Every number here comes from a source Manny holds, checked on December 23,
+ * 2026: Google Search Console for the visits, Google Analytics for the form
+ * messages.
+ *
+ * The figures this block showed until then were wrong and are gone. There was
+ * no lead tracking in July 2026, so no July lead count could have been real;
+ * 299 was September, and November was 378. The site also claimed 53 location
+ * pages, which were never built: the site has one locations page and a page
+ * for each of the 28 states.
+ *
+ * The bars are drawn against a fixed 0 to 1,500 scale with a gridline every
+ * 300, so the reader can see what the lengths mean rather than only that one is
+ * longer. July is 46.2% of the track, not 48% of November.
  */
 interface Props {
   /** Kept so existing callers can pass only="ues". There is one block either way. */
@@ -29,13 +38,31 @@ interface Props {
 const { headingLevel = 2 } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 
-/** The axis. Both bars are a percentage of this, never of each other. */
-const SCALE = 500;
+/** The axis. Every bar is a percentage of this, never of another bar. */
+const SCALE = 1500;
 const bars = [
-  { label: "July", year: "2026", display: "299", value: 299, cls: "rblock-fill--july" },
-  { label: "November", year: "2026", display: "450+", value: 450, cls: "rblock-fill--nov" },
+  { label: "July", value: 693, cls: "rblock-fill--base" },
+  { label: "August", value: 689, cls: "rblock-fill--base" },
+  { label: "September", value: 709, cls: "rblock-fill--base" },
+  { label: "October", value: 1338, cls: "rblock-fill--up" },
+  { label: "November", value: 1431, cls: "rblock-fill--up" },
 ];
-const ticks = [0, 100, 200, 300, 400, 500];
+const ticks = [0, 300, 600, 900, 1200, 1500];
+const n = (v: number) => v.toLocaleString("en-US");
+
+/*
+ * Said in full in the label, because a screen reader is given this instead of
+ * the bars, not as well as them.
+ */
+const said = bars.map((b) => `${n(b.value)} in ${b.label}`);
+const chartLabel =
+  "Visits a month from Google searches without the company name: " +
+  /*
+   * Built by hand rather than with a regular expression on the joined string:
+   * the figures carry thousands commas of their own, so a pattern looking for
+   * the last comma finds the one inside 1,431.
+   */
+  `${said.slice(0, -1).join(", ")} and ${said[said.length - 1]} 2026.`;
 
 const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
 ---
@@ -43,38 +70,31 @@ const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
 <div class="rblock">
   <div class="rblock-head">
     <div>
-      <span class="rblock-who">Universal Environmental Services</span>
-      <Heading class="rblock-h">Monthly Leads Grew From 299 To Over 450</Heading>
+      <span class="rblock-who">Universal Environmental Services case study</span>
+      <Heading class="rblock-h">How A 53 Location Company Got More Website Leads</Heading>
     </div>
     <p class="rblock-body">
-      I handle SEO, design and development for this used oil recycler&rsquo;s 53 locations across
-      28 states. I rebuilt the site and gave each location its own page.
+      Universal Environmental Services collects used oil at 53 locations in 28 states. I started
+      in July 2026. I rebuilt the website, built a page for each state, corrected the Google
+      listings and contacted other websites for links.
     </p>
   </div>
 
   <div class="rblock-card card">
     <div class="rblock-num">
-      <span class="rblock-k">Leads in November 2026</span>
-      <div class="rblock-n">450<sup>+</sup></div>
-      <span class="rblock-delta">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-        Over 50% more than July
-      </span>
-      <p class="rblock-from">Up from 299 leads in July 2026</p>
+      <span class="rblock-k">Form messages, November 22 to December 21, 2026</span>
+      <div class="rblock-n">160</div>
+      <p class="rblock-from">
+        Up from 85 in September 2026, the first full month they were counted.
+      </p>
     </div>
 
     <div class="rblock-graph">
       <div class="rblock-gt">
-        <span>Leads a month from calls, emails and website forms</span>
-        <span>All locations</span>
+        <span>Visits a month from Google searches that didn&rsquo;t include the company name</span>
       </div>
 
-      <div
-        class="rblock-rows is-pre"
-        data-rblock-bars
-        role="img"
-        aria-label="Leads a month: 299 in July 2026, over 450 in November 2026."
-      >
+      <div class="rblock-rows is-pre" data-rblock-bars role="img" aria-label={chartLabel}>
         <div class="rblock-grid" aria-hidden="true">
           {ticks.map(() => <i />)}
         </div>
@@ -84,11 +104,14 @@ const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
             <div class="rblock-row">
               <span class="rblock-m">
                 {b.label}
-                <small>{b.year}</small>
+                <small>2026</small>
               </span>
               <div class="rblock-track">
-                <div class={`rblock-fill ${b.cls}`} style={`width: ${(b.value / SCALE) * 100}%`}>
-                  {b.display}
+                <div
+                  class={`rblock-fill ${b.cls}`}
+                  style={`width: ${((b.value / SCALE) * 100).toFixed(1)}%`}
+                >
+                  {n(b.value)}
                 </div>
               </div>
             </div>
@@ -97,25 +120,25 @@ const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
 
         <div class="rblock-axis" aria-hidden="true">
           <span></span>
-          <div>{ticks.map((t) => <span>{t}</span>)}</div>
+          <div>{ticks.map((t) => <span>{n(t)}</span>)}</div>
         </div>
       </div>
 
       <p class="rblock-gnote">
-        The month I started (July 2026) against the latest full month (November 2026).
+        Sources: Google Search Console for visits, Google Analytics for form messages.
       </p>
     </div>
   </div>
 
   <div class="rblock-below">
     <div>
-      <ul class="rblock-stats">
-        <li><b>53</b><span>location pages built</span></li>
-        <li><b>35,000 to 110,000</b><span>monthly Google search impressions</span></li>
-      </ul>
+      <p class="rblock-body">
+        Visitors now see which services are offered, find their nearest location and request a
+        pickup online.
+      </p>
       <p class="rblock-link">
         <a class="ghost" href={link} target="_blank" rel="noopener">
-          Read the Universal Environmental Services case study
+          Read the full case study
           <span class="sr-only"> (opens in a new tab)</span>
         </a>
       </p>
@@ -123,7 +146,7 @@ const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
 
     <figure class="rblock-shot">
       <div class="work-shot-frame">
-        <div class="work-shot-bar" data-url="universalenvironmental.com" aria-hidden="true"></div>
+        <div class="work-shot-bar" data-url="universalenvironmentalservices.com" aria-hidden="true"></div>
         <Image
           src={ues}
           alt="Homepage of Universal Environmental Services, rebuilt by Manny Pachano"
@@ -137,7 +160,9 @@ const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
           class="work-shot-img"
         />
       </div>
-      <figcaption class="rblock-cap">The Universal Environmental Services website I rebuilt</figcaption>
+      <figcaption class="rblock-cap">
+        The Universal Environmental Services homepage after the rebuild
+      </figcaption>
     </figure>
   </div>
 </div>
