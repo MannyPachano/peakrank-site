@@ -345,7 +345,8 @@
 }
 
 .paperwrap .dt th.n {
-  padding-right: 0;
+  /* Room on the left, or START and TARGET touch on a narrow paper. */
+  padding: 0 8px 8px 12px;
 }
 
 .paperwrap .dt tr.tot td {
@@ -449,6 +450,8 @@
   width: 100%;
   height: 96px;
   margin: 6px 0 4px;
+  /* The last dot sits on the edge of the drawing. */
+  overflow: visible;
 }
 
 .paperwrap .sparkx {
@@ -682,7 +685,10 @@
 .paper-note {
   font-size: 15px;
   color: var(--mute);
-  margin-top: 12px;
+  /* Clear of the tilted sheets behind the paper, and above their shadow. */
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
   max-width: 48ch;
 }
 

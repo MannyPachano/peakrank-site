@@ -8,17 +8,18 @@
 import PaperDoc from "../PaperDoc.astro";
 import PaperBits from "./PaperBits.astro";
 
+/* The axis line is 0 at y 84, and 81 calls is 62 units above it. */
 const calls = [
-  { month: "Aug", n: 20, x: 14, y: 70 },
-  { month: "Sep", n: 24, x: 105, y: 58 },
-  { month: "Oct", n: 27, x: 196, y: 47 },
-  { month: "Nov", n: 31, x: 287, y: 34 },
+  { month: "Aug", n: 40, x: 14, y: 53 },
+  { month: "Sep", n: 52, x: 105, y: 44 },
+  { month: "Oct", n: 66, x: 196, y: 33 },
+  { month: "Nov", n: 81, x: 287, y: 22 },
 ];
 const rows = [
-  ["Calls and form messages", 38, 44],
-  ["Visits from search", 410, 465],
-  ["Searches on page one", 9, 13],
-  ["New links earned", 1, 2],
+  ["Calls and form messages", 88, 109],
+  ["Visits from search", 610, 840],
+  ["Searches on page one", 14, 22],
+  ["New links earned", 3, 5],
 ];
 const work = [
   "Published the Kennesaw service page",
@@ -28,7 +29,7 @@ const work = [
 ---
 
 <div class="paper-block paper-small">
-  <PaperDoc label="A sample one-page monthly report for a made-up plumbing company: a chart of calls from its Google listing rising from 20 in August to 31 in November, a table comparing October with November, and a list of the work finished that month.">
+  <PaperDoc label="A sample one-page monthly report for a made-up plumbing company: a chart of calls from its Google listing rising from 40 in August to 81 in November, a table comparing October with November, and a list of the work finished that month.">
     <header class="dhead">
       <div><span class="dk">Sample monthly report</span><p class="dtitle">Smith Plumbing</p></div>
       <div class="dmeta">November 2026<br />Month 3 of 4</div>
