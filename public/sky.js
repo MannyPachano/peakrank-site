@@ -17,6 +17,9 @@
  * editing. Where there is no .stars element nothing happens and the hero keeps
  * its plain background.
  *
+ * Clouds fade out as they drift behind the hero's words, and the sun dims
+ * there, so white text never sits on white (045).
+ *
  * prefers-reduced-motion draws one still frame and no easter eggs, which the
  * ported logic honours through its `reduce` flag.
  */
@@ -112,11 +115,39 @@
     g.globalCompositeOperation = 'source-atop'; g.fillStyle = sh; g.fillRect(0, 0, w, h);
     return cv;
   }
+  /*
+   * Where the hero's words are, in canvas pixels. Each block is measured by its
+   * text rather than its box, so the empty half of a wide heading stays sky.
+   */
+  let words = [], shade = null;
+  function readWords() {
+    const o = c.getBoundingClientRect(), r = document.createRange();
+    words = []; shade = null;
+    if (!heroEl) return;
+    heroEl.querySelectorAll('h1, p:not(.sky-note), li, .ghost').forEach(el => {
+      if (el.closest('.card')) return;
+      r.selectNodeContents(el); const b = r.getBoundingClientRect();
+      if (b.width && b.height) words.push([b.left - o.left, b.top - o.top, b.right - o.left, b.bottom - o.top]);
+    });
+    /* A soft dark shape under the words, drawn once at an eighth of the size.
+       Only the shadow lands on it: the rectangles themselves are off its edge. */
+    if (!words.length || !W || !H) return;
+    shade = document.createElement('canvas'); shade.width = Math.ceil(W / 8); shade.height = Math.ceil(H / 8);
+    const g = shade.getContext('2d'); g.shadowColor = 'rgb(6,15,31)'; g.shadowBlur = 14; g.shadowOffsetX = 5000;
+    for (const w of words) g.fillRect(w[0] / 8 - 4 - 5000, w[1] / 8 - 4, (w[2] - w[0]) / 8 + 8, (w[3] - w[1]) / 8 + 8);
+  }
+  /* 0 where a shape touches the words, 1 once it is `soft` pixels clear. */
+  function clearOf(l, tp, rt, b, soft) {
+    let d = soft;
+    for (const w of words) d = Math.min(d, Math.hypot(Math.max(w[0] - rt, l - w[2], 0), Math.max(w[1] - b, tp - w[3], 0)));
+    return smooth(0, soft, d);
+  }
   function newWind(init) { return {x: init ? rnd(-W, W) : rnd(-W * .6, -100), y: rnd(H * .08, H * .7), len: rnd(120, 320), sp: rnd(18, 40), a: rnd(.04, .09), amp: rnd(6, 18), ph: rnd(0, TAU)}; }
   function resize() {
     const d = Math.min(devicePixelRatio || 1, 2);
     W = c.clientWidth; H = c.clientHeight;
     c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+    readWords();
     stars = Array.from({length: Math.round(W * H / 2600)}, () => ({x: rnd(0, W), y: rnd(0, H * .78), r: Math.random() < .08 ? rnd(1.1, 1.8) : rnd(.3, 1), a: rnd(.35, 1), sp: rnd(.4, 1.6), ph: rnd(0, TAU), warm: Math.random() < .15}));
     wind = Array.from({length: 12}, () => newWind(true));
     clouds = Array.from({length: Math.max(4, Math.round(W / 260))}, () => ({img: makeCloud(), x: rnd(-200, W), y: rnd(H * .06, H * .34), s: rnd(.55, 1.15), sp: rnd(6, 14)}));
@@ -324,7 +355,8 @@
         cg.addColorStop(0, `rgba(235,240,255,${.9 * eclDark})`); cg.addColorStop(.25, `rgba(200,215,255,${.3 * eclDark})`); cg.addColorStop(1, 'rgba(200,215,255,0)');
         x.fillStyle = cg; x.beginPath(); x.arc(sx, sy, sr * 3.2, 0, TAU); x.fill();
       }
-      x.fillStyle = rgb(col); x.beginPath(); x.arc(sx, sy, sr, 0, TAU); x.fill();
+      x.globalAlpha = eggs.solar ? 1 : .25 + .75 * clearOf(sx - sr, sy - sr, sx + sr, sy + sr, 40);
+      x.fillStyle = rgb(col); x.beginPath(); x.arc(sx, sy, sr, 0, TAU); x.fill(); x.globalAlpha = 1;
       if (eggs.solar) { const off = (eclP - .5) * 5.2 * sr; x.fillStyle = rgb(lerpC(top, [8, 12, 22], .75)); x.beginPath(); x.arc(sx + off, sy - off * .12, sr * 1.03, 0, TAU); x.fill(); }
     }
 
@@ -335,7 +367,7 @@
       const mx = W * (.5 + .44 * sun.nq), my = H * (.42 - .3 * Math.sin(Math.PI * sun.nq)), mr = clamp(Math.min(W, H) * .026, 14, 26);
       moonPos = {x: mx, y: my, r: mr};
       let ecl = 0; if (eggs.lunar) { const p = (t - eggs.lunar.t0) / 16; if (p >= 1) stop('lunar'); else ecl = smooth(0, .3, p) * (1 - smooth(.7, 1, p)); }
-      x.globalAlpha = ma;
+      x.globalAlpha = ma * (eggs.lunar ? 1 : .15 + .85 * clearOf(mx - mr, my - mr, mx + mr, my + mr, 40));
       rg = x.createRadialGradient(mx, my, mr * .8, mx, my, mr * 4.5);
       rg.addColorStop(0, ecl > .05 ? `rgba(190,80,45,${.12 + .1 * ecl})` : 'rgba(232,238,247,.12)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = rg; x.fillRect(mx - mr * 5, my - mr * 5, mr * 10, mr * 10);
@@ -390,7 +422,11 @@
     // clouds
     for (const cl of clouds) {
       cl.x += (cl.sp + gust * 6) * dt; if (cl.x > W + 40) { cl.x = -cl.img.width * cl.s - rnd(20, 200); cl.y = rnd(H * .06, H * .34); }
-      x.globalAlpha = light > .4 ? .2 + .55 * light : .12;
+      /* The drawn cloud starts a little inside its image. */
+      const cw = cl.img.width * cl.s, ch = cl.img.height * cl.s;
+      const seen = clearOf(cl.x + cw * .1, cl.y + ch * .1, cl.x + cw * .9, cl.y + ch, 90);
+      if (seen < .01) continue;
+      x.globalAlpha = (light > .4 ? .2 + .55 * light : .12) * seen;
       if (light <= .4) x.filter = 'brightness(0.45)';
       x.drawImage(cl.img, cl.x, cl.y, cl.img.width * cl.s, cl.img.height * cl.s);
       x.filter = 'none';
@@ -455,7 +491,8 @@
     }
 
     // left scrim keeps hero text readable by day
-    if (light > .05) { const sg = x.createLinearGradient(0, 0, W * .7, 0); sg.addColorStop(0, `rgba(6,15,31,${.42 * light})`); sg.addColorStop(1, 'rgba(6,15,31,0)'); x.fillStyle = sg; x.fillRect(0, 0, W * .7, H); }
+    if (light > .05) { const sg = x.createLinearGradient(0, 0, W * .7, 0); sg.addColorStop(0, `rgba(6,15,31,${.42 * light})`); sg.addColorStop(1, 'rgba(6,15,31,0)'); x.fillStyle = sg; x.fillRect(0, 0, W * .7, H);
+      if (shade) { x.globalAlpha = .5 * light; x.drawImage(shade, 0, 0, W, H); x.globalAlpha = 1; } }
 
     // particles
     if (!reduce) { acc += lerp(rate(sc, light), rate(sn, light), m) * dt * (W / 1440);
@@ -577,6 +614,7 @@
   }
 
   resize();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(readWords);
   calendar();
   kick();
   }
