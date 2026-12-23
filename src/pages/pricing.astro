@@ -82,11 +82,12 @@ const faqSchema = JSON.stringify({
   <Fragment set:html={betweenCalcAndLocation} />
   <PaperLocationCheck class="paper-beside-text" />
   <Fragment set:html={betweenLocationAndPlans} />
-  <PricingPlans variant="page" headingLevel="h2" />
+  {/* 048: only the website card. The calculator above covers SEO. */}
+  <PricingPlans variant="page" headingLevel="h2" only="website" />
   <Fragment set:html={betweenPlansAndGoals} />
   <PaperGoalsAgreement class="paper-beside-text" />
   <Fragment set:html={afterGoals} />
-  <FinalCta heading="Ready To Get The Site You Always Wanted?" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
+  <FinalCta heading="Get A Free SEO Review Before You Decide" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
   <Fragment set:html={afterFinalCta} />
   <script type="application/ld+json" set:html={faqSchema} is:inline />
 </PeakLayout>

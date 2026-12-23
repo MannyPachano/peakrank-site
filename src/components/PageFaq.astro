@@ -48,6 +48,12 @@ const faqSchema = JSON.stringify({
 <script type="application/ld+json" set:html={faqSchema} is:inline />
 
 <style>
+  /* The heading is the first thing in this block, and .article takes the top
+     margin off a first heading. */
+  .page-faq {
+    margin-top: 3rem;
+  }
+
   /* .article lives in the page, not in this component, so it is marked
      :global. Two classes plus the element beat ".article h3" from
      peak-article.css whichever order the inlined stylesheets land in. */

@@ -48,10 +48,10 @@ const REQUIRED = {
   // proof is now the bands that remain either side of the splice.
   "dist/about.html": ["founder", "process", "team", "prose-band", "final-cta"],
   "dist/pricing.html": ["plan-name", "plan-price"],
-  "dist/contact.html": ["data-netlify", "form-name"],
+  "dist/contact.html": ["data-netlify", "form-name", 'id="quote"'],
   // Was "owner-photo-inline" until the initials badge was removed. These two
   // are the spliced-in components, so they still prove the partial rendered.
-  "dist/web-design.html": ["trades-and-cities", "areas-served", "cross-link"],
+  "dist/web-design.html": ['id="work"', "trades-and-cities", "areas-served", "cross-link"],
   "dist/local-seo.html": ["areas-served", "cross-link"],
   "dist/white-label-seo.html": ["svc-grid", "rblock-card", "final-cta"],
   "dist/multi-location-seo.html": ["svc-grid", "rblock-card", "final-cta"],
@@ -71,6 +71,16 @@ for (const [page, needles] of Object.entries(REQUIRED)) {
   const html = readFileSync(page, "utf8");
   for (const needle of needles) {
     if (!html.includes(needle)) fail(page, `expected content missing: ${needle}`);
+  }
+}
+
+// Every trade page shows its example first screen, and nothing in it is a real
+// control (048).
+for (const page of pages.filter((p) => /web-design-for-[^/]+\.html$/.test(p))) {
+  const screen = readFileSync(page, "utf8").match(/<figure class="tex">[\s\S]*?<\/figure>/);
+  if (!screen) fail(relative(".", page), "the example first screen is missing");
+  else if (/<(a|button|input|select|textarea|form)\b/.test(screen[0])) {
+    fail(relative(".", page), "the example first screen holds a real link, button or field");
   }
 }
 

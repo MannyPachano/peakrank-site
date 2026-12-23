@@ -21,6 +21,8 @@ interface Props {
    * only bottom-of-funnel query it can win.
    */
   summary?: boolean;
+  /** The id of one plan from plans.ts, to show that card on its own. */
+  only?: string;
 }
 
 const {
@@ -29,14 +31,17 @@ const {
   ctaHref,
   headingLevel = "h2",
   summary = false,
+  only,
 } = Astro.props;
 
 const Heading = headingLevel;
+const shown = only ? plans.filter((p) => p.id === only) : plans;
+if (shown.length === 0) throw new Error(`plans.ts has no plan with id '${only}'.`);
 ---
 
-<div class:list={["pricing-grid", `pricing-grid--${variant}`]}>
+<div class:list={["pricing-grid", `pricing-grid--${variant}`, { "pricing-grid--one": shown.length === 1 }]}>
   {
-    plans.map((plan) => (
+    shown.map((plan) => (
       <div class:list={["plan", { featured: plan.featured }]}>
         {plan.badge && <div class="plan-badge">{plan.badge}</div>}
 
@@ -98,7 +103,7 @@ const Heading = headingLevel;
 
         <a href={ctaHref ?? plan.ctaHref} class="plan-btn">
           {ctaLabel ?? plan.ctaLabel}
-          <span class="sr-only"> with the {plan.name} plan</span>
+          <span class="sr-only"> ({plan.name})</span>
         </a>
       </div>
     ))

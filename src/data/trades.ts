@@ -250,7 +250,7 @@ export const trades: Trade[] = [
     businessesHeading: "Roofing Contractors",
     title: "Roofing Website Design | $80 Per Page | PeakRanking",
     description:
-      "Custom roofing contractor websites at $80 per designed page, with unlimited design changes and money back if you're not happy with the design.",
+      "Custom roofing contractor websites at $80 per designed page, with unlimited design changes and a full refund any time before you approve the design.",
     h1: "Website Design for Roofing Contractors",
     subtitle: "Custom Coded Roofing Websites At $80 Per Page",
     intro:

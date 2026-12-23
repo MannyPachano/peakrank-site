@@ -5,7 +5,7 @@
  * share of the four payments back.
  *
  * The figures track the live prices. Six locations is $899 a month, so four
- * payments are $3,596 and one location's share is $3,596 / 6, about $599. The
+ * payments are $3,596 and one location's share is $3,596 / 6, $599.33. The
  * line under the paper states that arithmetic so the number is never a claim
  * on its own.
  */
@@ -18,7 +18,8 @@ const { class: extra = "" } = Astro.props;
 const LOCATIONS = 6;
 const MONTHLY = 899;
 const MONTHS = 4;
-const share = Math.round((MONTHLY * MONTHS) / LOCATIONS);
+/* To the cent, the way the terms work it out. */
+const share = Math.round(((MONTHLY * MONTHS) / LOCATIONS) * 100) / 100;
 
 const rows = [
   { town: "Marietta", met: true },
@@ -28,7 +29,8 @@ const rows = [
   { town: "Acworth", met: true },
   { town: "Canton", met: true },
 ];
-const money = (n: number) => "$" + n.toLocaleString("en-US");
+const money = (n: number) =>
+  "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
 ---
 
 <div class:list={["paper-block", extra]}>
@@ -48,7 +50,7 @@ const money = (n: number) => "$" + n.toLocaleString("en-US");
         {rows.map((r) => (
           <tr>
             <td>{r.town}</td>
-            <td><PaperBits mark={r.met ? "tick" : "cross"} box={false} /> {r.met ? "met" : "missed"}</td>
+            <td class="mark"><PaperBits mark={r.met ? "tick" : "cross"} box={false} /> {r.met ? "met" : "missed"}</td>
             <td class="n">{r.met ? "$0" : money(share)}</td>
           </tr>
         ))}
@@ -60,6 +62,6 @@ const money = (n: number) => "$" + n.toLocaleString("en-US");
   </PaperDoc>
   <p class="paper-note">
     Example with made-up locations. Each location&rsquo;s share is {money(MONTHLY * MONTHS)} over
-    {MONTHS} months divided by {LOCATIONS}, about {money(share)}.
+    {MONTHS} months divided by {LOCATIONS}, which is {money(share)}.
   </p>
 </div>

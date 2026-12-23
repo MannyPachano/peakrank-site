@@ -34,7 +34,7 @@ if (!website) throw new Error("plans.ts no longer has a plan with id 'website'."
 
 const ticks = [
   `A free SEO review within ${TURNAROUND}`,
-  "Your money back if you don’t like the design",
+  "A full refund any time before you approve the design",
   "Everything by email, text or phone, whichever suits you",
 ];
 
@@ -115,7 +115,7 @@ const faqSchema = JSON.stringify({
 
 <PeakLayout
   title="Website Design For Contractors And Home Service Businesses"
-  description="Website redesigns for contractors and home service businesses at $80 per page. Get a free SEO review first. Money back if you don't like the design."
+  description="Website redesigns for contractors and home service businesses at $80 per page. Free SEO review first. Full refund any time before you approve the design."
   canonicalPath="/websites-for-contractors"
   chrome="minimal"
   backLink={{ href: "/", label: "Back to the homepage" }}
@@ -142,7 +142,7 @@ const faqSchema = JSON.stringify({
               Get A Free SEO Review
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
-            <a href="/contractor-website-cost" class="ghost">See what a website costs</a>
+            <a href="/contact#quote" class="ghost">Request a website quote</a>
           </div>
           <p class="fn-note">I reply by email within one business day.</p>
         </div>
@@ -233,7 +233,7 @@ const faqSchema = JSON.stringify({
       <p class="fn-note">
         <a class="ghost" href="https://websitesbymanny.netlify.app/web-developer-project-ues" target="_blank" rel="noopener">Read the Universal Environmental Services case study<span class="sr-only"> (opens in a new tab)</span></a>
       </p>
-      <p class="fn-note"><a class="ghost" href="/#work">See all websites I have built</a></p>
+      <p class="fn-note"><a class="ghost" href="/web-design#work">See all websites I have built</a></p>
     </div>
   </section>
 
@@ -310,6 +310,7 @@ const faqSchema = JSON.stringify({
         Get A Free SEO Review
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </a>
+      <p><a href="/contact#quote">Request a website quote</a></p>
       <p>
         Or email <a href={`mailto:${business.email}`}>{business.email}</a> with your website
         address.

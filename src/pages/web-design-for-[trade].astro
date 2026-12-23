@@ -6,6 +6,7 @@ import HomeBeforeAfter from "../components/HomeBeforeAfter.astro";
 import HomeResults from "../components/HomeResults.astro";
 import RecentWork from "../components/RecentWork.astro";
 import PageFaq from "../components/PageFaq.astro";
+import TradeExample from "../components/TradeExample.astro";
 import { trades } from "../data/trades";
 import { business } from "../data/business";
 import "../styles/peak-article.css";
@@ -57,14 +58,20 @@ function priceHighlighted(text: string) {
       <h1>{trade.h1}</h1>
       <p class="subtitle" set:html={priceHighlighted(trade.subtitle)}></p>
       <p>
-        Unlimited design changes, and your money back if you're not 100% happy with the design.
+        Unlimited design changes, and a full refund any time before you approve the design.
       </p>
-      <a href={reviewHref} class="btn-primary">
-        Get A Free SEO Review
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-          <path d="M5 12h14M13 6l6 6-6 6"></path>
-        </svg>
-      </a>
+      <div class="page-header-ctas">
+        <a href="/contact#quote" class="btn-primary">
+          Request A Website Quote
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+        <a href={reviewHref} class="ghost">
+          Get a free SEO review
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -72,6 +79,8 @@ function priceHighlighted(text: string) {
     <div class="container">
       <article class="article">
         {splitProse(trade.intro).map((para) => <p>{para}</p>)}
+
+        <TradeExample slug={trade.slug} />
 
         {
           trade.sections.map((section) => (
@@ -109,9 +118,9 @@ function priceHighlighted(text: string) {
 
         <PaperWebsiteQuote class="paper-in-prose" />
         <p>
-          Design changes are unlimited until you approve the design, and if you're not 100% happy
-          with it, you get your money back. The site is custom coded with no WordPress or Wix page
-          builder, and you get a simple editor to change text, photos and prices yourself.
+          Design changes are unlimited, and you can get a full refund any time before you approve
+          the design. The site is custom coded with no WordPress or Wix page builder, and you get a
+          simple editor to change text, photos and prices yourself.
         </p>
         <p>
           The hosting is set up in an account in your name, and you get one month of unlimited
@@ -126,13 +135,9 @@ function priceHighlighted(text: string) {
           your towns takes ongoing work on your Google Business Profile, citations and reviews.
         </p>
         <p>
-          My local SEO service starts at $799 a month with a 4 month minimum. You and I agree on
-          the targets in writing before I start, and if they aren't met after 4 months, you get all
-          four payments back.
-        </p>
-        <p>
-          After that it's $399 a month if you want to keep going. The
-          <a href="/local-seo">local SEO page</a> explains the work.
+          My local SEO service starts at $799 a month with a 4 month minimum, and any website
+          rebuild it needs is included. The <a href="/local-seo">local SEO page</a> explains the
+          work, the written goals and the refund.
         </p>
 
         <h2>How To Get A Free SEO Review For Your {trade.siteHeading}</h2>
@@ -189,8 +194,10 @@ function priceHighlighted(text: string) {
 
   <FinalCta
     heading={`How Your ${trade.siteHeading} Shows Up In Local Search`}
-    ctaLabel="Get A Free SEO Review"
-    ctaHref={reviewHref}
+    ctaLabel="Request A Website Quote"
+    ctaHref="/contact#quote"
+    secondLabel="Get a free SEO review"
+    secondHref={reviewHref}
   />
   <ProseMenu />
 </PeakLayout>

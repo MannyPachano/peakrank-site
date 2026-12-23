@@ -36,11 +36,11 @@
     var shell = article.parentElement;
     if (!shell) return;
 
-    var heads = [];
-    var kids = article.children;
-    for (var i = 0; i < kids.length; i++) {
-      if (kids[i].tagName === "H2") heads.push(kids[i]);
-    }
+    // The article's own H2s, and the ones its FAQ and its trade and city lists
+    // keep one level down. Not every H2: an example or a card is not a section.
+    var heads = Array.prototype.slice.call(
+      article.querySelectorAll(":scope > h2, .page-faq > h2, .areas-served > h2"),
+    );
     // Two entries is a list of two things, not a menu worth a column.
     if (heads.length < 3) return;
 

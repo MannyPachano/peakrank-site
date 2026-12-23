@@ -226,10 +226,6 @@
   margin: 1.5rem 0 0.5rem;
 }
 
-.pricing-calc-copy h3:first-of-type {
-  margin-top: 0;
-}
-
 .pricing-calc-copy p {
   color: var(--text-mute);
   line-height: 1.7;
@@ -239,13 +235,17 @@
   max-width: 640px;
 }
 
-.pricing-calc-note {
-  margin-top: 1.75rem !important;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-  font-size: 17px;
-  /* 94 characters a line before this cap. */
-  max-width: 62ch;
+.pricing-calc-copy h2 + p,
+.pricing-calc-copy h3 + p {
+  margin-top: 0;
+}
+
+.pricing-calc-copy p + p {
+  margin-top: 1rem;
+}
+
+.pricing-calc-copy p + h2 {
+  margin-top: 2.5rem;
 }
 
 @media (max-width: 860px) {
@@ -263,4 +263,13 @@
 
 .pricing-calc-copy a:hover {
   color: var(--accent-bright);
+}
+
+/* Under 75 characters a line, in the answers too once they are open. */
+.pricing-calc-copy > p {
+  max-width: 58ch;
+}
+
+.faq-item p {
+  max-width: 62ch;
 }

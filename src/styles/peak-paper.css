@@ -682,7 +682,8 @@
  * The line under a paper that says it is a sample. This is the page's own
  * text, not lettering in the picture, so it meets the sitewide floor.
  */
-.paper-note {
+/* Two classes, or a page's own paragraph rule takes the gap away. */
+.paper-block .paper-note {
   font-size: 15px;
   color: var(--mute);
   /* Clear of the tilted sheets behind the paper, and above their shadow. */
@@ -698,4 +699,9 @@
     transform: none;
     max-width: none;
   }
+}
+
+/* A tick or a cross stays on the line of its word on a narrow paper. */
+.paperwrap .dt .mark {
+  white-space: nowrap;
 }

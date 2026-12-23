@@ -20,6 +20,12 @@
   z-index: 2;
 }
 
+/* One card on its own (/pricing). */
+.pricing-grid--one {
+  grid-template-columns: 1fr;
+  max-width: 560px;
+}
+
 .plan {
   background: var(--bg-card);
   border: 1px solid var(--line);

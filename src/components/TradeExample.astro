@@ -1,0 +1,81 @@
+---
+/**
+ * An example first screen for one trade, under the intro of its page (048).
+ *
+ * It is a picture: role="img" with a description, no links, buttons or fields,
+ * and data-nosnippet so the made-up business is not quoted in search results.
+ */
+import "../styles/peak-trade-example.css";
+import { tradeExamples } from "../data/tradeExamples";
+
+interface Props {
+  /** The trade's slug in trades.ts. */
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const example = tradeExamples[slug];
+if (!example) throw new Error(`tradeExamples.ts has no example for '${slug}'.`);
+---
+
+<h2>{example.heading}</h2>
+<p>{example.lead}</p>
+<figure class="tex">
+  <div class="tex-screen" role="img" aria-label={example.described} data-nosnippet>
+    <div class="tex-bar"><b>{example.business}</b><span>Menu</span></div>
+    <div class="tex-body">
+      <div class="tex-h">{example.headline}</div>
+      {
+        example.blocks.map((b) => {
+          if (b.kind === "text") return <div class="tex-p">{b.text}</div>;
+          if (b.kind === "button") return <span class:list={["tex-bt", { quiet: b.quiet }]}>{b.text}</span>;
+          if (b.kind === "fields") return b.fields.map((f) => <span class="tex-fd">{f}</span>);
+          if (b.kind === "drawing") return <Fragment set:html={b.svg} />;
+          if (b.kind === "tabs")
+            return (
+              <div class="tex-tabs">
+                {b.tabs.map((t, i) => <span class:list={{ on: i === 0 }}>{t}</span>)}
+              </div>
+            );
+          if (b.kind === "three")
+            return <div class="tex-three">{b.svgs.map((s) => <Fragment set:html={s} />)}</div>;
+          if (b.kind === "pair")
+            return (
+              <div class="tex-two">
+                {b.items.map((i) => (
+                  <div>
+                    <Fragment set:html={i.svg} />
+                    <b class="tex-cap">{i.label}</b>
+                  </div>
+                ))}
+              </div>
+            );
+          if (b.kind === "facts")
+            return (
+              <div class="tex-facts">
+                {b.facts.map(([k, v]) => (
+                  <>
+                    <span>{k}</span>
+                    <b>{v}</b>
+                  </>
+                ))}
+              </div>
+            );
+          return (
+            <div class:list={{ "tex-two": b.boxes.length > 1 }}>
+              {b.boxes.map((x) => (
+                <div class:list={["tex-bx", { hot: x.hot }]}>
+                  <b>{x.title}</b>
+                  {x.text && <div class="tex-p">{x.text}</div>}
+                  {x.fields?.map((f) => <span class="tex-fd">{f}</span>)}
+                  {x.button && <span class:list={["tex-bt", { quiet: x.quiet }]}>{x.button}</span>}
+                </div>
+              ))}
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+  <figcaption>Made-up business, to show the layout.{example.note && ` ${example.note}`}</figcaption>
+</figure>

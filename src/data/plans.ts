@@ -26,9 +26,8 @@ export interface Plan {
   /** Small line above the price, e.g. "Starting at". Omitted when absent. */
   priceLabel?: string;
   /**
-   * The free offer this service leads with. Both cards now point at the free
-   * SEO review: the free homepage mockup it replaced was retired in December
-   * 2026, so there is no second free offer to send website buyers to.
+   * The card's button. SEO leads with the free review, a website with a quote
+   * request, which opens the contact form (048).
    */
   ctaLabel: string;
   ctaHref: string;
@@ -58,13 +57,13 @@ export const plans: Plan[] = [
   },
   {
     id: "website",
-    ctaLabel: "Get A Free SEO Review",
-    ctaHref: "/free-local-seo-review",
+    ctaLabel: "Request A Website Quote",
+    ctaHref: "/contact#quote",
     name: "Website Redesign",
     tagline: "Priced per designed page. A 5 page site is $400.",
     price: "$80",
     priceUnit: "per page",
-    priceNote: "50% to start, 50% at launch. Full refund if you are not satisfied with the design.",
+    priceNote: "50% to start, 50% at launch. Full refund any time before you approve the design.",
     included: [
       "A custom design for every page",
       "Unlimited design revisions until you approve",

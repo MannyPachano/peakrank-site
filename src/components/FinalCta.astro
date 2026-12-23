@@ -12,6 +12,9 @@ interface Props {
   heading: string;
   ctaLabel?: string;
   ctaHref?: string;
+  /** A second, quieter link under the button. */
+  secondLabel?: string;
+  secondHref?: string;
   /** e.g. "contact" for the home page's in-page anchor. */
   id?: string;
   /** Show the phone number alongside the button. */
@@ -22,6 +25,8 @@ const {
   heading,
   ctaLabel = "Get A Free SEO Review",
   ctaHref = "/free-local-seo-review",
+  secondLabel,
+  secondHref,
   id,
   showPhone = true,
 } = Astro.props;
@@ -45,6 +50,13 @@ const {
         <path d="M5 12h14M13 6l6 6-6 6"></path>
       </svg>
     </a>
+    {
+      secondLabel && secondHref && (
+        <p class="final-cta-second">
+          <a href={secondHref} class="ghost">{secondLabel}</a>
+        </p>
+      )
+    }
     {
       showPhone && (
         <p class="final-cta-phone">

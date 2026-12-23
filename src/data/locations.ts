@@ -45,20 +45,19 @@ export const locations: Location[] = [
     description:
       "Web design and local SEO for Kennesaw, GA small businesses. Hand-coded sites at $80 per designed page from one developer you can call, text or email.",
     intro:
-      "Kennesaw is a competitive place to be a small business online. You are up against national franchise locations with corporate marketing budgets, and against the same handful of contractors who have been buying ads here for years. The good news is that most of them are running slow template sites, and that is a gap you can walk straight through.",
+      "Small businesses in Kennesaw serve homeowners as well as the students and renters around Kennesaw State University. I build websites that show both what you do, where you work and how to reach you, all from a phone.",
     sections: [
       {
-        heading: "A College Town Searches Differently",
+        heading: "Websites For Businesses Near Kennesaw State",
         body: [
-          "Kennesaw State brings tens of thousands of students and staff into the same few square miles, and that changes what people type into Google. Searches skew heavily toward mobile, toward immediacy, and toward price. Somebody looking for a mechanic near campus is not reading a brochure. They are on a phone, comparing three results, and calling whichever one loads first and shows a number.",
-          "That is a speed problem before it is a marketing problem. A site that takes four seconds to appear has already lost that person to the result below it. I build static files with nothing to boot up, so they show up immediately on a phone on a bad connection, which is where this traffic actually lives.",
+          "Kennesaw State brings tens of thousands of students and staff to the area. If they’re your customers, I put your prices, hours and phone number at the top of the page, where they can see them on a phone.",
         ],
       },
       {
-        heading: "Rental Property And Home Services",
+        heading: "Rental Turnover And Home Services",
         body: [
-          "The rental density around campus keeps a steady stream of work moving for property managers, cleaners, HVAC techs, plumbers, and handymen. That work is almost entirely won through the map results, which means your Google Business Profile matters as much as your website does.",
-          "I handle both together. The site gives Google something fast and clearly structured to rank, and the profile work puts you in the three results that appear above everything else. Neither one does much on its own.",
+          "Property managers need cleaners, HVAC technicians, plumbers and handymen when a tenant moves out. A rental turnover page can list what you do between tenants and ask for the move-in date.",
+          "As part of local SEO, I also keep your Google listing matched to your website, so both show the same services, hours and towns.",
         ],
       },
     ],
@@ -77,20 +76,18 @@ export const locations: Location[] = [
     description:
       "Web design and local SEO for Smyrna, GA small businesses. Fast hand-coded websites at $80 per designed page, no WordPress and no page builders.",
     intro:
-      "Smyrna has changed fast, and the businesses that have kept up online are doing noticeably better than the ones that have not. There is real money moving through this part of Cobb County, and a lot of it goes to whoever turns up first when somebody searches on their phone.",
+      "Smyrna businesses share customers with the Battery, Cumberland and the rest of south Cobb County. I build websites that show what you do, what sets the price and how to book, so a visitor can decide from a phone.",
     sections: [
       {
-        heading: "Smyrna Has Many New Businesses Competing For The Same Searches",
+        heading: "Compare Your Website With Other Smyrna Businesses",
         body: [
-          "The development around the Battery and along the Cumberland corridor brought in a wave of businesses that launched with a modern site from day one. If yours has not been touched since 2018, the comparison is not subtle. A prospect who opens both in two tabs makes a judgment about which business is still paying attention before reading a word.",
-          "This is the most fixable problem on that list. A clean, fast, well-structured site puts you back on even footing, and it does not require the budget the newcomers spent.",
+          "Open your website and a competitor’s on your phone. See which one shows the service, the town and the phone number first. I make the same comparison in the free SEO review and send you the first three things I’d fix.",
         ],
       },
       {
-        heading: "A Younger Audience Judges The Site Itself",
+        heading: "A Custom Design For Your Smyrna Business",
         body: [
-          "Smyrna skews young and professional, and that audience treats a website as evidence. They will check your site before calling, they will notice if it is slow, and they will notice if it looks like a template they have seen on three other businesses this month.",
-          "Every design I do is drawn from scratch for the business it belongs to. That is not an aesthetic preference. It is the difference between looking like a business somebody chose deliberately and looking like one that picked the cheapest option available.",
+          "I draw every design from scratch around your own photos, services and reviews. You can ask for as many changes as you need before you approve it.",
         ],
       },
     ],
@@ -109,20 +106,18 @@ export const locations: Location[] = [
     description:
       "Web design and local SEO for Roswell, GA small businesses. Custom hand-coded sites at $80 per designed page, built for professional service firms.",
     intro:
-      "Roswell has a higher concentration of professional service firms than most of metro Atlanta, and those businesses live or die on whether they look credible before the first phone call. That is a different problem from getting foot traffic, and it needs a different kind of site.",
+      "People often look at a website before they call a lawyer, book a dentist or choose a place for dinner. I build websites for Roswell businesses that answer those visitors’ questions and make it easy to get in touch.",
     sections: [
       {
-        heading: "Credibility Does More Work Than Volume Here",
+        heading: "Websites For Roswell Law Firms, Advisors And Dental Practices",
         body: [
-          "A law firm, a financial advisor, or a dental practice is not trying to win a thousand clicks. They are trying to convince the twenty people a month who are already considering them. For that audience, a slow or dated site is not a minor annoyance. It is a signal about how the business runs, and it gets read that way before anybody calls.",
-          "So the work is different. Clear structure, straight answers to the questions people actually have, an obvious way to get in touch, and no clutter between the visitor and that decision.",
+          "Visitors want to know who they’ll meet, what you help with and what happens at the first appointment. I give each of those a clear place on the site and one obvious way to contact you.",
         ],
       },
       {
-        heading: "The Historic District Is Its Own Market",
+        heading: "Websites For Shops And Restaurants In The Historic District",
         body: [
-          "The shops, galleries, and restaurants around the historic district run on a mix of local regulars and visitors deciding where to go while they are already nearby. That second group is almost entirely mobile, searching in the moment, and choosing from the map results.",
-          "For those businesses the priority order flips. The Google Business Profile does the heavy lifting, with hours, photos, and reviews kept current, and the website closes the loop for anyone who wants to look properly before committing.",
+          "Someone already nearby wants your hours, your photos or menu, and directions. I put those at the top on a phone. As part of local SEO, I keep the same details correct on your Google listing.",
         ],
       },
     ],
@@ -141,20 +136,18 @@ export const locations: Location[] = [
     description:
       "Web design and local SEO for Woodstock, GA small businesses. Hand-coded websites at $80 per designed page, built to rank in a fast-growing market.",
     intro:
-      "Woodstock is growing quickly, and that cuts both ways for a small business. There are more customers arriving every year, and there are more competitors arriving with them. The businesses that get found in the next couple of years will mostly be the ones that started doing the work now.",
+      "Someone new to Woodstock may not know which local companies to call. I build websites that show them where you work, what you do and how to reach you.",
     sections: [
       {
-        heading: "Growth Means New Customers With No Loyalty Yet",
+        heading: "Help New Woodstock Residents Choose Your Business",
         body: [
-          "A steady stream of people moving into the area means a steady stream of people searching for a dentist, a plumber, a gym, or somewhere to eat, with no existing relationship pulling them anywhere. They pick from what Google shows them.",
-          "That is the single best argument for taking local search seriously here. In a static market you are trying to pry customers away from an incumbent. In a growing one you are just trying to be visible at the moment somebody is deciding for the first time.",
+          "A person who just moved here may need a dentist, a plumber or a gym. Your homepage can answer the basics on one screen: the areas you cover, your recent work or reviews, and when you’re available.",
         ],
       },
       {
-        heading: "Downtown Woodstock Runs On Discovery",
+        heading: "Websites For Downtown Woodstock Shops And Restaurants",
         body: [
-          "The downtown strip does real business from people browsing rather than searching for a specific name. Those customers find you through the map, through photos, and through reviews, often while standing a few hundred feet away.",
-          "Getting that right is unglamorous and mostly consistency. Complete profile, accurate hours, current photos, questions answered, reviews responded to. I do that work monthly and send you a one page report showing what moved.",
+          "People downtown can look you up on the map before they walk in, so your hours, photos and menu should be correct there and on your website. With local SEO, I check both every month and send you a one page report.",
         ],
       },
     ],
@@ -231,7 +224,7 @@ export const locations: Location[] = [
     description:
       "Web design and local SEO for small businesses in Canton, GA and Cherokee County. Custom coded sites at $80 per designed page. Free SEO review.",
     intro:
-      "Canton is the county seat of Cherokee County, about forty miles north of Atlanta on I-575, with the Etowah River running through the middle of town. It has grown fast: from about 7,700 people in 2000 to about 33,000 in 2020. Most of those new residents arrived without a plumber, a roofer or a lawn service, so they search, and they pick from what Google shows them.",
+      "Canton is the county seat of Cherokee County, about forty miles north of Atlanta on I-575, with the Etowah River running through the middle of town. It has grown fast: from about 7,700 people in 2000 to about 33,000 in 2020. If you work in home services, your website can introduce you to people who don’t know a local company yet.",
     sections: [
       {
         heading: "Canton Businesses Compete Along I-575",
@@ -285,9 +278,9 @@ export const locations: Location[] = [
       "Cartersville is the county seat of Bartow County, about 42 miles northwest of downtown Atlanta on I-75. US 41, US 411 and State Route 20 all run through town, the Etowah River passes nearby, and Lake Allatoona and Red Top Mountain State Park sit just outside the city limits. About 23,200 people lived in the city in 2020, and the businesses here serve customers from across the county.",
     sections: [
       {
-        heading: "Cartersville Businesses Serve All Of Bartow County",
+        heading: "Show Which Parts Of Bartow County You Serve",
         body: [
-          "Customers here come from Adairsville, Emerson, Euharlee, Kingston and White as well as from Cartersville itself, and from Acworth about 12 miles down US 41. A plumber or a tree service based in town usually covers most of the county.",
+          "If you take jobs in Adairsville, Emerson, Euharlee, Kingston or White, name those towns on your website. If you only work in Cartersville, say that too, so people know before they call.",
           "Google's map results favor businesses close to the person searching, so in a spread-out county the website has to make your coverage clear. A service area page that names each town tells Google where you work, and it tells a homeowner in Adairsville or Emerson right away that you come to them.",
         ],
       },
@@ -336,9 +329,9 @@ export const locations: Location[] = [
       "Powder Springs is in southwest Cobb County, about 22 miles west of downtown Atlanta by US 278 and I-20. The city grew from about 13,900 people in 2010 to about 16,900 in 2020, and it takes its name from the seven springs inside the city limits. Most businesses here are small and local, and most of their customers find them on a phone.",
     sections: [
       {
-        heading: "Powder Springs Businesses Work Along US 278 From Austell To Dallas",
+        heading: "Show Every Town You Serve Around Powder Springs",
         body: [
-          "US 278, known as C. H. James Parkway through town, runs about 5 miles southeast to Austell and about 11 miles northwest to Dallas, passing through Hiram on the way. A contractor based in Powder Springs usually works in all of those towns, on both sides of the line between Cobb and Paulding counties.",
+          "If you’re based in Powder Springs and also take jobs in Austell, Hiram or Dallas, your website should name all four towns. They’re close together on US 278 but sit in two counties, so a customer in Paulding County may not know you go there.",
           "Google's map results don't stop at the county line, so a Powder Springs business shows up next to companies from Hiram and Austell. A service area page that names each town you cover gives Google something to match and tells the homeowner right away that you come to them.",
         ],
       },
@@ -424,7 +417,7 @@ export const locations: Location[] = [
       },
       {
         q: "What if I don't like the design?",
-        a: "Design changes are unlimited until you approve it. If you're still not 100% happy with the design, you get your money back.",
+        a: "Design changes are unlimited, and you can get a full refund any time before you approve the design.",
       },
     ],
   },

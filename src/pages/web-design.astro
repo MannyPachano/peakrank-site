@@ -13,11 +13,12 @@ import "../styles/peak-prose.css";
 import { trades } from "../data/trades";
 import html from "../partials/web-design-main.html?raw";
 
-// Two markers, so splitPartial returns three segments. Destructuring four put
-// AreasServed after </article></div></section>, outside .container.
-const [beforeQuote, betweenQuoteAndAreas, betweenAreasAndCta, afterCta] = splitPartial(
+// One more segment than there are markers. Counting wrong once put AreasServed
+// after </article></div></section>, outside .container.
+const [beforeWork, betweenWorkAndQuote, betweenQuoteAndAreas, betweenAreasAndCta, afterCta] = splitPartial(
   html,
   "web-design-main.html",
+  "<!--WORK-->",
   "<!--QUOTE_PAPER-->",
   "<!--AREAS_SERVED-->",
   "<!--FINAL_CTA-->",
@@ -29,7 +30,9 @@ const [beforeQuote, betweenQuoteAndAreas, betweenAreasAndCta, afterCta] = splitP
   description="Hand-coded websites for small businesses in Marietta and metro Atlanta. No WordPress, no page builders. $80 per designed page with unlimited revisions."
   canonicalPath="/web-design"
 >
-  <Fragment set:html={beforeQuote} />
+  <Fragment set:html={beforeWork} />
+  <RecentWork tone="deep" id="work" />
+  <Fragment set:html={betweenWorkAndQuote} />
   <PaperWebsiteQuote class="paper-in-prose" />
   <Fragment set:html={betweenQuoteAndAreas} />
   {/*
@@ -60,8 +63,7 @@ const [beforeQuote, betweenQuoteAndAreas, betweenAreasAndCta, afterCta] = splitP
     <AreasServed />
   </div>
   <Fragment set:html={betweenAreasAndCta} />
-  <RecentWork tone="deep" id="work" />
-  <FinalCta heading="Ready For The Site You&rsquo;ve Always Wanted?" ctaLabel="Get A Free SEO Review" ctaHref="/free-local-seo-review" />
+  <FinalCta heading="Ready For The Site You&rsquo;ve Always Wanted?" ctaLabel="Request A Website Quote" ctaHref="/contact#quote" secondLabel="Get a free SEO review" secondHref="/free-local-seo-review" />
   <Fragment set:html={afterCta} />
   <ProseMenu />
 </PeakLayout>

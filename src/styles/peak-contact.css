@@ -162,6 +162,8 @@
 }
 
 .form-card {
+  /* The quote buttons open /contact#quote: clear of the sticky header. */
+  scroll-margin-top: 101px;
   position: relative;
   background: var(--bg-card);
   border: 1px solid var(--line);

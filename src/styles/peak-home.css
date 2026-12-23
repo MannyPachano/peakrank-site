@@ -309,11 +309,12 @@
   background: var(--bg-deep);
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
-}.dev-split-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
+}
+
+/* One column since the code example closed (048): beside a closed box, half
+   the row was empty. */
+.dev-copy {
+  max-width: 760px;
 }.dev-copy .section-title {
   text-align: left;
 }.dev-copy p {
@@ -321,7 +322,52 @@
   font-size: 17px;
   line-height: 1.75;
   color: var(--text-body);
-}.code-art {
+}
+
+/* 048: the code sits behind a button-like line and is closed to start with. */
+.code-show {
+  margin-top: 2rem;
+}
+
+.code-show summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border: 1px solid var(--hair2);
+  border-radius: 10px;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.code-show summary::-webkit-details-marker {
+  display: none;
+}
+
+.code-show summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2.4px solid var(--accent);
+  border-bottom: 2.4px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.code-show[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.code-show[open] summary {
+  margin-bottom: 1.25rem;
+}
+
+.code-show summary:hover {
+  border-color: var(--accent);
+}
+
+.code-art {
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -380,11 +426,6 @@
 .prose-band-text {
   /* Was 820px, which is 97 characters at this size and reads as a wall. */
   max-width: 62ch;
-}
-
-@media (max-width: 960px) {.dev-split-inner {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* The agency page has three steps rather than four, and a line under them. */

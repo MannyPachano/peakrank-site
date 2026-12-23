@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050d1a"/>
+      <stop offset="0.52" stop-color="#0d2140"/>
+      <stop offset="0.78" stop-color="#3a3350"/>
+      <stop offset="1" stop-color="#8a4a33"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a3d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <rect y="300" width="800" height="200" fill="url(#glow)"/>
+
+  <!-- stars, thinning towards the lit horizon -->
+  <g fill="#ffffff">
+    <circle cx="58" cy="44" r="1.5" opacity=".75"/><circle cx="142" cy="92" r="1.1" opacity=".5"/>
+    <circle cx="214" cy="38" r="1.7" opacity=".8"/><circle cx="296" cy="112" r="1" opacity=".42"/>
+    <circle cx="358" cy="56" r="1.3" opacity=".62"/><circle cx="436" cy="30" r="1.6" opacity=".78"/>
+    <circle cx="502" cy="98" r="1.1" opacity=".48"/><circle cx="586" cy="52" r="1.5" opacity=".7"/>
+    <circle cx="658" cy="118" r="1" opacity=".4"/><circle cx="724" cy="40" r="1.4" opacity=".66"/>
+    <circle cx="766" cy="86" r="1.2" opacity=".5"/><circle cx="96" cy="150" r="1" opacity=".34"/>
+    <circle cx="396" cy="160" r="1" opacity=".3"/><circle cx="672" cy="172" r="1" opacity=".28"/>
+  </g>
+
+  <g transform="translate(400 188) scale(.92)">
+    <rect x="-104" y="-146" width="208" height="268" rx="14" fill="#0b1b33" stroke="#24416e" stroke-width="3"/>
+    <g stroke-linecap="round" stroke-width="9">
+      <line x1="-72" y1="-108" x2="8" y2="-108" stroke="#ff8a3d"/>
+      <line x1="-72" y1="-52" x2="-14" y2="-52" stroke="#3f6194"/><line x1="48" y1="-52" x2="74" y2="-52" stroke="#5a7fb8"/>
+      <line x1="-72" y1="-24" x2="4" y2="-24" stroke="#3f6194"/><line x1="48" y1="-24" x2="74" y2="-24" stroke="#5a7fb8"/>
+      <line x1="-72" y1="4" x2="-24" y2="4" stroke="#3f6194"/><line x1="48" y1="4" x2="74" y2="4" stroke="#5a7fb8"/>
+      <line x1="-72" y1="32" x2="-4" y2="32" stroke="#3f6194"/><line x1="48" y1="32" x2="74" y2="32" stroke="#5a7fb8"/>
+    </g>
+    <path d="M-76 -80 H76 M-76 60 H76" stroke="#24416e" stroke-width="3"/>
+    <text x="0" y="103" text-anchor="middle" font-family="Roboto Slab, Georgia, serif" font-size="38" font-weight="800" fill="#ff8a3d">$400</text>
+  </g>
+
+
+  <!-- the ridge: a far range, then the near one -->
+  <path d="M0 412 L58 386 L126 342 L196 400 L262 372 L344 318 L418 384 L470 362 L548 404 L612 350 L684 396 L742 374 L800 398 L800 500 L0 500 Z" fill="#132a4c" opacity="0.85"/>
+  <path d="M0 466 L66 440 L134 398 L186 428 L256 452 L332 404 L392 442 L452 420 L520 458 L596 414 L658 450 L730 428 L800 454 L800 500 L0 500 Z" fill="#0a1830"/>
+</svg>

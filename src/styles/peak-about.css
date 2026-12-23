@@ -245,6 +245,12 @@
   max-width: 820px;
 }
 
+.about-band .section-title {
+  /* The text under these is on the left, so the heading is too. */
+  text-align: left;
+  margin-left: 0;
+}
+
 .about-price .section-title {
   margin-bottom: 1rem;
 }
