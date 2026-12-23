@@ -40,11 +40,9 @@ if (pages.length === 0) {
 
 /** Pages that must exist, and a string that proves the page actually rendered. */
 const REQUIRED = {
-  // 033 cut the home page to four sections, so the old markers are gone with
-  // the sections they proved. These five are one per section plus the two
-  // spliced components, which is what the check is for: price-calc and
-  // rblock-card only appears if the splice worked.
-  "dist/index.html": ["price-calc", "monthly-grid", "rblock-card", "free-review-form", "form-name"],
+  // One proof per home page section (043), including the three spliced
+  // components: price-calc, rblock-card and paper-small.
+  "dist/index.html": ["price-calc", "home-strip-grid", "monthly-grid", "rblock-card", "paper-small", "home-direct-card", "free-review-form", "form-name"],
   // "testimonials" was the RecentWork grid spliced in at that marker. The grid
   // repeated /web-design's portfolio and came off in December 2026, so the
   // proof is now the bands that remain either side of the splice.
@@ -53,7 +51,7 @@ const REQUIRED = {
   "dist/contact.html": ["data-netlify", "form-name"],
   // Was "owner-photo-inline" until the initials badge was removed. These two
   // are the spliced-in components, so they still prove the partial rendered.
-  "dist/web-design.html": ["areas-served", "cross-link"],
+  "dist/web-design.html": ["trades-and-cities", "areas-served", "cross-link"],
   "dist/local-seo.html": ["areas-served", "cross-link"],
   "dist/white-label-seo.html": ["svc-grid", "rblock-card", "final-cta"],
   "dist/multi-location-seo.html": ["svc-grid", "rblock-card", "final-cta"],
@@ -84,6 +82,13 @@ for (const page of pages) {
   const markup = html
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+
+  // .dtitle is the title printed on a paper illustration and has no style
+  // anywhere else. A find and replace once put it on this site's card titles
+  // and FAQ questions, which then showed as plain text for a day.
+  const paperTitles = (markup.match(/class="dtitle"/g) || []).length;
+  const papers = (markup.match(/class="paperwrap[ "]/g) || []).length;
+  if (paperTitles > papers) fail(rel, `${paperTitles} .dtitle for ${papers} paper(s): a heading outside a paper lost its tag`);
 
   // A renamed placeholder comment would otherwise ship to production as-is.
   const leaked = markup.match(/<!--[A-Z][A-Z0-9_]{3,}-->/g);

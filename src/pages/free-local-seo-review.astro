@@ -250,7 +250,7 @@ const faqSchema = JSON.stringify({
           includes.map((item) => (
             <div class="card-tile">
               <div class="card-tile-icon" set:html={item.icon} />
-              <p class="dtitle">{item.title}</p>
+              <h3>{item.title}</h3>
               <p>{item.body}</p>
             </div>
           ))
@@ -356,7 +356,7 @@ const faqSchema = JSON.stringify({
       <div class="card fn-proof">
         <div>
           <p class="eyebrow">SEO work I run today: Universal Environmental Services</p>
-          <p class="dtitle">More Than 1,400 Website Leads Since September 2026</p>
+          <h3>More Than 1,400 Website Leads Since September 2026</h3>
           <p>{proof.body}</p>
           <p>
             <a class="ghost" href={proof.href} target="_blank" rel="noopener">
@@ -411,7 +411,7 @@ const faqSchema = JSON.stringify({
           faq.map(([question, answer]) => (
             <details class="faq-item">
               <summary>
-                <p class="dtitle">{question}</p>
+                <h3>{question}</h3>
               </summary>
               <p>{answer}</p>
             </details>
