@@ -1,0 +1,61 @@
+---
+/*
+ * The one-page monthly report on the home page (043). A smaller, denser paper
+ * than PaperMonthlyReport, which /local-seo keeps.
+ *
+ * Made-up business and made-up numbers. The line under it says so.
+ */
+import PaperDoc from "../PaperDoc.astro";
+import PaperBits from "./PaperBits.astro";
+
+const calls = [
+  { month: "Aug", n: 20, x: 14, y: 70 },
+  { month: "Sep", n: 24, x: 105, y: 58 },
+  { month: "Oct", n: 27, x: 196, y: 47 },
+  { month: "Nov", n: 31, x: 287, y: 34 },
+];
+const rows = [
+  ["Calls and form messages", 38, 44],
+  ["Visits from search", 410, 465],
+  ["Searches on page one", 9, 13],
+  ["New links earned", 1, 2],
+];
+const work = [
+  "Published the Kennesaw service page",
+  "Earned a link from the local chamber of commerce",
+  "Fixed the phone number on 4 directory listings",
+];
+---
+
+<div class="paper-block paper-small">
+  <PaperDoc label="A sample one-page monthly report for a made-up plumbing company: a chart of calls from its Google listing rising from 20 in August to 31 in November, a table comparing October with November, and a list of the work finished that month.">
+    <header class="dhead">
+      <div><span class="dk">Sample monthly report</span><p class="dtitle">Smith Plumbing</p></div>
+      <div class="dmeta">November 2026<br />Month 3 of 4</div>
+    </header>
+
+    <p class="dsec">Calls from your Google listing</p>
+    <svg class="callchart" viewBox="0 0 300 92" aria-hidden="true">
+      <path d="M0 84H300" stroke="#d6d3c8"></path>
+      <polyline fill="none" stroke="#3d6fb6" stroke-width="2.6" stroke-linejoin="round" points={calls.map((c) => `${c.x},${c.y}`).join(" ")}></polyline>
+      {calls.map((c, i) => (
+        <g>
+          <circle cx={c.x} cy={c.y} r="4" fill={i === calls.length - 1 ? "#bf4e1c" : "#3d6fb6"}></circle>
+          <text x={c.x} y={c.y - 9} text-anchor="middle" font-size="12" font-weight="700" fill="#0b1a2f">{c.n}</text>
+        </g>
+      ))}
+    </svg>
+    <div class="sparkx">{calls.map((c) => <span>{c.month}</span>)}</div>
+
+    <table class="kt">
+      <tr><th></th><th>Oct</th><th>Nov</th></tr>
+      {rows.map(([name, oct, nov]) => (<tr><td>{name}</td><td>{oct}</td><td>{nov}</td></tr>))}
+    </table>
+
+    <p class="dsec">Work finished this month</p>
+    <ul class="wk">
+      {work.map((w) => (<li><PaperBits mark="tick" box={false} />{w}</li>))}
+    </ul>
+  </PaperDoc>
+  <p class="paper-note">Made-up business and numbers, to show the layout.</p>
+</div>

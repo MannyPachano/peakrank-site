@@ -549,6 +549,84 @@
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35);
 }
 
+/* 043: the smaller one-page report on the home page. */
+.paper-small .doc {
+  padding: 22px 24px 20px;
+}
+
+.paper-small .dtitle {
+  font-size: 20px;
+}
+
+.paper-small .dsec {
+  margin: 14px 0 4px;
+}
+
+.paper-small .callchart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.paper-small .kt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #2a3342;
+}
+
+.paper-small .kt th {
+  font-size: 12.5px;
+  color: #5a6372;
+  text-align: right;
+  font-weight: 700;
+  padding: 3px 0;
+}
+
+.paper-small .kt td {
+  padding: 5px 0;
+  border-top: 1px dashed #d6d3c8;
+}
+
+.paper-small .kt td + td {
+  text-align: right;
+  width: 54px;
+}
+
+.paper-small .kt td:last-child {
+  font-weight: 700;
+  color: #0b1a2f;
+}
+
+.paper-small .wk {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 14px;
+  color: #2a3342;
+}
+
+.paper-small .wk li {
+  display: flex;
+  gap: 8px;
+  padding: 3px 0;
+  align-items: flex-start;
+}
+
+.paper-small .wk svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+/* Clear of the back sheets, which hang below the paper. */
+.paper-small .paper-note {
+  position: relative;
+  z-index: 2;
+  padding-left: 18px;
+}
+
 /* A paper and the line under it, as one thing a page can place. */
 .paper-block {
   min-width: 0;

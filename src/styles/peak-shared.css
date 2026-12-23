@@ -488,6 +488,12 @@ body.nav-open {
   border: 1px solid var(--hair2);
 }
 
+/* The site's reset takes every margin off, so the pill touched the heading
+   under it anywhere a page did not set its own gap. */
+p.eyebrow {
+  margin-bottom: 1.4rem;
+}
+
 .eyebrow::before {
   content: "";
   width: 8px;
@@ -610,8 +616,13 @@ body.nav-open {
 /* 034: the page eyebrow is the shared pill now. Only its spacing is its own,
    and the uppercase letter-spacing is gone, since the pill carries the words
    as a sentence rather than a label. */
-.page-header-eyebrow {
+/* Three classes deep so .page-header p and .page-header--left's intro rule do
+   not win: they were setting it to 20px with no gap at all (045). */
+.page-header .page-header-inner > .page-header-eyebrow {
+  font-size: 14px;
+  line-height: 1.5;
   margin-bottom: 1.4rem;
+  text-shadow: none;
 }
 
 /* 037: the h1 sat at about 32px on most of these pages, which read as a
@@ -695,6 +706,11 @@ body.nav-open {
   font-size: 20px;
 }
 
+/* Two intro paragraphs need a gap, or they read as one. */
+.page-header--left .page-header-inner > p:not(.eyebrow):not(.subtitle) + p {
+  margin-top: 1rem;
+}
+
 .page-header--left .page-header-ctas {
   justify-content: flex-start;
 }
@@ -754,6 +770,12 @@ body.nav-open {
   margin-top: 0.75rem;
   color: var(--bg);
   border-bottom: none;
+}
+
+/* The row spaces its own children. The margin above pushed the button 6px
+   below the centre of the link beside it (045). */
+.page-header .page-header-ctas .btn-primary {
+  margin-top: 0;
 }
 
 .page-header .btn-primary:hover {
@@ -920,8 +942,8 @@ footer {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 3rem;
+  grid-template-columns: 1.2fr 1.25fr 0.9fr 0.9fr;
+  gap: 40px;
   margin-bottom: 3rem;
 }
 
@@ -937,42 +959,11 @@ footer {
   line-height: 1.6;
 }
 
-/*
- * Who runs the business, under the name. The link needs an explicit colour:
- * .footer-brand p sets --text-mute on the paragraph, and an anchor inheriting
- * that is indistinguishable from the text around it.
- */
-.footer-brand p.footer-owner {
-  margin-top: 0.8rem;
-  font-size: 0.9rem;
-}
-
-.footer-brand p.footer-owner a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.footer-brand p.footer-owner a:hover {
-  color: var(--accent-bright);
-}
-
-.footer-brand .btn-primary {
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  padding: 0.8rem 1.5rem;
-}
-
 footer .footer-column-title {
-  font-family: "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
-  font-size: 0.95rem;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--text);
-  margin: 0 0 1.2rem;
-}
-
-.footer-column-title--stacked {
-  margin-top: 1.8rem;
+  color: var(--mute);
+  margin: 0 0 14px;
 }
 
 footer ul {
@@ -988,17 +979,10 @@ footer ul li {
   gap: 0.5rem;
 }
 
-footer ul li svg {
-  width: 16px;
-  height: 16px;
-  color: var(--text-mute);
-  flex-shrink: 0;
-}
-
 footer ul a {
-  color: var(--text-mute);
+  color: var(--soft);
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 15px;
   transition: color 0.2s;
 }
 
@@ -1343,6 +1327,37 @@ footer ul a:hover {
   background: linear-gradient(90deg, transparent, var(--hair2) 15%, var(--hair2) 85%, transparent);
 }
 
+/* 043: the included rebuild, the one thing on the list worth its own panel. */
+.pc-rebuild {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  margin-bottom: 18px;
+  border-radius: var(--r-md);
+  background: rgba(255, 138, 61, 0.1);
+  border: 1px solid rgba(255, 138, 61, 0.28);
+}
+
+.pc-rebuild svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent-bright);
+}
+
+.pc-rebuild b {
+  display: block;
+  font-size: 17px;
+  color: #fff;
+}
+
+.pc-rebuild p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
 .price-points {
   list-style: none;
   margin: 0;
@@ -1434,8 +1449,8 @@ footer ul a:hover {
 }
 
 .price-refund details p {
-  font-size: 14.5px;
-  color: var(--mute);
+  font-size: 17px;
+  color: var(--soft);
   margin-top: 8px;
 }
 
@@ -1459,6 +1474,12 @@ footer ul a:hover {
   font-size: 14px;
   color: var(--mute);
   margin-top: 12px;
+}
+
+@media (max-width: 560px) {
+  .pc-head {
+    flex-wrap: wrap;
+  }
 }
 
 @media (max-width: 520px) {
@@ -1643,11 +1664,8 @@ footer ul a:hover {
 }
 
 /* 034 footer: Call, Text and Email as small orange pills before each value. */
-.footer-column li.crow {
-  display: flex;
-  align-items: center;
+footer ul li.crow {
   gap: 12px;
-  padding: 6px 0;
 }
 
 .crow-tag {
@@ -1665,8 +1683,8 @@ footer ul a:hover {
   flex: none;
 }
 
-.footer-column li.crow a {
-  text-decoration: none;
+footer ul li.crow a {
+  color: var(--text);
   font-weight: 500;
 }
 
@@ -1734,77 +1752,9 @@ footer ul a:hover {
   font-weight: 700;
   margin-bottom: 10px;
 }.card-tile p {
-  color: var(--mute);
+  color: var(--soft);
   font-size: 17px;
   line-height: 1.6;
-}
-
-/* ---------------------------------------------------------------------------
-   037: the footer columns are accordions under 700px. The Services column
-   alone lists seven services, nine trades and nine towns, which on a phone is a
-   very long scroll past the thing someone actually came to the footer for.
-
-   The markup ships with every group open, so a visitor without JavaScript sees
-   exactly what the footer showed before. A small script closes them below
-   700px. The contact pills are never inside one.
-   --------------------------------------------------------------------------- */
-.footer-acc {
-  margin: 0;
-}
-
-.footer-acc > summary {
-  list-style: none;
-  cursor: default;
-}
-
-.footer-acc > summary::-webkit-details-marker {
-  display: none;
-}
-
-@media (max-width: 700px) {
-  .footer-acc {
-    border-top: 1px solid var(--hair);
-  }
-
-  .footer-acc > summary {
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem 0.25rem;
-    margin: 0;
-  }
-
-  /* A chevron that turns a quarter turn, the same as the FAQ list. */
-  .footer-acc > summary::after {
-    content: "";
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border-right: 2.4px solid var(--accent);
-    border-bottom: 2.4px solid var(--accent);
-    transform: rotate(-45deg);
-    transition: transform 0.2s;
-  }
-
-  .footer-acc[open] > summary::after {
-    transform: rotate(45deg);
-  }
-
-  .footer-acc > ul {
-    padding-bottom: 1rem;
-  }
-
-  .footer-acc--stacked {
-    margin-top: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer-acc > summary::after {
-    transition: none;
-  }
 }
 
 /*

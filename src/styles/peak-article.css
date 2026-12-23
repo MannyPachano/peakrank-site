@@ -220,6 +220,15 @@
   gap: 0.9rem;
 }
 
+/* These are cards, so they do not take the article's list tick. */
+.areas-served .areas-served-list li {
+  padding: 0;
+}
+
+.areas-served .areas-served-list li::before {
+  content: none;
+}
+
 .areas-served-list a {
   display: block;
   padding: 1rem 1.2rem;

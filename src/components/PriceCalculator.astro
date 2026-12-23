@@ -9,7 +9,7 @@ import "../styles/peak-paper.css";
  * out, so the arithmetic lives here once. Rates, from /terms:
  *   monthly      = 799 + 100 * max(locations - 5, 0)
  *   four months  = 4 * monthly
- *   maintenance  = 399 +  30 * max(locations - 5, 0)
+ *   after month 4 = 399 +  30 * max(locations - 5, 0)
  *
  * Rendered server side at one location, so the panel is complete and correct
  * before any JavaScript runs. The script only updates it as the number changes.
@@ -18,8 +18,10 @@ import "../styles/peak-paper.css";
  * pill in the header, the stepper in an inset track with quick-choice chips
  * beside it, the price as a small orange dollar sign against a 64px slab
  * number, check circles on the included list, and the refund panel bordered all
- * the way round rather than striped down one side. The arithmetic, the copy and
- * every test value from 033 are unchanged.
+ * the way round rather than striped down one side.
+ *
+ * 043 replaced the copy and gave the included website rebuild its own panel.
+ * The arithmetic and the rates are the same as in 033.
  */
 interface Props {
   /*
@@ -29,15 +31,12 @@ interface Props {
    * allows at most two papers on a page.
    */
   goalsPaper?: boolean;
-}
-const { goalsPaper = false } = Astro.props;
-interface Props {
   /** Heading above the panel. */
   heading?: string;
   /** Rendered as an h2 by default; the hero needs an h3 so the page keeps one h1. */
   level?: "h2" | "h3";
 }
-const { heading = "Monthly SEO pricing", level = "h2" } = Astro.props;
+const { goalsPaper = false, heading = "Monthly SEO pricing", level = "h2" } = Astro.props;
 const Heading = level;
 const SubHeading = level === "h2" ? "h3" : "h4";
 
@@ -80,10 +79,18 @@ const check = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" strok
 
   <div class="pc-rule"></div>
 
+  <div class="pc-rebuild">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><path d="M3 9h18M8 14.5l2.5 2.5 5-5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <div>
+      <b>Website rebuild included</b>
+      <p>If your site needs new or rebuilt pages, I build them and the price stays the same.</p>
+    </div>
+  </div>
+
   <ul class="price-points">
-    <li><i set:html={check}></i><span data-pc-extra>One location. $799 also covers up to 5 locations.</span></li>
-    <li><i set:html={check}></i><span>Website changes and any rebuild the SEO needs are included.</span></li>
-    <li><i set:html={check}></i><span data-pc-maint>Optional maintenance after month 4 is $399 a month.</span></li>
+    <li><i set:html={check}></i><span data-pc-extra>Covers up to 5 locations.</span></li>
+    <li><i set:html={check}></i><span>New pages for your services and towns, link building and Google listing work are included.</span></li>
+    <li><i set:html={check}></i><span data-pc-maint>After month 4 the price drops to $399 a month for the same SEO work, or you can stop.</span></li>
   </ul>
 
   <div class="price-refund">
@@ -94,16 +101,14 @@ const check = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" strok
       </svg>
       <SubHeading>Refund if the written goals are missed</SubHeading>
     </div>
-    <p>Before I start, you and I agree on measurable goals in writing.</p>
-    <p data-pc-refund>If I miss those goals after 120 days, I refund all four payments within 14 days.</p>
+    <p data-pc-refund>Before I start, we agree on measurable goals in writing. If I miss them after 120 days, I refund all four payments within 14 days.</p>
     <details>
       <summary>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
         Goals and refund conditions
       </summary>
       <p>I record your starting numbers and check them the same way on day 120. Goals can cover pages published, first-page search results in agreed towns, or more calls, direction requests or website visits from your Google listing. Map rankings are excluded.</p>
-      <p>Give me website and Google listing access within 7 days of the start date, and approve or correct content within 5 business days of receiving it. If someone else undoes the work, we reset the goals and restart the four months. Completed maintenance and third-party costs are excluded.</p>
-      <p><a href="/terms#seo-guarantee">Read the full refund terms</a></p>
+      <p>Give me website and Google listing access within 7 days of the start date, and approve or correct content within 5 business days of receiving it. If someone else undoes the work, we reset the goals and restart the four months. Months after month 4 and third-party costs are not refunded. <a href="/terms#seo-guarantee">Full refund terms</a></p>
       {goalsPaper && <PaperGoalsAgreement class="paper-in-details" />}
     </details>
   </div>
@@ -135,24 +140,20 @@ const check = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" strok
       const e = pick("[data-pc-extra]");
       if (e)
         e.textContent =
-          n === 1
-            ? "One location. $799 also covers up to 5 locations."
-            : extra === 0
-              ? "$799 covers up to 5 locations."
-              : extra === 1
-                ? "$799 covers 5 locations, plus $100 a month for the sixth."
-                : `$799 covers 5 locations, plus $100 a month for each of the other ${extra}.`;
+          extra === 0
+            ? "Covers up to 5 locations."
+            : extra === 1
+              ? "Covers 5 locations, plus $100 a month for the sixth."
+              : `Covers 5 locations, plus $100 a month for each of the other ${extra}.`;
       const mt = pick("[data-pc-maint]");
       if (mt)
-        mt.textContent =
-          `Optional maintenance after month 4 is ${money(maint)} a month` +
-          (extra ? ", including $30 for each location past 5." : ".");
+        mt.textContent = `After month 4 the price drops to ${money(maint)} a month for the same SEO work, or you can stop.`;
       const r = pick("[data-pc-refund]");
       if (r)
         r.textContent =
           n === 1
-            ? "If I miss those goals after 120 days, I refund all four payments within 14 days."
-            : "I check each location separately after 120 days. For each location that misses its goals, I refund its share of all four payments within 14 days.";
+            ? "Before I start, we agree on measurable goals in writing. If I miss them after 120 days, I refund all four payments within 14 days."
+            : "We agree on goals for each location in writing. After 120 days I check each location on its own. A location that misses its goals gets its share of all four payments refunded within 14 days.";
 
       /* A chip is lit only when the number is exactly its own. */
       for (const chip of chips) chip.classList.toggle("on", chip.dataset.pcChip === String(n));

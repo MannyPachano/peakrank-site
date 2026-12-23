@@ -9,29 +9,22 @@ import "../styles/peak-home.css";
 import "../styles/peak-work-shots.css";
 import "../styles/peak-results.css";
 import html from "../partials/home-main.html?raw";
-/* 039: the sample monthly report under "What I Do For You Each Month". */
-import PaperMonthlyReport from "../components/papers/PaperMonthlyReport.astro";
+/* 043: the smaller sample report beside "The Report You Get Every Month". */
+import PaperMonthlyReportSmall from "../components/papers/PaperMonthlyReportSmall.astro";
 import "../styles/peak-paper.css";
 
 /*
- * 033 cut the home page to four sections: the hero with the price calculator,
- * what I do each month, the UES results, and the review form. The drawing of a
- * search result that used to sit in the hero is gone from the partial and its
- * styles are out of peak-home.css.
- *
- * HomeBeforeAfter, RecentWork, PricingPlans and FinalCta are no longer used
- * here. None of them is deleted: /web-design, /pricing and the other pages
- * still render them.
+ * 043 order: the hero with the price calculator, the results strip, what I do
+ * each month, the UES case study, the monthly report, who does the work, and
+ * the review form.
  */
-const [beforeCalc, betweenCalcAndMonthly, betweenMonthlyAndResults, afterResults, tail] =
-  splitPartial(
-    html,
-    "home-main.html",
-    "<!--PRICE_CALC-->",
-    "<!--MONTHLY_PAPER-->",
-    "<!--RESULTS_CARDS-->",
-    "<!--FREE_REVIEW-->",
-  );
+const [beforeCalc, betweenCalcAndResults, betweenResultsAndReport, afterReport] = splitPartial(
+  html,
+  "home-main.html",
+  "<!--PRICE_CALC-->",
+  "<!--RESULTS_CARDS-->",
+  "<!--REPORT_PAPER-->",
+);
 ---
 
 <PeakLayout
@@ -41,11 +34,10 @@ const [beforeCalc, betweenCalcAndMonthly, betweenMonthlyAndResults, afterResults
 >
   <Fragment set:html={beforeCalc} />
   <PriceCalculator goalsPaper />
-  <Fragment set:html={betweenCalcAndMonthly} />
-  <PaperMonthlyReport class="paper-after-cards" />
-  <Fragment set:html={betweenMonthlyAndResults} />
+  <Fragment set:html={betweenCalcAndResults} />
   <HomeResults />
-  <Fragment set:html={afterResults} />
-  <Fragment set:html={tail} />
+  <Fragment set:html={betweenResultsAndReport} />
+  <PaperMonthlyReportSmall />
+  <Fragment set:html={afterReport} />
   <HomeReviewForm />
 </PeakLayout>

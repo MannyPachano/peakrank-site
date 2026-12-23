@@ -44,7 +44,7 @@ export const plans: Plan[] = [
     tagline: "Four month minimum. Full refund if the agreed targets are not met.",
     price: "$799",
     priceUnit: "per month",
-    priceNote: "For the first 4 months. After that, $399 per month for maintenance if you choose to continue.",
+    priceNote: "For the first 4 months. After that, the same SEO work continues at $399 a month, or you can stop.",
     included: [
       "Targets agreed in writing before work starts",
       "Google Business Profile optimization",

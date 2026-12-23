@@ -1,8 +1,12 @@
 ---
+/*
+ * 043: four short columns. The trade and city lists that used to be here are on
+ * /web-design, in the section the "Websites by trade and city" link opens. They
+ * are what links those 18 pages together, so do not drop that section without
+ * running .claude/mail/tools/inlinks.mjs.
+ */
 import { business, copyrightYear } from "../data/business";
 import FooterMoon from "./FooterMoon.astro";
-import { locations } from "../data/locations";
-import { trades } from "../data/trades";
 ---
 
 <footer>
@@ -19,40 +23,15 @@ import { trades } from "../data/trades";
           </span>
           <span>PeakRanking</span>
         </a>
-        <p class="footer-owner">
-          SEO and website development for service businesses across the US. Owned and run by Manny Pachano.
-          <a href="https://www.linkedin.com/in/manny-pachano/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <p>
+          Local SEO for US service businesses. Owned and run by Manny Pachano. I reply within one
+          business day.
         </p>
-        <a href="/free-local-seo-review" class="btn-primary">Get A Free SEO Review</a>
       </div>
 
       <div>
-        <details class="footer-acc" open>
-          <summary class="footer-column-title">Quick Links</summary>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/local-seo">Local SEO</a></li>
-            <li><a href="/multi-location-seo">Multi-Location SEO</a></li>
-            <li><a href="/technical-seo">Technical SEO</a></li>
-            <li><a href="/white-label-seo">White-Label SEO</a></li>
-            <li><a href="/web-design">Web Design</a></li>
-            <li><a href="/how-it-works">Website Redesign Steps</a></li>
-            <li><a href="/pricing">Pricing And Refunds</a></li>
-            <li><a href="/free-local-seo-review">Free SEO Review</a></li>
-            <li><a href="/blog">Guides</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </details>
-      </div>
-
-      <div>
-        <p class="footer-column-title">Contact Info</p>
+        <p class="footer-column-title">Contact Manny</p>
         <ul>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            {`${business.hours.display}. ${business.hours.subtext}.`}
-          </li>
           <li class="crow">
             <span class="crow-tag">Call</span>
             <a href={business.callHref}>{business.callDisplay}</a>
@@ -65,53 +44,34 @@ import { trades } from "../data/trades";
             <span class="crow-tag">Email</span>
             <a href={`mailto:${business.email}`}>{business.email}</a>
           </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            {`${business.address.locality}, ${business.address.region}`}
-          </li>
         </ul>
       </div>
 
       <div>
-        <details class="footer-acc" open>
-          <summary class="footer-column-title">Services</summary>
-          <ul>
-            <li><a href="/local-seo">Local SEO</a></li>
-            <li><a href="/multi-location-seo">Multi-Location SEO</a></li>
-            <li><a href="/technical-seo">Technical SEO</a></li>
-            <li><a href="/white-label-seo">White-Label SEO For Agencies</a></li>
-            <li><a href="/free-local-seo-review">Free Local SEO Review</a></li>
-            <li><a href="/web-design">Web Design</a></li>
-            <li><a href="/websites-for-contractors">Websites For Contractors</a></li>
-          </ul>
-        </details>
+        <p class="footer-column-title">SEO</p>
+        <ul>
+          <li><a href="/local-seo">Local SEO</a></li>
+          <li><a href="/multi-location-seo">Multi-location SEO</a></li>
+          <li><a href="/technical-seo">Technical SEO audits</a></li>
+          <li><a href="/white-label-seo">SEO for agencies</a></li>
+          <li><a href="/pricing">Pricing and refunds</a></li>
+        </ul>
+      </div>
 
-        <details class="footer-acc footer-acc--stacked" open>
-          <summary class="footer-column-title">Websites For Trades</summary>
-          <ul>
-            {trades.map((trade) => (
-              <li>
-                <a href={`/web-design-for-${trade.slug}`}>{trade.label}</a>
-              </li>
-            ))}
-          </ul>
-        </details>
-
-        <details class="footer-acc footer-acc--stacked" open>
-          <summary class="footer-column-title">Areas I Serve</summary>
-          <ul>
-            {locations.map((location) => (
-              <li>
-                <a href={`/web-design-${location.slug}`}>{location.city}, GA</a>
-              </li>
-            ))}
-          </ul>
-        </details>
+      <div>
+        <p class="footer-column-title">More</p>
+        <ul>
+          <li><a href="/web-design">Website design</a></li>
+          <li><a href="/web-design#trades-and-cities">Websites by trade and city</a></li>
+          <li><a href="/blog">Guides</a></li>
+          <li><a href="/about">About Manny</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div>© Copyright {copyrightYear} {business.name}</div>
+      <div>© {copyrightYear} {business.name}</div>
       <FooterMoon />
       <div>
         <a href="/privacy">Privacy Policy</a>
@@ -120,30 +80,3 @@ import { trades } from "../data/trades";
     </div>
   </div>
 </footer>
-<script>
-  /*
-   * 037: the footer groups ship open so the footer works with no JavaScript.
-   * Below 700px they close, which is where the long trade and town lists make
-   * the footer a wall. Re-run on resize so rotating a phone does the right
-   * thing, and leave a group alone once the visitor has opened it themselves.
-   */
-  const groups = document.querySelectorAll<HTMLDetailsElement>(".footer-acc");
-  const narrow = window.matchMedia("(max-width: 700px)");
-
-  function sync(matches: boolean) {
-    groups.forEach((g) => {
-      if (g.dataset.touched === "1") return;
-      g.open = !matches;
-    });
-  }
-
-  groups.forEach((g) => {
-    g.addEventListener("toggle", () => {
-      if (narrow.matches) g.dataset.touched = "1";
-    });
-  });
-
-  sync(narrow.matches);
-  narrow.addEventListener("change", (e) => sync(e.matches));
-</script>
-

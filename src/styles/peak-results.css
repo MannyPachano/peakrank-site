@@ -5,7 +5,7 @@
  * pages, and build.inlineStylesheets is "always", so keeping it apart from
  * peak-home.css means a page that does not show the block does not carry it.
  *
- * The chart is drawn against a fixed 0 to 500 axis with a gridline every 100,
+ * The chart is drawn against a fixed 0 to 1,500 axis with a gridline every 300,
  * so the bar lengths mean something on their own. The old version scaled the
  * bars against each other with no scale at all.
  */
@@ -83,29 +83,6 @@
   vertical-align: 0.9em;
   color: var(--accent-bright);
   -webkit-text-fill-color: var(--accent-bright);
-}
-
-/* Green, not orange: this is the one affirmative badge on the page, and orange
-   is already carrying the brand everywhere else here. */
-.rblock-delta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  margin-top: 14px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgba(126, 224, 168, 0.12);
-  border: 1px solid rgba(126, 224, 168, 0.35);
-  color: #9ff0c2;
-  font-weight: 700;
-  font-size: 14.5px;
-}
-
-.rblock-delta svg {
-  width: 14px;
-  height: 14px;
-  flex: none;
 }
 
 /* Body text under the figure, not a caption: it carries the comparison. */
@@ -247,27 +224,6 @@
   gap: 60px;
   align-items: center;
   margin-top: 56px;
-}
-
-.rblock-stats {
-  display: flex;
-  gap: 44px;
-  flex-wrap: wrap;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rblock-stats b {
-  display: block;
-  font: 800 30px "Roboto Slab", "Roboto Slab Fallback", Georgia, serif;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent-bright);
-}
-
-.rblock-stats span {
-  font-size: 14px;
-  color: var(--mute);
 }
 
 .rblock-link {
