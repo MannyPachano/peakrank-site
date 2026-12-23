@@ -33,9 +33,13 @@ interface Props {
   /** The heading level. The home page section owns an h2; a page that already
       has one inside this spot passes 3. */
   headingLevel?: 2 | 3;
+  /** false leaves out the closing text, case study link and screenshot, for the
+      trade and city pages: their before and after section comes next and has
+      the same screenshot and the same link. */
+  closing?: boolean;
 }
 
-const { headingLevel = 2 } = Astro.props;
+const { headingLevel = 2, closing = true } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 
 /** The axis. Every bar is a percentage of this, never of another bar. */
@@ -130,6 +134,7 @@ const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
     </div>
   </div>
 
+  {closing && (
   <div class="rblock-below">
     <div>
       <p class="rblock-body">
@@ -165,6 +170,7 @@ const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
       </figcaption>
     </figure>
   </div>
+  )}
 </div>
 
 <script>

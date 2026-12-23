@@ -74,6 +74,13 @@ for (const [page, needles] of Object.entries(REQUIRED)) {
   }
 }
 
+// Every trade and city page shows the UES results block.
+for (const page of pages.filter((p) => /web-design-[^/]+\.html$/.test(p))) {
+  if (!readFileSync(page, "utf8").includes('class="rblock-card')) {
+    fail(relative(".", page), "the UES results block is missing");
+  }
+}
+
 for (const page of pages) {
   const html = readFileSync(page, "utf8");
   const rel = relative(".", page);

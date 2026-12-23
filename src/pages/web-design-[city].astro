@@ -3,6 +3,7 @@ import PeakLayout from "../layouts/PeakLayout.astro";
 import ProseMenu from "../components/ProseMenu.astro";
 import FinalCta from "../components/FinalCta.astro";
 import HomeBeforeAfter from "../components/HomeBeforeAfter.astro";
+import HomeResults from "../components/HomeResults.astro";
 import PageFaq from "../components/PageFaq.astro";
 import { locations } from "../data/locations";
 import { trades } from "../data/trades";
@@ -12,6 +13,7 @@ import "../styles/peak-prose.css";
 /* 039: the website quote in the price section. */
 import PaperWebsiteQuote from "../components/papers/PaperWebsiteQuote.astro";
 import "../styles/peak-paper.css";
+import "../styles/peak-results.css";
 import { splitProse } from "../lib/paras";
 
 export function getStaticPaths() {
@@ -139,6 +141,12 @@ const reviewHref = `/free-local-seo-review?ref=web-design-${location.slug}`;
           </a>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="results results--short">
+    <div class="container">
+      <HomeResults closing={false} />
     </div>
   </section>
 

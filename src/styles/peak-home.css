@@ -243,14 +243,6 @@
  * block gets a colored stripe down one side.
  * ------------------------------------------------------------------------ */
 
-/* Results */
-.results {
-  background: var(--bg-deep);
-  padding: 6rem 0;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 2400px;
-}
-
 /* Services */
 .svc-grid {
   display: grid;
@@ -392,13 +384,6 @@
 
 @media (max-width: 960px) {.dev-split-inner {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  /* The 170px min-height here was clearance for the old vertical bars. */
-.results {
-    padding: 4rem 0;
   }
 }
 

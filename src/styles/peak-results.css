@@ -10,6 +10,24 @@
  * bars against each other with no scale at all.
  */
 
+.results {
+  background: var(--bg-deep);
+  padding: 6rem 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2400px;
+}
+
+/* Without its closing part (the trade and city pages). */
+.results--short {
+  contain-intrinsic-size: auto 1450px;
+}
+
+@media (max-width: 560px) {
+  .results {
+    padding: 4rem 0;
+  }
+}
+
 .rblock-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
