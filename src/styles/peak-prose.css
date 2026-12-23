@@ -196,7 +196,6 @@
     max-height: calc(100vh - 140px);
     overflow-y: auto;
     padding-left: 22px;
-    border-left: 1px solid var(--hair);
   }
 
   /* A grid item will not shrink below its content without this. */
@@ -235,9 +234,8 @@
   .prose-menu a {
     display: block;
     padding: 6px 10px;
-    margin-left: -11px;
-    border-left: 2px solid transparent;
-    border-radius: 0 6px 6px 0;
+    margin-left: -10px;
+    border-radius: 6px;
     font-size: 14px;
     line-height: 1.45;
     color: var(--mute);
@@ -249,9 +247,13 @@
     background: rgba(255, 255, 255, 0.04);
   }
 
+  /*
+   * The item you are reading: orange text on the soft background, and nothing
+   * on its edge. No box with a coloured accent down one side anywhere on this
+   * site (042).
+   */
   .prose-menu a[aria-current="true"] {
     color: var(--accent-bright);
-    border-left-color: var(--accent);
     background: rgba(255, 138, 61, 0.08);
   }
 }

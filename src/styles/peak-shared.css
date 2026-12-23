@@ -635,10 +635,11 @@ body.nav-open {
   max-width: 600px;
   margin: 0 auto;
   /*
-   * The headline above stays centred; this paragraph does not. Centred, it ran
-   * to five lines on a wide screen and nine on a phone, where the left edge
-   * moving on every line is the whole difficulty. The block itself is still
-   * centred under the headline, so the hero reads as one composed unit.
+   * Centred, it ran to five lines on a wide screen and nine on a phone, where
+   * the left edge moving on every line is the whole difficulty. On the pages
+   * where the intro is this long the whole hero goes left instead: see
+   * .page-header--left below. This rule covers the short ones that stay
+   * centred, whose text still reads from a fixed left edge.
    */
   text-align: left;
   line-height: 1.65;
@@ -653,6 +654,49 @@ body.nav-open {
   justify-content: center;
   gap: 1.25rem;
   margin-top: 2rem;
+}
+
+/*
+ * A hero whose intro runs past two lines at 1440 (041, 042).
+ *
+ * Past two lines the intro stops being a caption under a title and becomes a
+ * block of text, and a block of text is not read from the middle: every line
+ * starts somewhere new and the eye has to hunt for it. So the whole hero goes
+ * left together, eyebrow, heading, intro and buttons, rather than leaving a
+ * left-aligned paragraph sitting under a centred headline.
+ *
+ * The container widens to 1200px because a left-aligned 900px column on a
+ * 1440px screen reads as a block pushed off to one side rather than a page.
+ * The intro itself still stops at 640px, which is the measure the rest of the
+ * site uses.
+ *
+ * Applied per page, by line count. A hero with a short intro or none at all
+ * keeps its centred composition: /about, /pricing, /terms and /privacy.
+ */
+.page-header--left {
+  text-align: left;
+}
+
+.page-header--left .page-header-inner {
+  max-width: 1200px;
+}
+
+.page-header--left .page-header-inner > p {
+  margin-left: 0;
+  margin-right: 0;
+  max-width: 640px;
+  /*
+   * 20px, not the 19px a centred hero uses. 640px is the width 042 asks for,
+   * and the characters that fit in it are set by the type size: at 19px it
+   * comes to 76 a line, one over the limit the rest of the site is held to.
+   * Making the type smaller fits more in, not fewer. 640px at 20px is the
+   * same pair the article pages settled on, and reads at 72.
+   */
+  font-size: 20px;
+}
+
+.page-header--left .page-header-ctas {
+  justify-content: flex-start;
 }
 
 @media (max-width: 520px) {

@@ -108,9 +108,10 @@
   flex: none;
 }
 
+/* Body text under the figure, not a caption: it carries the comparison. */
 .rblock-from {
   margin: 14px 0 0;
-  font-size: 15px;
+  font-size: 17px;
   color: var(--soft);
 }
 
