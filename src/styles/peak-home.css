@@ -315,6 +315,10 @@
    the row was empty. */
 .dev-copy {
   max-width: 760px;
+}
+
+.dev-copy > p {
+  max-width: 62ch;
 }.dev-copy .section-title {
   text-align: left;
 }.dev-copy p {
