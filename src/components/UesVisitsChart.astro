@@ -1,0 +1,100 @@
+---
+import "../styles/peak-results.css";
+
+/**
+ * The UES visits chart: five months against a fixed 0 to 1,500 scale with a
+ * gridline every 300, so the reader can see what the lengths mean rather than
+ * only that one is longer. July is 46.2% of the track, not 48% of November.
+ *
+ * Shared by HomeResults.astro and the case study page (050), so the numbers
+ * are in one place. Source: Google Search Console, checked December 23, 2026.
+ */
+
+/** The axis. Every bar is a percentage of this, never of another bar. */
+const SCALE = 1500;
+const bars = [
+  { label: "July", value: 693, cls: "rblock-fill--base" },
+  { label: "August", value: 689, cls: "rblock-fill--base" },
+  { label: "September", value: 709, cls: "rblock-fill--base" },
+  { label: "October", value: 1338, cls: "rblock-fill--up" },
+  { label: "November", value: 1431, cls: "rblock-fill--up" },
+];
+const ticks = [0, 300, 600, 900, 1200, 1500];
+const n = (v: number) => v.toLocaleString("en-US");
+
+/*
+ * Said in full in the label, because a screen reader is given this instead of
+ * the bars, not as well as them.
+ */
+const said = bars.map((b) => `${n(b.value)} in ${b.label}`);
+const chartLabel =
+  "Visits a month from Google searches without the company name: " +
+  /*
+   * Built by hand rather than with a regular expression on the joined string:
+   * the figures carry thousands commas of their own, so a pattern looking for
+   * the last comma finds the one inside 1,431.
+   */
+  `${said.slice(0, -1).join(", ")} and ${said[said.length - 1]} 2026.`;
+---
+
+<div class="rblock-rows is-pre" data-rblock-bars role="img" aria-label={chartLabel}>
+  <div class="rblock-grid" aria-hidden="true">
+    {ticks.map(() => <i />)}
+  </div>
+
+  {
+    bars.map((b) => (
+      <div class="rblock-row">
+        <span class="rblock-m">
+          {b.label}
+          <small>2026</small>
+        </span>
+        <div class="rblock-track">
+          <div
+            class={`rblock-fill ${b.cls}`}
+            style={`width: ${((b.value / SCALE) * 100).toFixed(1)}%`}
+          >
+            {n(b.value)}
+          </div>
+        </div>
+      </div>
+    ))
+  }
+
+  <div class="rblock-axis" aria-hidden="true">
+    <span></span>
+    <div>{ticks.map((t) => <span>{n(t)}</span>)}</div>
+  </div>
+</div>
+
+<script>
+  /*
+   * The bars grow from nothing when the chart comes into view. is-pre holds
+   * them at scaleX(0); taking it off lets the CSS transition run. Under
+   * reduced motion the class comes off at once, so the chart is simply there.
+   *
+   * Written to handle more than one chart on a page.
+   */
+  const blocks = document.querySelectorAll("[data-rblock-bars]");
+  const still =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  blocks.forEach((el) => {
+    if (still || !("IntersectionObserver" in window)) {
+      el.classList.remove("is-pre");
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.remove("is-pre");
+            obs.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+  });
+</script>

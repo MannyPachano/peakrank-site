@@ -1,0 +1,236 @@
+---
+/**
+ * The Universal Environmental Services case study (mail 050).
+ *
+ * The copy and the numbers were approved word for word by Manny on December 25,
+ * 2026. The visits chart is UesVisitsChart.astro, shared with HomeResults, so
+ * those five figures are only typed once.
+ */
+import { Image } from "astro:assets";
+import PeakLayout from "../../layouts/PeakLayout.astro";
+import UesVisitsChart from "../../components/UesVisitsChart.astro";
+import before from "../../assets/work/ues-before.png";
+import after from "../../assets/work/ues-after.png";
+import "../../styles/peak-readable.css";
+import "../../styles/peak-work-shots.css";
+import "../../styles/peak-results.css";
+import "../../styles/peak-case-study.css";
+
+const stats = [
+  {
+    n: "1,400+",
+    what: "website leads",
+    note: "Form messages, plus taps to call or email, September 1 to December 21, 2026",
+  },
+  {
+    n: "+88%",
+    what: "form messages",
+    note: "85 in September to 160 from November 22 to December 21, 2026",
+  },
+  {
+    n: "2x",
+    what: "visits from people searching for a service",
+    note: "Searches without the company name: 693 in July to 1,431 in November 2026",
+  },
+];
+
+const shots = [
+  {
+    src: before,
+    alt: "The old homepage, a single photo with a phone number over it",
+    caption: "The homepage before",
+  },
+  {
+    src: after,
+    alt: "The new homepage, with the services, the states covered and a pickup request button",
+    caption: "The homepage I built",
+  },
+];
+
+const work = [
+  {
+    title: "A new website",
+    body: "I rebuilt the site page by page. Visitors can see each service, find the nearest of 53 locations on a map and request a pickup online.",
+  },
+  {
+    title: "A page for each state",
+    body: "I built 28 state pages. Each one lists the nearby locations, the services offered there and answers to common questions.",
+  },
+  {
+    title: "Google listings",
+    body: "I added 23 missing locations to Google and corrected the details on the listings that were already there.",
+  },
+  {
+    title: "Pages for each service",
+    body: "I wrote separate pages for services such as used oil pickup and hazardous waste, so each one can show up for its own searches.",
+  },
+  {
+    title: "Links from other websites",
+    body: "I contacted trade associations, state and local resource pages and industry publications to ask for links and listings.",
+  },
+  {
+    title: "Lead tracking",
+    body: "I set up Google Analytics to count form messages and taps to call or email. Full tracking has run since August 19, 2026.",
+  },
+];
+
+/** Google Search Console, US searches, November 25 to December 22, 2026. */
+const positions = [
+  ["used oil pickup services near me", "2.6"],
+  ["who picks up used motor oil near me", "3.7"],
+  ["used motor oil pickup service near me", "4.1"],
+  ["commercial used motor oil pickup", "4.2"],
+  ["commercial waste oil pickup near me", "4.4"],
+  ["used oil pickup service", "4.6"],
+];
+---
+
+<PeakLayout
+  title="UES Case Study: More Leads For A 53 Location Company | PeakRanking"
+  description="How I rebuilt the website and run the SEO for Universal Environmental Services: 1,400+ website leads, 88% more form messages and twice the visits from service searches."
+  canonicalPath="/case-studies/universal-environmental-services"
+  ogType="article"
+  article={{
+    type: "Article",
+    headline: "How A 53 Location Company Got More Website Leads",
+    publishedTime: "2026-12-25T12:00:00.000Z",
+    authorName: "Manny Pachano",
+  }}
+>
+  <header class="page-header page-header--left service">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="page-header-inner">
+      <p class="page-header-eyebrow eyebrow">Universal Environmental Services case study</p>
+      <h1>How A 53 Location Company Got More Website Leads</h1>
+      <p>
+        Universal Environmental Services collects used oil from businesses in 28 states. I started
+        in July 2026. I rebuilt their website and I run their SEO.
+      </p>
+      <ul class="cs-stats">
+        {
+          stats.map((s) => (
+            <li>
+              <b>{s.n}</b>
+              <strong>{s.what}</strong>
+              <span>{s.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </header>
+
+  <section class="cs-band">
+    <div class="container">
+      <h2>What The Old Website Was Missing</h2>
+      <p>
+        The homepage opened with one photo and a phone number. It was hard to tell which services
+        the company offered, whether it worked in your area or what happened after a pickup.
+      </p>
+      <p>
+        The locations page was out of date too. It said the company worked in 25 states when it
+        worked in 28.
+      </p>
+      <div class="cs-shots">
+        {
+          shots.map((s) => (
+            <figure>
+              <div class="work-shot-frame">
+                <div class="work-shot-bar" data-url="universalenvironmentalservices.com" aria-hidden="true" />
+                <Image
+                  src={s.src}
+                  alt={s.alt}
+                  width={1140}
+                  height={713}
+                  widths={[380, 760, 1140]}
+                  sizes="(max-width: 860px) calc(100vw - 3rem), min(582px, 47vw)"
+                  loading="lazy"
+                  decoding="async"
+                  quality={76}
+                  class="work-shot-img"
+                />
+              </div>
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-band cs-band--deep">
+    <div class="container">
+      <h2>The Work I Did</h2>
+      <p>
+        I did the research, the design, the writing and the code myself. The company approved each
+        page before it went live.
+      </p>
+      <div class="cs-work">
+        {
+          work.map((w) => (
+            <div>
+              <h3>{w.title}</h3>
+              <p>{w.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-band">
+    <div class="container cs-two">
+      <div>
+        <h2>Visits From Service Searches Doubled</h2>
+        <p>
+          These people didn&rsquo;t search for the company by name. They searched for a service and
+          found the website.
+        </p>
+        <div class="cs-chart">
+          <UesVisitsChart />
+        </div>
+        <p class="rblock-gnote cs-note">
+          Visits a month in 2026 from Google searches without the company name. Google Search Console
+          sorts the searches.
+        </p>
+      </div>
+      <div>
+        <h2>Where The Company Shows Up On Google</h2>
+        <p>
+          These are searches that businesses make when they need used oil picked up. Position 1 is
+          the first regular result.
+        </p>
+        <table class="cs-table">
+          <thead>
+            <tr><th scope="col">Search</th><th scope="col">Average position</th></tr>
+          </thead>
+          <tbody>
+            {positions.map(([search, position]) => (<tr><td>{search}</td><td>{position}</td></tr>))}
+          </tbody>
+        </table>
+        <p class="rblock-gnote cs-note">
+          US searches from November 25 to December 22, 2026. Positions change with the
+          searcher&rsquo;s location. Source: Google Search Console.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-band cs-band--deep">
+    <div class="container">
+      <h2>See What I&rsquo;d Fix For Your Locations</h2>
+      <p>
+        Send me your website and a list of your locations. Within 3 business days I&rsquo;ll email
+        you a free review that shows where each one appears on Google and the first three things
+        I&rsquo;d fix.
+      </p>
+      <div class="cs-ctas">
+        <a href="/free-local-seo-review?ref=ues-case-study" class="btn-primary">
+          Get A Free SEO Review
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a href="/multi-location-seo" class="ghost">See what multi-location SEO covers</a>
+      </div>
+    </div>
+  </section>
+</PeakLayout>

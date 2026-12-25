@@ -55,6 +55,7 @@ const REQUIRED = {
   "dist/local-seo.html": ["areas-served", "cross-link"],
   "dist/white-label-seo.html": ["svc-grid", "rblock-card", "final-cta"],
   "dist/multi-location-seo.html": ["svc-grid", "rblock-card", "final-cta"],
+  "dist/case-studies/universal-environmental-services.html": ["cs-stats", "data-rblock-bars", "cs-table", "work-shot-frame", "ref=ues-case-study"],
   "dist/technical-seo.html": ["svc-grid", "code-art", "final-cta"],
   "dist/blog.html": ["blog-index-grid"],
   "dist/terms.html": ["guarantee"],
@@ -110,6 +111,9 @@ for (const page of pages) {
   // A renamed placeholder comment would otherwise ship to production as-is.
   const leaked = markup.match(/<!--[A-Z][A-Z0-9_]{3,}-->/g);
   if (leaked) fail(rel, `leaked placeholder comment(s): ${[...new Set(leaked)].join(", ")}`);
+
+  // The UES case study moved from the portfolio site to this one (050).
+  if (html.includes("web-developer-project-ues")) fail(rel, "links to the old UES case study");
 
   // Exactly one h1 per page.
   const h1s = (markup.match(/<h1[\s>]/g) || []).length;

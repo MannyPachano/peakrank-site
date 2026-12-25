@@ -21,6 +21,8 @@ import PeakFooterMinimal from "../components/PeakFooterMinimal.astro";
 import SkyBackground from "../components/SkyBackground.astro";
 
 interface ArticleMeta {
+  /** A blog post unless it says otherwise. The case study is a plain Article. */
+  type?: "BlogPosting" | "Article";
   headline: string;
   /** ISO 8601 */
   publishedTime: string;
@@ -139,7 +141,7 @@ const graph: Record<string, unknown>[] = [
 if (article && ogType === "article") {
   const pageUrl = canonical ?? ogUrl;
   graph.push({
-    "@type": "BlogPosting",
+    "@type": article.type ?? "BlogPosting",
     headline: article.headline,
     description,
     url: pageUrl,

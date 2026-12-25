@@ -1,6 +1,7 @@
 /**
  * Real projects, rendered by src/components/RecentWork.astro.
- * Each entry links to its case study on the portfolio site. The `role` line
+ * Each entry links to its case study: UES on this site (050), the others on the
+ * portfolio site. The `role` line
  * says plainly whether it was client work or built in-house as an employee.
  */
 export interface Project {
@@ -26,7 +27,7 @@ export const projects: Project[] = [
     role: "Client project, 2026 to present",
     summary:
       "Designed and rebuilt the website of a used oil collection company that operates in 28 states, including a locations page for 53 facilities and 28 state pages, and run its SEO program.",
-    caseStudy: `${portfolio}/web-developer-project-ues`,
+    caseStudy: "/case-studies/universal-environmental-services",
     live: "https://universalenvironmentalservices.com",
   },
   {

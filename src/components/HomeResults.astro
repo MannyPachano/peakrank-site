@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import ues from "../assets/work/ues-after.png";
+import UesVisitsChart from "./UesVisitsChart.astro";
 
 /**
  * The Universal Environmental Services case study block (mail 043).
@@ -15,17 +16,13 @@ import ues from "../assets/work/ues-after.png";
  *
  * Every number here comes from a source Manny holds, checked on December 23,
  * 2026: Google Search Console for the visits, Google Analytics for the form
- * messages.
+ * messages. The chart itself is UesVisitsChart.astro.
  *
  * The figures this block showed until then were wrong and are gone. There was
  * no lead tracking in July 2026, so no July lead count could have been real;
  * 299 was September, and November was 378. The site also claimed 53 location
  * pages, which were never built: the site has one locations page and a page
  * for each of the 28 states.
- *
- * The bars are drawn against a fixed 0 to 1,500 scale with a gridline every
- * 300, so the reader can see what the lengths mean rather than only that one is
- * longer. July is 46.2% of the track, not 48% of November.
  */
 interface Props {
   /** Kept so existing callers can pass only="ues". There is one block either way. */
@@ -42,33 +39,7 @@ interface Props {
 const { headingLevel = 2, closing = true } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 
-/** The axis. Every bar is a percentage of this, never of another bar. */
-const SCALE = 1500;
-const bars = [
-  { label: "July", value: 693, cls: "rblock-fill--base" },
-  { label: "August", value: 689, cls: "rblock-fill--base" },
-  { label: "September", value: 709, cls: "rblock-fill--base" },
-  { label: "October", value: 1338, cls: "rblock-fill--up" },
-  { label: "November", value: 1431, cls: "rblock-fill--up" },
-];
-const ticks = [0, 300, 600, 900, 1200, 1500];
-const n = (v: number) => v.toLocaleString("en-US");
-
-/*
- * Said in full in the label, because a screen reader is given this instead of
- * the bars, not as well as them.
- */
-const said = bars.map((b) => `${n(b.value)} in ${b.label}`);
-const chartLabel =
-  "Visits a month from Google searches without the company name: " +
-  /*
-   * Built by hand rather than with a regular expression on the joined string:
-   * the figures carry thousands commas of their own, so a pattern looking for
-   * the last comma finds the one inside 1,431.
-   */
-  `${said.slice(0, -1).join(", ")} and ${said[said.length - 1]} 2026.`;
-
-const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
+const link = "/case-studies/universal-environmental-services";
 ---
 
 <div class="rblock">
@@ -99,35 +70,7 @@ const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
         <span>Visits a month from Google searches that didn&rsquo;t include the company name</span>
       </div>
 
-      <div class="rblock-rows is-pre" data-rblock-bars role="img" aria-label={chartLabel}>
-        <div class="rblock-grid" aria-hidden="true">
-          {ticks.map(() => <i />)}
-        </div>
-
-        {
-          bars.map((b) => (
-            <div class="rblock-row">
-              <span class="rblock-m">
-                {b.label}
-                <small>2026</small>
-              </span>
-              <div class="rblock-track">
-                <div
-                  class={`rblock-fill ${b.cls}`}
-                  style={`width: ${((b.value / SCALE) * 100).toFixed(1)}%`}
-                >
-                  {n(b.value)}
-                </div>
-              </div>
-            </div>
-          ))
-        }
-
-        <div class="rblock-axis" aria-hidden="true">
-          <span></span>
-          <div>{ticks.map((t) => <span>{n(t)}</span>)}</div>
-        </div>
-      </div>
+      <UesVisitsChart />
 
       <p class="rblock-gnote">
         Sources: Google Search Console for visits, Google Analytics for form messages.
@@ -143,10 +86,7 @@ const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
         pickup online.
       </p>
       <p class="rblock-link">
-        <a class="ghost" href={link} target="_blank" rel="noopener">
-          Read the full case study
-          <span class="sr-only"> (opens in a new tab)</span>
-        </a>
+        <a class="ghost" href={link}>Read the full case study</a>
       </p>
     </div>
 
@@ -173,36 +113,3 @@ const link = "https://websitesbymanny.netlify.app/web-developer-project-ues";
   </div>
   )}
 </div>
-
-<script>
-  /*
-   * The bars grow from nothing when the chart comes into view. is-pre holds
-   * them at scaleX(0); taking it off lets the CSS transition run. Under
-   * reduced motion the class comes off at once, so the chart is simply there.
-   *
-   * Written to handle more than one block on a page, because /local-seo and
-   * the other service pages show this same component.
-   */
-  const blocks = document.querySelectorAll("[data-rblock-bars]");
-  const still =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  blocks.forEach((el) => {
-    if (still || !("IntersectionObserver" in window)) {
-      el.classList.remove("is-pre");
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.remove("is-pre");
-            obs.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(el);
-  });
-</script>

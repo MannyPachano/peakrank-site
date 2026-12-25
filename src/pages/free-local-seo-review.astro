@@ -30,7 +30,6 @@ const TURNAROUND = "3 business days";
 const seo = plans.find((p) => p.id === "seo");
 if (seo === undefined) throw new Error("plans.ts no longer has a plan with id 'seo'.");
 
-const portfolio = "https://websitesbymanny.netlify.app";
 
 const ticks = [
   "Your Google Business Profile and the top 3 map results for your search",
@@ -75,7 +74,7 @@ const includes = [
 
 const proof = {
   body: "A used oil collection company that operates in 28 states. I designed and rebuilt the website, including a locations page for 53 facilities and 28 state pages, and I run its SEO program.",
-  href: `${portfolio}/web-developer-project-ues`,
+  href: "/case-studies/universal-environmental-services",
   label: "Read the Universal Environmental Services case study",
 };
 
@@ -359,10 +358,7 @@ const faqSchema = JSON.stringify({
           <h3>More Than 1,400 Website Leads Since September 2026</h3>
           <p>{proof.body}</p>
           <p>
-            <a class="ghost" href={proof.href} target="_blank" rel="noopener">
-              {proof.label}
-              <span class="sr-only"> (opens in a new tab)</span>
-            </a>
+            <a class="ghost" href={proof.href}>{proof.label}</a>
           </p>
         </div>
         <p class="fn-bignum">

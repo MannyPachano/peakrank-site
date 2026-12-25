@@ -73,9 +73,14 @@ function shotFor(file: string | undefined): ImageMetadata | null {
                 <p class="testimonial-loc work-role">{p.role}</p>
                 <p class="testimonial-body work-summary">{p.summary}</p>
                 <p class="work-links">
-                  <a href={p.caseStudy} target="_blank" rel="noopener">
-                    Read the {p.name} case study<span class="sr-only"> (opens in a new tab)</span>
-                  </a>
+                  {/* Only a case study on another site opens in a new tab. */}
+                  {p.caseStudy.startsWith("/") ? (
+                    <a href={p.caseStudy}>Read the {p.name} case study</a>
+                  ) : (
+                    <a href={p.caseStudy} target="_blank" rel="noopener">
+                      Read the {p.name} case study<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
                   {p.live && (
                     <a href={p.live} target="_blank" rel="noopener">
                       Visit the live site<span class="sr-only"> (opens in a new tab)</span>
